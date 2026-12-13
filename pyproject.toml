@@ -13,3 +13,12 @@ ignore = ["E501", "B905", "E741", "E702"]   # style only: long lines in tables/p
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+
+[tool.codespell]
+# te/ans/fpr are variable names (test set, answers, false positive rate), ROUGE is a metric,
+# ot is a file type; hav/shrinkin are cut-off quotes from real reviews in a results table
+ignore-words-list = "te,ans,fpr,rouge,ot,hav,shrinkin"
+
+[tool.bandit]
+# setup/run_checkers.sh scans tests/ on its own, skipping only assert (how pytest checks results) and test dummies
+exclude_dirs = ["data", "models", "catboost_info"]

@@ -14,8 +14,11 @@ COPY requirements-api.txt .
 RUN pip install --no-cache-dir torch==2.14.1 --index-url https://download.pytorch.org/whl/cpu \
  && pip install --no-cache-dir -r requirements-api.txt
 
-# Bake the small embedding model into the image, so nothing is downloaded at run time
-RUN python -c "from sentence_transformers import SentenceTransformer; SentenceTransformer('sentence-transformers/all-MiniLM-L6-v2')"
+# Bake the small embedding model into the image, so nothing is downloaded at run time.
+# Same pinned version the code asks for (src/common/hub.py), otherwise the offline image could not find it.
+COPY src/common/hub.py src/common/hub.py
+RUN python -c "from src.common.hub import revision; from sentence_transformers import SentenceTransformer; \
+m = 'sentence-transformers/all-MiniLM-L6-v2'; SentenceTransformer(m, revision=revision(m))"
 ENV HF_HUB_OFFLINE=1
 
 COPY src/ src/

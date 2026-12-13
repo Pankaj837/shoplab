@@ -109,9 +109,11 @@ def available_providers() -> list[str]:
     found = []
     try:
         import urllib.request
-        urllib.request.urlopen(OLLAMA_URL + "/api/tags", timeout=1.5)
-        found.append("ollama")
-    except Exception:
+        if OLLAMA_URL.startswith(("http://", "https://")):          # never file:// or other schemes
+            urllib.request.urlopen(OLLAMA_URL + "/api/tags", timeout=1.5)  # nosec B310
+            found.append("ollama")
+    except Exception:  # nosec B110
+        # no local server running is a normal answer, not an error
         pass
     for name, var in (("groq", "GROQ_API_KEY"), ("nim", "NVIDIA_API_KEY"), ("openai", "OPENAI_API_KEY"), ("bedrock", "BEDROCK_MODEL_ID")):
         if os.environ.get(var) and (name not in PAID or paid_allowed()):

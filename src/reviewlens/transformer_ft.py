@@ -11,6 +11,7 @@ import torch
 from sklearn.metrics import accuracy_score, f1_score, roc_auc_score
 from transformers import AutoModelForCausalLM, AutoModelForSequenceClassification, AutoTokenizer, get_linear_schedule_with_warmup
 
+from src.common.hub import revision
 from src.common.paths import MODELS
 from src.common.report import load_json, save_json
 from src.reviewlens.data import load_sample, tokenize
@@ -28,8 +29,8 @@ def finetune_sentiment(n_train=None, epochs=2, max_len=128, batch=32, lr=3e-5):
     tr = df[df["split"] == "train"]
     tr = tr if n_train is None else tr.head(n_train)          # None = every training review
     te = df[df["split"] == "test"]
-    tok = AutoTokenizer.from_pretrained(BERT)
-    model = AutoModelForSequenceClassification.from_pretrained(BERT, num_labels=2).to(DEV)
+    tok = AutoTokenizer.from_pretrained(BERT, revision=revision(BERT))
+    model = AutoModelForSequenceClassification.from_pretrained(BERT, num_labels=2, revision=revision(BERT)).to(DEV)
     steps = epochs * int(np.ceil(len(tr) / batch))
     opt = torch.optim.AdamW(model.parameters(), lr=lr, weight_decay=0.01)
     sched = get_linear_schedule_with_warmup(opt, int(0.06 * steps), steps)
@@ -103,8 +104,8 @@ def lora_headlines(n_train=5000, batch=8, accum=2, lr=2e-4, max_prompt_words=120
     df = load_sample()
     tr = df[df["split"] == "train"].head(n_train).reset_index(drop=True)
     te = df[df["split"] == "test"].head(300).reset_index(drop=True)
-    tok = AutoTokenizer.from_pretrained(LLM)
-    model = AutoModelForCausalLM.from_pretrained(LLM, dtype=torch.bfloat16).to(DEV)
+    tok = AutoTokenizer.from_pretrained(LLM, revision=revision(LLM))
+    model = AutoModelForCausalLM.from_pretrained(LLM, dtype=torch.bfloat16, revision=revision(LLM)).to(DEV)
     refs = [tokenize(t) for t in te["title"]]
 
     base_out = generate(model, tok, list(te["text"]))                 # zero-shot, no training

@@ -38,9 +38,10 @@ OLLAMA_MODELS=~/ollama/models ~/ollama/bin/ollama list | grep -q "qwen3:4b-instr
 step "4/7 Small models from Hugging Face"
 PYTHONPATH=. "$V/bin/python" - <<'PY'
 from huggingface_hub import snapshot_download
+from src.common.hub import revision
 for name in ["sentence-transformers/all-MiniLM-L6-v2", "cross-encoder/ms-marco-MiniLM-L-6-v2",
              "Qwen/Qwen2.5-0.5B-Instruct"]:
-    snapshot_download(name, ignore_patterns=["*.onnx", "onnx/*", "openvino/*", "*.h5", "*.msgpack", "*.ot"])
+    snapshot_download(name, revision=revision(name), ignore_patterns=["*.onnx", "onnx/*", "openvino/*", "*.h5", "*.msgpack", "*.ot"])
     print("ok", name)
 PY
 

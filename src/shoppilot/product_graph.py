@@ -32,7 +32,8 @@ def build(path=GRAPH_PATH, top=TOP_PRODUCTS):
     for p in path.parent.glob(path.name + "*"):
         shutil.rmtree(p) if p.is_dir() else p.unlink()
     with connect() as con:
-        products = pd.read_sql(f"SELECT stock_code AS code, description AS name, median_price AS price FROM products "
+        # only an int is put into this query, so nothing can be injected
+        products = pd.read_sql(f"SELECT stock_code AS code, description AS name, median_price AS price FROM products "  # nosec B608
                                f"ORDER BY units_sold DESC LIMIT {int(top)}", con).drop_duplicates("code")
         bought = pd.read_sql("SELECT customer_id, stock_code AS code, COUNT(DISTINCT invoice) AS times, SUM(revenue) AS spent "
                              "FROM sales NOT INDEXED WHERE customer_id IS NOT NULL GROUP BY customer_id, stock_code", con)   # straight scan

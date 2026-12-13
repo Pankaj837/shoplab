@@ -23,8 +23,9 @@ MAX_CHARS = 4000
 @lru_cache(maxsize=1)
 def _bert():
     from transformers import AutoModelForSequenceClassification, AutoTokenizer
-    tok = AutoTokenizer.from_pretrained(BERT_DIR)
-    model = AutoModelForSequenceClassification.from_pretrained(BERT_DIR).float().to(DEVICE).eval()
+    # BERT_DIR is our own fine-tuned model folder on disk, not a Hub download, so no revision applies
+    tok = AutoTokenizer.from_pretrained(BERT_DIR)  # nosec B615
+    model = AutoModelForSequenceClassification.from_pretrained(BERT_DIR).float().to(DEVICE).eval()  # nosec B615
     return tok, model
 
 
@@ -83,7 +84,7 @@ def explain(text: str, max_words: int = 60, method: str = "sampled", samples: in
 def _rnn():
     from src.reviewlens.data import UNK
     from src.reviewlens.rnn_models import SentimentRNN
-    blob = torch.load(MODELS / "sentiment_rnn.pt", map_location="cpu", weights_only=False)
+    blob = torch.load(MODELS / "sentiment_rnn.pt", map_location="cpu", weights_only=True)
     model = SentimentRNN(len(blob["vocab"]), **blob["cfg"])
     model.load_state_dict(blob["state"])
     stoi = {w: i for i, w in enumerate(blob["vocab"])}
@@ -113,7 +114,7 @@ def sentiment(text: str) -> dict:
 def _autocomplete():
     from src.reviewlens.autocomplete import NextWord
     from src.reviewlens.data import Vocab
-    blob = torch.load(MODELS / "autocomplete.pt", map_location="cpu", weights_only=False)
+    blob = torch.load(MODELS / "autocomplete.pt", map_location="cpu", weights_only=True)
     vocab = Vocab.__new__(Vocab)
     vocab.itos = blob["vocab"]
     vocab.stoi = {w: i for i, w in enumerate(vocab.itos)}
@@ -140,9 +141,11 @@ def _headline_model():
     from peft import PeftModel
     from transformers import AutoModelForCausalLM, AutoTokenizer
 
+    from src.common.hub import revision
     from src.reviewlens.transformer_ft import LLM
-    tok = AutoTokenizer.from_pretrained(LLM)
-    base = AutoModelForCausalLM.from_pretrained(LLM, dtype=torch.float32 if DEVICE == "cpu" else torch.bfloat16)
+    tok = AutoTokenizer.from_pretrained(LLM, revision=revision(LLM))
+    base = AutoModelForCausalLM.from_pretrained(LLM, dtype=torch.float32 if DEVICE == "cpu" else torch.bfloat16,
+                                                revision=revision(LLM))
     return tok, PeftModel.from_pretrained(base, LORA_DIR).to(DEVICE).eval()
 
 

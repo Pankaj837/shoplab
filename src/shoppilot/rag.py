@@ -21,6 +21,7 @@ from langchain_core.output_parsers import StrOutputParser
 from langchain_core.prompts import ChatPromptTemplate, MessagesPlaceholder
 from langchain_text_splitters import MarkdownHeaderTextSplitter, RecursiveCharacterTextSplitter
 
+from src.common.hub import revision
 from src.common.paths import PROCESSED, ROOT
 
 KNOWLEDGE = ROOT / "3-shoppilot" / "knowledge"
@@ -64,7 +65,7 @@ def tokens(text: str) -> list[str]:
 @lru_cache(maxsize=1)
 def embeddings():
     from langchain_huggingface import HuggingFaceEmbeddings
-    return HuggingFaceEmbeddings(model_name=EMBED_MODEL, model_kwargs={"device": "cpu"}, encode_kwargs={"normalize_embeddings": True})
+    return HuggingFaceEmbeddings(model_name=EMBED_MODEL, model_kwargs={"device": "cpu", "revision": revision(EMBED_MODEL)}, encode_kwargs={"normalize_embeddings": True})
 
 
 # ---------------------------------------------------------------- searchers
@@ -124,7 +125,7 @@ class RerankSearch:
     def __init__(self, chunks, hybrid=None):
         from sentence_transformers import CrossEncoder
         self.hybrid = hybrid or HybridSearch(chunks)
-        self.model = CrossEncoder(RERANK_MODEL, device="cpu")
+        self.model = CrossEncoder(RERANK_MODEL, device="cpu", revision=revision(RERANK_MODEL))
 
     def search(self, question, k=3):
         cands = self.hybrid.search(question, 10)

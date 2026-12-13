@@ -27,8 +27,11 @@ def tokenize(text: str):
 def download_raw():
     """Fetches the one file we sample from (about 117 MB, huggingface.co, free, no account)."""
     from huggingface_hub import hf_hub_download
+
+    from src.common.hub import revision
     print("downloading Amazon Review Polarity test file (about 117 MB)")
-    got = hf_hub_download("fancyzhx/amazon_polarity", "amazon_polarity/test-00000-of-00001.parquet", repo_type="dataset")
+    got = hf_hub_download("fancyzhx/amazon_polarity", "amazon_polarity/test-00000-of-00001.parquet", repo_type="dataset",
+                          revision=revision("fancyzhx/amazon_polarity"))
     RAW_FILE.parent.mkdir(parents=True, exist_ok=True)
     shutil.copyfile(got, RAW_FILE)
 

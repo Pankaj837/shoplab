@@ -213,7 +213,8 @@ def main():
                                        model["summary"].dropna()["x"], model["summary"].dropna()["m"])[0])}
         tab = predict_table(days, cutoff, model)
         f = frame.merge(tab, on="customer_id", how="left")
-        assert f["bg_expected_spend"].notna().all(), "BG/NBD gave no number for some customer"
+        if not f["bg_expected_spend"].notna().all():               # a real check: asserts vanish under python -O
+            raise ValueError("BG/NBD gave no number for some customer")
         y = f["future_spend"].values
         mean_pred = np.full(len(f), train["future_spend"].mean())
         booster = train_only if name == "validation" else deployed["model"]
