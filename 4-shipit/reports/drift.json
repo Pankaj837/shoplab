@@ -1,0 +1,166 @@
+{
+  "features": [
+    {
+      "column": "tenure_days",
+      "psi": 1.685,
+      "ks": 0.552,
+      "reference_mean": 193.22,
+      "current_mean": 434.41,
+      "status": "BIG CHANGE",
+      "expected": "yes (lifetime total)"
+    },
+    {
+      "column": "orders_total",
+      "psi": 0.362,
+      "ks": 0.249,
+      "reference_mean": 4.51,
+      "current_mean": 8.75,
+      "status": "BIG CHANGE",
+      "expected": "yes (lifetime total)"
+    },
+    {
+      "column": "overdue_ratio",
+      "psi": 0.356,
+      "ks": 0.272,
+      "reference_mean": 2.71,
+      "current_mean": 1.25,
+      "status": "BIG CHANGE",
+      "expected": ""
+    },
+    {
+      "column": "units_total",
+      "psi": 0.27,
+      "ks": 0.207,
+      "reference_mean": 1319.75,
+      "current_mean": 2552.37,
+      "status": "BIG CHANGE",
+      "expected": "yes (lifetime total)"
+    },
+    {
+      "column": "revenue_total",
+      "psi": 0.244,
+      "ks": 0.201,
+      "reference_mean": 2090.04,
+      "current_mean": 4252.88,
+      "status": "some change",
+      "expected": "yes (lifetime total)"
+    },
+    {
+      "column": "distinct_products",
+      "psi": 0.227,
+      "ks": 0.201,
+      "reference_mean": 65.25,
+      "current_mean": 111.23,
+      "status": "some change",
+      "expected": "yes (lifetime total)"
+    },
+    {
+      "column": "recency_days",
+      "psi": 0.117,
+      "ks": 0.146,
+      "reference_mean": 62.8,
+      "current_mean": 48.47,
+      "status": "some change",
+      "expected": ""
+    },
+    {
+      "column": "orders_90",
+      "psi": 0.084,
+      "ks": 0.116,
+      "reference_mean": 1.51,
+      "current_mean": 1.89,
+      "status": "stable",
+      "expected": ""
+    },
+    {
+      "column": "revenue_90",
+      "psi": 0.083,
+      "ks": 0.117,
+      "reference_mean": 686.54,
+      "current_mean": 972.29,
+      "status": "stable",
+      "expected": ""
+    },
+    {
+      "column": "avg_gap_days",
+      "psi": 0.081,
+      "ks": 0.1,
+      "reference_mean": 70.97,
+      "current_mean": 98.45,
+      "status": "stable",
+      "expected": ""
+    },
+    {
+      "column": "orders_30",
+      "psi": 0.077,
+      "ks": 0.136,
+      "reference_mean": 0.5,
+      "current_mean": 0.8,
+      "status": "stable",
+      "expected": ""
+    },
+    {
+      "column": "return_lines",
+      "psi": 0.059,
+      "ks": 0.101,
+      "reference_mean": 2.27,
+      "current_mean": 4.23,
+      "status": "stable",
+      "expected": "yes (lifetime total)"
+    },
+    {
+      "column": "return_unit_ratio",
+      "psi": 0.044,
+      "ks": 0.093,
+      "reference_mean": 0.02,
+      "current_mean": 0.02,
+      "status": "stable",
+      "expected": ""
+    },
+    {
+      "column": "avg_order_value",
+      "psi": 0.014,
+      "ks": 0.039,
+      "reference_mean": 385.12,
+      "current_mean": 407.97,
+      "status": "stable",
+      "expected": ""
+    },
+    {
+      "column": "revenue_180",
+      "psi": 0.005,
+      "ks": 0.028,
+      "reference_mean": 1323.04,
+      "current_mean": 1498.94,
+      "status": "stable",
+      "expected": ""
+    },
+    {
+      "column": "orders_180",
+      "psi": 0.003,
+      "ks": 0.023,
+      "reference_mean": 2.91,
+      "current_mean": 3.03,
+      "status": "stable",
+      "expected": ""
+    },
+    {
+      "column": "is_uk",
+      "psi": 0.0,
+      "ks": 0.017,
+      "reference_mean": 0.92,
+      "current_mean": 0.9,
+      "status": "stable",
+      "expected": ""
+    }
+  ],
+  "churn_score": {
+    "psi": 0.03,
+    "reference_mean": 0.509,
+    "current_mean": 0.536,
+    "status": "stable"
+  },
+  "action": "Plan a retrain: overdue_ratio moved a lot (the churn scores themselves are stable). At that retrain, test replacing lifetime totals with per-month rates, which would not drift with age.",
+  "reference_rows": 30749,
+  "current_rows": 3474
+}

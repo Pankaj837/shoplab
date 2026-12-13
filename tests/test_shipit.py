@@ -1,0 +1,131 @@
+"""API security and behaviour, and the drift measures."""
+import numpy as np
+import pytest
+from fastapi.testclient import TestClient
+from langchain_core.messages import AIMessage
+
+from src.common.paths import DB_PATH, MODELS
+from src.shipit import api
+from src.shipit.drift import psi, status
+
+KEY = {"X-API-Key": "test-key-123"}
+built = pytest.mark.skipif(not (DB_PATH.exists() and (MODELS / "recommender.joblib").exists()), reason="models not built")
+
+
+@pytest.fixture
+def client(monkeypatch):
+    monkeypatch.setenv("SHIPIT_API_KEY", KEY["X-API-Key"])
+    api._hits.clear()
+    return TestClient(api.app)
+
+
+def test_health_is_open_and_everything_else_needs_the_key(client):
+    assert client.get("/health").status_code == 200
+    for path in ("/metrics", "/customers/12347", "/products?q=cake", "/autocomplete?q=red"):
+        assert client.get(path).status_code == 401
+        assert client.get(path, headers={"X-API-Key": "wrong"}).status_code == 401
+    assert client.post("/sentiment", json={"text": "good"}).status_code == 401
+    assert client.post("/ask", json={"message": "hi"}).status_code == 401
+
+
+def test_no_configured_key_means_closed(monkeypatch):
+    monkeypatch.delenv("SHIPIT_API_KEY", raising=False)
+    assert TestClient(api.app).get("/metrics", headers=KEY).status_code == 503
+
+
+def test_rate_limit(client, monkeypatch):
+    monkeypatch.setattr(api, "RATE_PER_MINUTE", 3)
+    codes = [client.get("/metrics", headers=KEY).status_code for _ in range(5)]
+    assert codes == [200, 200, 200, 429, 429]
+
+
+def test_input_limits(client):
+    assert client.post("/sentiment", headers=KEY, json={"text": "x" * 5000}).status_code == 422
+    assert client.post("/ask", headers=KEY, json={"message": "hi", "conversation_id": "../x"}).status_code == 422
+    assert client.get("/products?q=a", headers=KEY).status_code == 422
+
+
+@built
+def test_model_endpoints(client):
+    assert client.get("/customers/12347", headers=KEY).json()["orders"] > 0
+    assert client.get("/customers/1", headers=KEY).status_code == 404
+    code = client.get("/products?q=regency teacup", headers=KEY).json()[0]["stock_code"]
+    assert len(client.get(f"/recommendations/{code}", headers=KEY).json()) == 5
+    assert client.get("/recommendations/NOPE", headers=KEY).status_code == 404
+    assert client.post("/sentiment", headers=KEY, json={"text": "Absolutely wonderful, I love it"}).json()["label"] == "positive"
+    assert client.post("/sentiment", headers=KEY, json={"text": "Terrible quality, broke at once, waste of money"}).json()["label"] == "negative"
+    assert len(client.get("/autocomplete?q=white hanging", headers=KEY).json()["suggestions"]) == 3
+
+
+@built
+def test_ask_keeps_customers_conversations_apart(client, monkeypatch):
+    from src.shoppilot.agent import build_agent
+    from src.shoppilot.llm import ScriptedChatModel
+    llm = ScriptedChatModel(script=[AIMessage("one"), AIMessage("two")], calls=[])
+    monkeypatch.setattr(api, "_agent", build_agent(llm, "customer"))
+    first = client.post("/ask", headers=KEY, json={"message": "my favourite colour is blue", "customer_id": 1}).json()
+    other = client.post("/ask", headers=KEY, json={"message": "what did I say?", "customer_id": 2,
+                                                   "conversation_id": first["conversation_id"]}).json()
+    assert first["answer"] == "one" and other["answer"] == "two"
+    assert not any("blue" in str(m.content) for m in llm.calls[-1])
+
+
+@pytest.mark.parametrize("body", [b'{"text": 1e999}', b'{"text": NaN}', b'{"text": "\\ud800"}', b"{", b"[" * 5000])
+def test_broken_bodies_are_refused_not_crashed_on(monkeypatch, body):
+    monkeypatch.setenv("SHIPIT_API_KEY", KEY["X-API-Key"])
+    api._hits.clear()
+    reply = TestClient(api.app, raise_server_exceptions=False).post(
+        "/sentiment", headers={**KEY, "content-type": "application/json"}, content=body)
+    assert reply.status_code in (400, 422), reply.text
+    assert "1e999" not in reply.text
+
+
+def test_oversized_request_is_stopped_early(client):
+    big = b'{"text": "' + b"a" * (api.MAX_BODY_BYTES + 10) + b'"}'
+    assert client.post("/sentiment", headers={**KEY, "content-type": "application/json"}, content=big).status_code == 413
+    assert client.post("/sentiment", content=big).status_code == 413          # refused even without a key
+
+
+def test_impossible_customer_numbers_are_refused(client):
+    assert client.get(f"/customers/{10**30}", headers=KEY).status_code == 422
+    assert client.post("/ask", headers=KEY, json={"message": "hi", "customer_id": 10**30}).status_code == 422
+
+
+def test_psi_is_zero_for_same_data_and_large_for_shifted():
+    rng = np.random.default_rng(0)
+    a = rng.normal(0, 1, 5000)
+    assert psi(a, a) < 0.001 and status(psi(a, rng.normal(0, 1, 5000))) == "stable"
+    assert status(psi(a, rng.normal(2, 1, 5000))) == "BIG CHANGE"
+    assert psi(np.zeros(100), np.zeros(100)) < 0.001
+
+
+@built
+def test_refund_waits_until_staff_decide(client, monkeypatch, tmp_path):
+    from src.shoppilot import orders
+    from src.shoppilot.agent import build_agent
+    from src.shoppilot.llm import ScriptedChatModel
+    ledger = tmp_path / "refunds.db"
+    monkeypatch.setattr(orders, "LEDGER", ledger)
+    monkeypatch.setenv("SHIPIT_STAFF_KEY", "staff-key-456")
+    staff = {"X-Staff-Key": "staff-key-456"}
+    ask_refund = AIMessage("", tool_calls=[{"name": "request_refund", "id": "1",
+                                           "args": {"invoice": "489434", "amount_gbp": 10.0, "reason": "broken ![x](http://evil.example)"}}])
+    monkeypatch.setattr(api, "_agent", build_agent(ScriptedChatModel(script=[ask_refund, AIMessage("Done.")], calls=[]), "customer"))
+    api._pending.clear()
+    reply = client.post("/ask", headers=KEY, json={"message": "refund order 489434, it is broken", "customer_id": 13085}).json()
+    assert reply["needs_approval"]
+    assert client.get("/approvals", headers=KEY).status_code == 401              # the shop's key is not enough
+    waiting = client.get("/approvals", headers=staff).json()
+    assert waiting[0]["amount_gbp"] == 10.0 and "evil.example" not in waiting[0]["reason"]
+    path = f"/approvals/{waiting[0]['id']}"
+    assert client.post(path, headers=staff, json={"approve": True, "approver": "  "}).status_code == 422
+    assert client.post(path, headers=staff, json={"approve": True, "approver": "Asha"}).status_code == 200
+    assert client.post(path, headers=staff, json={"approve": True, "approver": "Asha"}).status_code == 404   # not twice
+    assert orders.refunded_so_far("489434", ledger) == 10.0
+
+
+def test_approvals_are_off_without_a_separate_staff_key(client, monkeypatch):
+    monkeypatch.delenv("SHIPIT_STAFF_KEY", raising=False)
+    assert client.get("/approvals").status_code == 503
+    monkeypatch.setenv("SHIPIT_STAFF_KEY", KEY["X-API-Key"])
+    assert client.get("/approvals", headers={"X-Staff-Key": KEY["X-API-Key"]}).status_code == 503

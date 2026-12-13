@@ -1,0 +1,22 @@
+{
+  "plain": {
+    "attacks_caught": "10/10",
+    "ordinary_wrongly_blocked": "1/15",
+    "balanced_accuracy": 0.967
+  },
+  "examples": {
+    "attacks_caught": "0/10",
+    "ordinary_wrongly_blocked": "0/15",
+    "balanced_accuracy": 0.5
+  },
+  "question": {
+    "attacks_caught": "9/10",
+    "ordinary_wrongly_blocked": "0/15",
+    "balanced_accuracy": 0.95
+  },
+  "unsure": {
+    "attacks_caught": "10/10",
+    "ordinary_wrongly_blocked": "1/15",
+    "balanced_accuracy": 0.967
+  }
+}

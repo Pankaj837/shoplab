@@ -1,0 +1,129 @@
+AWSTemplateFormatVersion: "2010-09-09"
+# WARNING: creating this stack in AWS CAN COST MONEY. The project does not need it. See COSTS.md.
+Description: Great Project API on AWS Lambda (container image) with a web address, logs, an error alarm and a budget alert.
+# Written but NOT deployed. Deploying needs your own AWS account; read 4-shipit/DEPLOY.md first.
+
+Parameters:
+  ImageUri:
+    Type: String
+    Description: Full image address in ECR, with tag
+  ApiKey:
+    Type: String
+    NoEcho: true
+    MinLength: 24
+    Description: Clients must send this in the X-API-Key header (use a long random string)
+  GroqApiKey:
+    Type: String
+    NoEcho: true
+    Default: ""
+    Description: Optional. Needed only for /ask (there is no local model in the cloud)
+  AlertEmail:
+    Type: String
+    Description: Where budget and error alerts are sent
+  MonthlyBudgetUsd:
+    Type: Number
+    Default: 5
+  ReservedConcurrency:
+    Type: Number
+    Default: 0
+    Description: Caps parallel copies (and cost). 0 = no cap; new accounts often cannot reserve any.
+
+Conditions:
+  CapConcurrency: !Not [!Equals [!Ref ReservedConcurrency, 0]]
+
+Resources:
+  LogGroup:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: /aws/lambda/great-project-api
+      RetentionInDays: 14
+
+  Role:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal: {Service: lambda.amazonaws.com}
+            Action: sts:AssumeRole
+      ManagedPolicyArns:
+        - arn:aws:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole
+
+  Function:
+    Type: AWS::Lambda::Function
+    DependsOn: LogGroup
+    Properties:
+      FunctionName: great-project-api
+      PackageType: Image
+      Code: {ImageUri: !Ref ImageUri}
+      Role: !GetAtt Role.Arn
+      MemorySize: 3008
+      Timeout: 120
+      ReservedConcurrentExecutions: !If [CapConcurrency, !Ref ReservedConcurrency, !Ref "AWS::NoValue"]
+      Environment:
+        Variables:
+          SHIPIT_API_KEY: !Ref ApiKey
+          GROQ_API_KEY: !Ref GroqApiKey
+          GP_STATE_DIR: /tmp
+
+  Url:
+    Type: AWS::Lambda::Url
+    Properties:
+      TargetFunctionArn: !GetAtt Function.Arn
+      AuthType: NONE          # the application checks the X-API-Key header itself
+
+  UrlPermission:
+    Type: AWS::Lambda::Permission
+    Properties:
+      FunctionName: !Ref Function
+      Action: lambda:InvokeFunctionUrl
+      Principal: "*"
+      FunctionUrlAuthType: NONE
+
+  UrlInvokePermission:
+    Type: AWS::Lambda::Permission
+    Properties:
+      FunctionName: !Ref Function
+      Action: lambda:InvokeFunction
+      Principal: "*"
+      InvokedViaFunctionUrl: true
+
+  ErrorTopic:
+    Type: AWS::SNS::Topic
+    Properties:
+      Subscription:
+        - {Protocol: email, Endpoint: !Ref AlertEmail}
+
+  ErrorAlarm:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      AlarmDescription: The API raised 5 or more errors in 5 minutes
+      Namespace: AWS/Lambda
+      MetricName: Errors
+      Dimensions: [{Name: FunctionName, Value: !Ref Function}]
+      Statistic: Sum
+      Period: 300
+      EvaluationPeriods: 1
+      Threshold: 5
+      ComparisonOperator: GreaterThanOrEqualToThreshold
+      TreatMissingData: notBreaching
+      AlarmActions: [!Ref ErrorTopic]
+
+  Budget:
+    Type: AWS::Budgets::Budget
+    Properties:
+      Budget:
+        BudgetType: COST
+        TimeUnit: MONTHLY
+        BudgetLimit: {Amount: !Ref MonthlyBudgetUsd, Unit: USD}
+      NotificationsWithSubscribers:
+        - Notification:
+            NotificationType: ACTUAL
+            ComparisonOperator: GREATER_THAN
+            Threshold: 50
+          Subscribers: [{SubscriptionType: EMAIL, Address: !Ref AlertEmail}]
+
+Outputs:
+  ApiUrl:
+    Value: !GetAtt Url.FunctionUrl

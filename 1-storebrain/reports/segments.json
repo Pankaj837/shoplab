@@ -1,0 +1,85 @@
+{
+  "n_customers": 5852,
+  "k_chosen": 4,
+  "silhouette_by_k": {
+    "2": 0.27323671001942795,
+    "3": 0.2969433511698639,
+    "4": 0.30768943185476005,
+    "5": 0.2495832266837255,
+    "6": 0.21289618423360207,
+    "7": 0.20930382991489085,
+    "8": 0.20803274457208626,
+    "9": 0.20256893006074797,
+    "10": 0.19832999701089435
+  },
+  "inertia_by_k": {
+    "2": 33598.25152640753,
+    "3": 27700.793345209386,
+    "4": 23769.273703543804,
+    "5": 20284.014961602094,
+    "6": 18771.125766656027,
+    "7": 17393.133512838565,
+    "8": 16362.083370962719,
+    "9": 15519.919875147883,
+    "10": 14796.629362340977
+  },
+  "agreement_kmeans_vs_hierarchical_ARI": 0.3217157438695793,
+  "segments": [
+    {
+      "segment_id": 2,
+      "segment_name": "Champions",
+      "customers": 2249,
+      "median_recency_days": 31.0,
+      "median_orders": 8.0,
+      "median_revenue": 2938.52,
+      "total_revenue": 14632498.29,
+      "median_return_ratio": 0.0034423407917383822,
+      "share_of_customers": 0.38431305536568694,
+      "share_of_revenue": 0.8572774421215842,
+      "description": "2249 customers (38%) bring 86% of revenue; typical customer ordered 8 times, last 31 days ago, spent GBP 2,939, returned 0% of units."
+    },
+    {
+      "segment_id": 0,
+      "segment_name": "Lapsed small buyers",
+      "customers": 2660,
+      "median_recency_days": 373.0,
+      "median_orders": 2.0,
+      "median_revenue": 406.58,
+      "total_revenue": 1427612.7,
+      "median_return_ratio": 0.0,
+      "share_of_customers": 0.45454545454545453,
+      "share_of_revenue": 0.08363986378407351,
+      "description": "2660 customers (45%) bring 8% of revenue; typical customer ordered 2 times, last 373 days ago, spent GBP 407, returned 0% of units."
+    },
+    {
+      "segment_id": 1,
+      "segment_name": "Newer / occasional",
+      "customers": 865,
+      "median_recency_days": 33.0,
+      "median_orders": 2.0,
+      "median_revenue": 443.0,
+      "total_revenue": 576090.6900000001,
+      "median_return_ratio": 0.0,
+      "share_of_customers": 0.14781271360218728,
+      "share_of_revenue": 0.03375155379247671,
+      "description": "865 customers (15%) bring 3% of revenue; typical customer ordered 2 times, last 33 days ago, spent GBP 443, returned 0% of units."
+    },
+    {
+      "segment_id": 3,
+      "segment_name": "Heavy returners",
+      "customers": 78,
+      "median_recency_days": 275.0,
+      "median_orders": 2.0,
+      "median_revenue": 422.74,
+      "total_revenue": 432366.29,
+      "median_return_ratio": 0.5015723270440251,
+      "share_of_customers": 0.013328776486671223,
+      "share_of_revenue": 0.025331140301865642,
+      "description": "78 customers (1%) bring 3% of revenue; typical customer ordered 2 times, last 275 days ago, spent GBP 423, returned 50% of units."
+    }
+  ],
+  "pca_explained_variance_2d": 0.6330543822075597,
+  "trustworthiness_pca_2d": 0.8810161446053666,
+  "trustworthiness_kernel_pca_2d": 0.8389490063994611,
+  "lda_churn_direction_test_auc": 0.7547256705445845
+}

@@ -1,0 +1,11 @@
+{
+  "model": "DistilBERT fine-tuned",
+  "accuracy": 0.9356666666666666,
+  "f1": 0.9347752619128084,
+  "roc_auc": 0.9804142244982952,
+  "train_seconds": 4172.9,
+  "train_reviews": 48000,
+  "epochs": 2,
+  "parameters": 66955010,
+  "latency_ms_one_review_gpu": 5.5
+}

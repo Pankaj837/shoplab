@@ -1,0 +1,14 @@
+{
+  "raw_rows": 1067371,
+  "exact_duplicate_rows_dropped": 34335,
+  "non_product_rows_dropped": 5980,
+  "sales_rows": 1003214,
+  "return_rows": 17914,
+  "other_rows_dropped": 5928,
+  "sales_rows_without_customer": 226637,
+  "products": 4707,
+  "customers": 5852,
+  "date_from": "2009-12-01 07:45:00",
+  "date_to": "2011-12-09 12:50:00",
+  "seconds": 138
+}

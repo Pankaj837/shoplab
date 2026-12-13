@@ -1,0 +1,25 @@
+{
+  "assumed_control_rate": 0.05,
+  "target_variant_rate": 0.06,
+  "alpha": 0.05,
+  "power": 0.8,
+  "visitors_needed_per_group": 8143,
+  "simulated_result": {
+    "control_rate": 0.04899914036595849,
+    "variant_rate": 0.05599901756109542,
+    "z": 2.0026358109186035,
+    "p_value": 0.04521639315440518,
+    "variant_ci95": [
+      0.05121135275125316,
+      0.06120539961221652
+    ]
+  },
+  "false_positive_rate_by_number_of_peeks": {
+    "1": 0.04933333333333333,
+    "2": 0.078,
+    "5": 0.128,
+    "10": 0.174,
+    "20": 0.232
+  },
+  "note": "Simulated data. The lesson: fix the sample size first and do not stop early."
+}

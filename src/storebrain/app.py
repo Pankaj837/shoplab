@@ -1,0 +1,107 @@
+"""StoreBrain dashboard.   Run:  setup/py.sh -m streamlit run src/storebrain/app.py"""
+import json
+
+import numpy as np
+import pandas as pd
+import streamlit as st
+
+from src.common.paths import REPORT_DIRS
+from src.storebrain import serving
+from src.storebrain.bandit import OFFERS, POLICIES, TRUE_RATES
+
+REPORTS = REPORT_DIRS["storebrain"]
+
+st.set_page_config(page_title="StoreBrain", layout="wide")
+st.title("StoreBrain")
+st.caption("An online gift shop's data, explored and predicted. Real data: UCI Online Retail II "
+           "(UK retailer, 2009-2011, CC BY 4.0). Offer clicks and the A/B test are simulated.")
+
+
+def report(name):
+    return json.loads((REPORTS / f"{name}.json").read_text(encoding="utf-8"))
+
+
+PAGES = ["Overview", "Models", "Customers", "Churn risk", "Recommendations", "Offer picker"]
+wanted = st.query_params.get("page", "Overview")                 # a link like ...?page=Models opens that page
+page = st.sidebar.radio("Page", PAGES, index=PAGES.index(wanted) if wanted in PAGES else 0)
+
+if page == "Overview":
+    eda = report("eda")
+    c = st.columns(4)
+    c[0].metric("Sales lines", f"{eda['rows']['sales']:,}")
+    c[1].metric("Customers", f"{eda['rows']['customers']:,}")
+    c[2].metric("Products", f"{eda['rows']['products']:,}")
+    c[3].metric("UK share of revenue", f"{eda['uk_revenue_share']:.0%}")
+    st.image(str(REPORTS / "eda_monthly_revenue.png"))
+    a, b = st.columns(2)
+    a.image(str(REPORTS / "eda_countries.png"))
+    b.image(str(REPORTS / "eda_when_people_buy.png"))
+    st.write(f"The top 1% of customers bring {eda['top1pct_customers_revenue_share']:.0%} of revenue; "
+             f"the top 10% bring {eda['top10pct_customers_revenue_share']:.0%}.")
+    st.subheader("Forecast of weekly revenue")
+    st.image(str(REPORTS / "ts_forecast.png"))
+
+elif page == "Models":
+    reg, cls = report("regression"), report("classification")
+    st.subheader("Next 90 days of spend per customer (regression)")
+    st.dataframe(pd.DataFrame(reg["leaderboard_validation"]).round(3), width="stretch")
+    st.image(str(REPORTS / "reg_leaderboard.png"))
+    if (REPORTS / "clv_probabilistic.json").exists():
+        clv = report("clv_probabilistic")
+        st.subheader("A second method: how often does each customer buy, and have they left? (BG/NBD)")
+        st.write("Spend in pounds on the untouched test month. The shop uses the average of gradient boosting and BG/NBD, picked on an earlier month.")
+        st.dataframe(pd.DataFrame(clv["spend"]["test"]).T.round(3), width="stretch")
+        st.image(str(REPORTS / "clv_deciles.png"))
+    for target in ("churned", "will_return"):
+        st.subheader(f"Classification: {target}")
+        st.dataframe(pd.DataFrame(cls[target]["leaderboard_validation"]).round(3), width="stretch")
+        a, b = st.columns(2)
+        a.image(str(REPORTS / f"cls_shap_{target}.png"))
+        b.image(str(REPORTS / f"cls_leaderboard_{target}.png"))
+
+elif page == "Customers":
+    seg = report("segments")
+    st.subheader("Customer groups")
+    st.dataframe(pd.DataFrame(seg["segments"])[["segment_name", "customers", "share_of_customers", "share_of_revenue", "description"]],
+                 width="stretch")
+    st.image(str(REPORTS / "seg_projections.png"))
+    st.subheader("Look up one customer")
+    cid = st.number_input("Customer id", min_value=0, value=12347, step=1)
+    st.json(serving.customer_profile(int(cid)))
+
+elif page == "Churn risk":
+    st.write("Active customers most likely to stop buying in the next 90 days. The score ranks customers; "
+             "it is not a probability.")
+    st.dataframe(serving.top_churn_risk(25).round(3), width="stretch")
+
+elif page == "Recommendations":
+    q = st.text_input("Search a product", "lantern")
+    hits = serving.find_product(q, 8)
+    st.dataframe(pd.DataFrame(hits), width="stretch")
+    if hits:
+        pick = st.selectbox("Show what is bought with", [h["stock_code"] + "  " + h["description"] for h in hits])
+        st.dataframe(pd.DataFrame(serving.recommend(pick.split()[0], 8)), width="stretch")
+    basket = report("basket")
+    st.subheader("Strongest 'bought together' rules")
+    st.dataframe(pd.DataFrame(basket["top_rules"]).round(3), width="stretch")
+
+else:
+    st.write("Which offer should we show? Clicks here are SIMULATED from hidden click rates.")
+    rounds = st.slider("Offers shown", 200, 5000, 2000, step=200)
+    chosen = st.multiselect("Policies", [p.name for p in POLICIES], default=["random", "UCB (small bonus, c=0.1)", "Thompson sampling"])
+    rows = {}
+    for p in POLICIES:
+        if p.name not in chosen:
+            continue
+        rng = np.random.default_rng(1)
+        pol, total, curve = p(len(TRUE_RATES), rng), 0.0, []
+        for t in range(rounds):
+            arm = pol.choose(t)
+            pol.update(arm, float(rng.random() < TRUE_RATES[arm]))
+            total += TRUE_RATES.max() - TRUE_RATES[arm]
+            curve.append(total)
+        rows[p.name] = curve
+    if rows:
+        st.line_chart(pd.DataFrame(rows))
+    st.caption(f"Hidden best offer: {OFFERS[int(np.argmax(TRUE_RATES))]}. Lower regret = fewer lost clicks.")
+    st.image(str(REPORTS / "abtest.png"))

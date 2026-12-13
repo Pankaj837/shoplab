@@ -1,0 +1,99 @@
+# One online shop, four AI projects
+
+Data science, deep learning, an AI agent and cloud engineering built around one online gift shop,
+running **entirely free on a laptop** (6 GB GPU).
+
+```mermaid
+flowchart LR
+  D[(Shop database)] --> P1[StoreBrain<br>predictions and segments]
+  R[(Reviews and photos)] --> P2[ReviewLens<br>deep learning]
+  P1 --> P3[ShopPilot<br>AI help desk and analyst]
+  P2 --> P3
+  K[(Help pages)] --> P3
+  P1 --> P4[ShipIt<br>API, tests, monitoring, AWS files]
+  P2 --> P4
+  P3 --> P4
+```
+
+## Results, measured on data the models never saw
+
+| Task | Result | 95% range | Compared with |
+|---|---|---|---|
+| Which customers will stop buying (next 90 days) | ROC-AUC **0.767** (deployed model; **0.761** for the train-only ensemble) | 0.749 to 0.784 | 0.658 using only "days since last order" |
+| What a customer will spend (next 90 days) | average error **£586** (two methods averaged) | £88 better to £8 worse than the simple rule: **may be luck** | £624 "same as last 90 days", £887 "the average" |
+| Product recommendations (hit rate in top 10) | **19.9%** | 18.5% to 21.3% | 3.2% recommending bestsellers |
+| Review positive or negative | **93.6%** (DistilBERT) | 92.9% to 94.2% | 89.2% TF-IDF, 87.9% best recurrent network |
+| Clothing photos, 10 classes | **93.9%** (ResNet18) | 93.5% to 94.4% | 92.9% own CNN, 83.9% pixels + regression |
+| Finding the right help page (first result) | **96%** vector search | 87% to 99% | 76% keyword search |
+| Agent picks the right tool | **94%** of 32 requests | 80% to 98% | - |
+| Agent answer contains the key fact | **94%** of 50 questions | 84% to 98% | 80% with the smaller 3B model tried before |
+
+The range is what luck in the choice of test cases alone could give ([details](4-shipit/reports/uncertainty.md)).
+Not every result is good, and the weak ones are reported too: spend prediction barely beats the simple rule,
+the headline writers built from scratch lose to copying the first five words, and the small local model only drives the multi-step "deep agent" when given explicit orders. Details: [StoreBrain](1-storebrain/RESULTS.md),
+[ReviewLens](2-reviewlens/RESULTS.md), [ShopPilot](3-shoppilot/RESULTS.md),
+[model cards](4-shipit/MODEL_CARDS.md), [fairness check](4-shipit/reports/fairness.md),
+[drift report](4-shipit/reports/drift.md).
+
+## What it looks like
+
+| StoreBrain dashboard | ReviewLens: why it said "positive" |
+|---|---|
+| ![StoreBrain overview](assets/storebrain_overview.png) | ![ReviewLens explanation](assets/reviewlens_explain.png) |
+
+More: [one customer's profile](assets/storebrain_customer.png), [model comparison page](assets/storebrain_models.png). Screenshots are taken from the real running apps (`streamlit run ...`).
+
+## What is inside
+
+| Project | Built with |
+|---|---|
+| [**StoreBrain**](1-storebrain/README.md): cleaning, statistics, regression, classification, clustering, basket analysis, forecasting, bandits, A/B test, a customer-value model written from scratch (BG/NBD), dashboard | pandas, scikit-learn, LightGBM, XGBoost, CatBoost, PyTorch, SHAP, SciPy, Streamlit |
+| [**ReviewLens**](2-reviewlens/README.md): sentiment (with word-by-word explanations and a confidence check), autocomplete, encoder-decoder with attention, LoRA fine-tuning, image classification | PyTorch, Hugging Face Transformers, PEFT |
+| [**ShopPilot**](3-shoppilot/README.md): help desk and staff analyst with memory, tools, refunds that need a human, 7 search methods, multi-agent report, MCP server | LangChain, LangGraph, CrewAI, Chroma, FAISS, Kuzu, Ollama |
+| [**ShipIt**](4-shipit/README.md): protected API, container, CI, drift and fairness checks, AWS templates | FastAPI, Docker, GitHub Actions, CloudFormation, Glue, SageMaker |
+
+## Safety choices in the agent
+- Tools depend on who is signed in; the customer number comes from the session, never from the model.
+- Database access is read-only and time-limited; a refund is checked in code, paused, and needs a named staff member (in the API,
+  with a separate staff key). The check and the write are one locked step, so simultaneous approvals cannot pay twice.
+- Links and images are removed from answers, so hostile text cannot make a page call an outside site.
+- Numbers in reports are computed by code; model text containing other numbers is rejected or marked unverified.
+- A word filter alone stopped none of the reworded attacks, so protection does not depend on it.
+
+## Run it
+Needs Ubuntu (WSL2 works) with Python 3.12, about 20 GB of disk and, for the training steps, an NVIDIA GPU with 6 GB.
+
+1. Download *Online Retail II* from the [UCI repository](https://archive.ics.uci.edu/dataset/502) into `data/raw/`.
+2. `bash setup/setup-all.sh` installs everything, builds the database, trains the models and runs the tests
+   (the first run takes a few hours).
+3. Try it:
+
+```bash
+setup/py.sh -m streamlit run src/storebrain/app.py      # sales dashboard
+setup/py.sh -m streamlit run src/reviewlens/app.py      # review models
+setup/start-ollama.sh && setup/py.sh -m streamlit run src/shoppilot/app.py   # AI help desk
+```
+
+## Cost
+Free. Paid services are refused unless switched on by hand: see [COSTS.md](COSTS.md).
+
+## Honest limits
+- The AWS parts and the container are **written and checked on a laptop, never deployed**.
+- Offer clicks and the A/B test are **simulated**. Help pages, test questions and support tickets are **invented**.
+- Reviews and clothing photos are public datasets that do not come from this shop.
+- The shop data is from 2009-2011.
+- The agent tests are small (32 tool requests, 50 questions, 12 + 10 attack messages written by the author), so differences of a few points are noise.
+- The number check on model-written notes finds invented numbers, not a real number attached to the wrong name.
+- The chat model and the search method were picked using the same questions they are scored on, so those two scores are likely a little high.
+- The one-command setup has only been run on the author's own laptop. A rebuild there from a fresh copy gave the same classic
+  machine-learning, sentiment and agent scores; the image and headline models, trained on the GPU, moved by under 1 point.
+
+## Data
+[UCI Online Retail II](https://archive.ics.uci.edu/dataset/502) (CC BY 4.0), Amazon Review Polarity (Apache-2.0),
+Fashion-MNIST (MIT).
+
+Models (downloaded by the setup, not stored here): Qwen3-4B, Qwen2.5-0.5B, DistilBERT and the two MiniLM search models
+(all Apache-2.0), and ResNet18 with ImageNet weights from torchvision.
+
+## Licence
+MIT: see [LICENSE](LICENSE).

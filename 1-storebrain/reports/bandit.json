@@ -1,0 +1,44 @@
+{
+  "offers": [
+    "free postage",
+    "10% off",
+    "bundle of 3",
+    "new arrivals",
+    "gift wrap",
+    "flash sale"
+  ],
+  "true_click_rates_simulated": {
+    "free postage": 0.04,
+    "10% off": 0.05,
+    "bundle of 3": 0.07,
+    "new arrivals": 0.045,
+    "gift wrap": 0.03,
+    "flash sale": 0.055
+  },
+  "rounds": 5000,
+  "runs": 100,
+  "ucb_regret_by_constant": {
+    "0.02": 29.185166666667065,
+    "0.05": 40.04950000000042,
+    "0.1": 58.33883333333423,
+    "0.2": 69.85766666666785,
+    "0.5": 85.02866666666846,
+    "1.0": 91.67216666666907,
+    "2.0": 96.05700000000252
+  },
+  "final_regret": {
+    "random": 108.27905000000375,
+    "epsilon-greedy (0.1)": 51.395400000000876,
+    "UCB1": 96.3845500000026,
+    "UCB (small bonus, c=0.1)": 57.26345000000073,
+    "Thompson sampling": 50.92110000000066
+  },
+  "share_of_shows_on_best_offer": {
+    "random": 0.164,
+    "epsilon-greedy (0.1)": 0.6282,
+    "UCB1": 0.253,
+    "UCB (small bonus, c=0.1)": 0.3934,
+    "Thompson sampling": 0.6024
+  },
+  "note": "Clicks are simulated. Real click data would be needed before trusting these rates."
+}

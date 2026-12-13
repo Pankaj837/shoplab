@@ -1,0 +1,29 @@
+.env
+data/
+models/
+*.pt
+*.safetensors
+*.joblib
+*.db
+*.log
+__pycache__/
+.pytest_cache/
+.venv/
+catboost_info/
+
+# working notes stay on this laptop: only these two top-level pages are published
+/*.md
+!/README.md
+!/COSTS.md
+*/PLAN.md
+docs/
+setup/prepush_check.py
+# helpers for the author's own laptop only
+setup/boost-wsl.bat
+setup/install-env.sh
+# third-party headlines from a live web search
+3-shoppilot/reports/news_digest.md
+
+# run-time files
+3-shoppilot/reports/usage.jsonl
+3-shoppilot/deep_workspace/notes/

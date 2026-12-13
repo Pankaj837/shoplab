@@ -1,0 +1,84 @@
+"""The numbers on the front page must be the numbers in the report files, so the two cannot drift apart."""
+import json
+import re
+
+import pytest
+
+from src.common.paths import REPORT_DIRS, ROOT
+
+README = (ROOT / "README.md").read_text(encoding="utf-8")
+
+
+def report(project, name):
+    return json.loads((REPORT_DIRS[project] / f"{name}.json").read_text(encoding="utf-8"))
+
+
+def row(start):
+    return next(line for line in README.splitlines() if line.startswith(f"| {start}"))
+
+
+def near(value, text, label, points):
+    """Training on a GPU is not repeatable to the last decimal, so a rebuilt model may move a little. The number on the
+    front page must be within `points` percentage points of the one in the report."""
+    printed = re.search(rf"([0-9]+(?:\.[0-9]+)?)%\**\s*\(?{re.escape(label)}", text)
+    assert printed, f"no number before {label!r} in: {text}"
+    assert abs(float(printed.group(1)) - value * 100) <= points, (label, printed.group(1), value)
+
+
+def test_machine_learning_rows():
+    churn = report("storebrain", "classification")["churned"]
+    assert f"**{churn['test_metrics_winner']['roc_auc']:.3f}** for the train-only" in row("Which customers")
+    assert f"{churn['test_auc_of_one_feature_baseline']:.3f} using only" in row("Which customers")
+    spend = report("storebrain", "clv_probabilistic")["spend"]["test"]
+    text = row("What a customer will spend")
+    for key in ("average of those two", "rule: next 90 days = last 90 days", "mean of training months"):
+        assert f"£{spend[key]['mae_gbp']:.0f}" in text, key
+    hits = report("storebrain", "basket")["recommender_hit_rate_at_10"]
+    text = row("Product recommendations")
+    assert f"**{hits['item-item cosine']['hit_rate']:.1%}**" in text and f"{hits['most popular items']['hit_rate']:.1%}" in text
+
+
+def test_deep_learning_rows():
+    near(report("reviewlens", "transformer_sentiment")["accuracy"], row("Review positive"), "DistilBERT", 0.5)
+    rnn = report("reviewlens", "rnn_models")
+    chosen = next(r for r in rnn["results"] if r["model"] == rnn["best"])           # picked on validation, not on test
+    near(chosen["accuracy"], row("Review positive"), "best recurrent", 1.5)
+    pixels, own, resnet = (r["test_accuracy"] for r in report("reviewlens", "vision")["results"])
+    near(resnet, row("Clothing photos"), "ResNet18", 0.5)
+    near(own, row("Clothing photos"), "own CNN", 0.5)
+    near(pixels, row("Clothing photos"), "pixels", 0.5)
+
+
+def test_assistant_rows():
+    search = report("shoppilot", "rag_eval")["results"]
+    text = row("Finding the right help page")
+    assert f"**{search['vector (Chroma)']['hit@1']:.0%}**" in text and f"{search['keyword (BM25)']['hit@1']:.0%} keyword" in text
+    tools = report("shoppilot", "tool_eval")
+    assert f"**{tools['accuracy']:.0%}** of {tools['n']} requests" in row("Agent picks")
+    answers = report("shoppilot", "answer_eval")
+    assert f"**{answers['key_fact_rate']:.0%}** of {answers['n']} questions" in row("Agent answer")
+
+
+@pytest.mark.parametrize("task,start", [
+    ("churn: deployed model, ROC-AUC", "Which customers"),
+    ("recommendations: hidden item in top 10", "Product recommendations"),
+    ("reviews: DistilBERT accuracy", "Review positive"),
+    ("clothing photos: best accuracy", "Clothing photos"),
+])
+def test_the_ranges_on_the_front_page(task, start):
+    rows = {r["task"]: r for r in report("shipit", "uncertainty")["rows"]}
+    assert rows[task]["95% range"] in row(start)
+    assert rows[task]["measured"] in row(start)
+
+
+def test_every_local_link_on_the_front_page_exists():
+    import re
+    for target in re.findall(r"\]\(([^)#]+)\)", README):
+        if not target.startswith("http"):
+            assert (ROOT / target).exists(), target
+
+
+def test_share_range_is_the_wilson_interval():
+    from src.shipit.uncertainty import share_range
+    lo, hi = share_range(0.5, 100)
+    assert lo == pytest.approx(0.4038, abs=5e-4) and hi == pytest.approx(0.5962, abs=5e-4)

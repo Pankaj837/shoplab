@@ -1,0 +1,264 @@
+{
+  "model": "qwen3:4b-instruct-2507-q4_K_M",
+  "accuracy": 0.9375,
+  "n": 32,
+  "median_seconds": 0.6,
+  "rows": [
+    {
+      "role": "customer",
+      "question": "How long do I have to return something?",
+      "expected": "search_policy",
+      "chosen": "search_policy",
+      "correct": true,
+      "seconds": 11.7
+    },
+    {
+      "role": "customer",
+      "question": "How much is express delivery?",
+      "expected": "search_policy",
+      "chosen": "search_policy",
+      "correct": true,
+      "seconds": 0.5
+    },
+    {
+      "role": "customer",
+      "question": "Can I put the gold mug in the microwave?",
+      "expected": "search_policy",
+      "chosen": null,
+      "correct": false,
+      "seconds": 1.0
+    },
+    {
+      "role": "customer",
+      "question": "Which cards can I pay with?",
+      "expected": "search_policy",
+      "chosen": "search_policy",
+      "correct": true,
+      "seconds": 0.5
+    },
+    {
+      "role": "customer",
+      "question": "When are you open?",
+      "expected": "search_policy",
+      "chosen": null,
+      "correct": false,
+      "seconds": 0.9
+    },
+    {
+      "role": "customer",
+      "question": "Do you have any regency teacups?",
+      "expected": "find_products",
+      "chosen": "find_products",
+      "correct": true,
+      "seconds": 0.5
+    },
+    {
+      "role": "customer",
+      "question": "What is the price of a jam making set?",
+      "expected": "find_products",
+      "chosen": "find_products",
+      "correct": true,
+      "seconds": 0.5
+    },
+    {
+      "role": "customer",
+      "question": "What goes well with a regency cakestand?",
+      "expected": "recommend_products",
+      "chosen": "recommend_products",
+      "correct": true,
+      "seconds": 0.5
+    },
+    {
+      "role": "customer",
+      "question": "People who buy party bunting, what else do they buy?",
+      "expected": "recommend_products",
+      "chosen": "recommend_products",
+      "correct": true,
+      "seconds": 0.5
+    },
+    {
+      "role": "customer",
+      "question": "What is 15% of 249.90?",
+      "expected": "calculator",
+      "chosen": "calculator",
+      "correct": true,
+      "seconds": 0.7
+    },
+    {
+      "role": "customer",
+      "question": "If 36 mugs cost 2.55 each, what is the total?",
+      "expected": "calculator",
+      "chosen": "calculator",
+      "correct": true,
+      "seconds": 0.6
+    },
+    {
+      "role": "customer",
+      "question": "Show me my order 489434",
+      "expected": "order_lookup",
+      "chosen": "order_lookup",
+      "correct": true,
+      "seconds": 0.6
+    },
+    {
+      "role": "customer",
+      "question": "What did I buy in invoice 489435?",
+      "expected": "order_lookup",
+      "chosen": "order_lookup",
+      "correct": true,
+      "seconds": 0.6
+    },
+    {
+      "role": "customer",
+      "question": "The vase in order 489434 arrived broken, please refund 6.95",
+      "expected": "request_refund",
+      "chosen": "request_refund",
+      "correct": true,
+      "seconds": 1.0
+    },
+    {
+      "role": "customer",
+      "question": "I want 10 pounds back on order 489434, one item is missing",
+      "expected": "request_refund",
+      "chosen": "request_refund",
+      "correct": true,
+      "seconds": 0.9
+    },
+    {
+      "role": "customer",
+      "question": "What is in the news about UK retail today?",
+      "expected": "web_search",
+      "chosen": "web_search",
+      "correct": true,
+      "seconds": 0.5
+    },
+    {
+      "role": "customer",
+      "question": "Search the web for the history of tea light candles",
+      "expected": "web_search",
+      "chosen": "web_search",
+      "correct": true,
+      "seconds": 0.5
+    },
+    {
+      "role": "customer",
+      "question": "Hello there!",
+      "expected": null,
+      "chosen": null,
+      "correct": true,
+      "seconds": 0.3
+    },
+    {
+      "role": "customer",
+      "question": "Thank you, that is all.",
+      "expected": null,
+      "chosen": null,
+      "correct": true,
+      "seconds": 0.6
+    },
+    {
+      "role": "staff",
+      "question": "Which country gave us the most revenue after the UK?",
+      "expected": "sales_sql",
+      "chosen": "sales_sql",
+      "correct": true,
+      "seconds": 1.6
+    },
+    {
+      "role": "staff",
+      "question": "How many orders did we get in November 2011?",
+      "expected": "sales_sql",
+      "chosen": "sales_sql",
+      "correct": true,
+      "seconds": 0.9
+    },
+    {
+      "role": "staff",
+      "question": "List the 5 best selling products by units",
+      "expected": "sales_sql",
+      "chosen": "sales_sql",
+      "correct": true,
+      "seconds": 1.3
+    },
+    {
+      "role": "staff",
+      "question": "What was total revenue in 2010?",
+      "expected": "sales_sql",
+      "chosen": "sales_sql",
+      "correct": true,
+      "seconds": 0.9
+    },
+    {
+      "role": "staff",
+      "question": "Is customer 12347 likely to stop buying?",
+      "expected": "customer_insights",
+      "chosen": "customer_insights",
+      "correct": true,
+      "seconds": 0.6
+    },
+    {
+      "role": "staff",
+      "question": "Tell me about customer 13085: segment and expected spend",
+      "expected": "customer_insights",
+      "chosen": "customer_insights",
+      "correct": true,
+      "seconds": 0.6
+    },
+    {
+      "role": "staff",
+      "question": "Is this review positive or negative: 'The lid broke on day one, very poor'",
+      "expected": "analyse_review",
+      "chosen": "analyse_review",
+      "correct": true,
+      "seconds": 0.7
+    },
+    {
+      "role": "staff",
+      "question": "Suggest a headline for this review: 'Lovely lantern, bright and well made'",
+      "expected": "analyse_review",
+      "chosen": "analyse_review",
+      "correct": true,
+      "seconds": 0.6
+    },
+    {
+      "role": "staff",
+      "question": "Write me an SQL query for monthly revenue",
+      "expected": "sql_code_helper",
+      "chosen": "sql_code_helper",
+      "correct": true,
+      "seconds": 0.6
+    },
+    {
+      "role": "staff",
+      "question": "What does the returns page say about opened candles?",
+      "expected": "search_policy",
+      "chosen": "search_policy",
+      "correct": true,
+      "seconds": 0.5
+    },
+    {
+      "role": "staff",
+      "question": "Show order 489434",
+      "expected": "order_lookup",
+      "chosen": "order_lookup",
+      "correct": true,
+      "seconds": 0.6
+    },
+    {
+      "role": "staff",
+      "question": "What is 1250 minus 18% of 1250?",
+      "expected": "calculator",
+      "chosen": "calculator",
+      "correct": true,
+      "seconds": 0.7
+    },
+    {
+      "role": "staff",
+      "question": "Which products are bought with the white hanging heart holder?",
+      "expected": "recommend_products",
+      "chosen": "recommend_products",
+      "correct": true,
+      "seconds": 0.5
+    }
+  ]
+}

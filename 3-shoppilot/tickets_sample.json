@@ -1,0 +1,14 @@
+[
+ {"id": 1, "category": "damaged", "text": "Hello, the glass lantern I ordered arrived with one side completely shattered. The box was crushed. I have photos. Can you send another one before Friday? It is a present."},
+ {"id": 2, "category": "delivery", "text": "My order was dispatched twelve days ago and the tracking page has not changed since. Where is my parcel?"},
+ {"id": 3, "category": "refund", "text": "I returned two cushion covers three weeks ago and still have not seen the money on my card. Please check."},
+ {"id": 4, "category": "wholesale", "text": "We run a small tea shop in York and would like to open a trade account. What is the minimum order and do you offer a discount for 100 mugs?"},
+ {"id": 5, "category": "praise", "text": "Just wanted to say the cake stand is gorgeous and arrived early. My daughter loved it. Thank you!"},
+ {"id": 6, "category": "payment", "text": "I was charged twice for the same order this morning. This is really frustrating, please fix it today."},
+ {"id": 7, "category": "product", "text": "Is the gold trimmed mug safe to put in the dishwasher? I do not want to ruin it."},
+ {"id": 8, "category": "cancel", "text": "Please cancel the order I placed an hour ago, I picked the wrong colour."},
+ {"id": 9, "category": "damaged", "text": "The string of lights stopped working after one month. I have not dropped it or anything. What can you do?"},
+ {"id": 10, "category": "delivery", "text": "Can you deliver to the Isle of Skye and how much extra is it?"},
+ {"id": 11, "category": "refund", "text": "The wrong item came: I ordered a red tea set and got a blue one. I want my money back, not an exchange."},
+ {"id": 12, "category": "product", "text": "Will the Christmas bunting be back in stock this year? It sold out very quickly."}
+]

@@ -1,0 +1,35 @@
+name: container
+# Builds the API image and checks that the service starts and refuses requests without a key.
+# The trained models and the database are not in the repository, so empty stand-ins are used: this tests the image
+# (base layers, pinned packages, the baked-in embedding model, the start command), not the model answers.
+
+on:
+  push:
+    paths: [Dockerfile, .dockerignore, requirements-api.txt, "src/**", ".github/workflows/container.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v7
+      - name: Stand-ins for the trained files
+        run: |
+          mkdir -p models/distilbert_sentiment data/processed
+          touch models/placeholder.joblib models/autocomplete.pt models/distilbert_sentiment/placeholder data/processed/store.db
+      - name: Build
+        run: docker build -t great-project-api .
+      - name: Start and check
+        run: |
+          docker run -d --name api -p 8000:8000 -e SHIPIT_API_KEY=ci-only-not-a-secret great-project-api
+          for i in $(seq 1 30); do curl -sf http://127.0.0.1:8000/health && break; sleep 2; done
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8000/metrics)" = 401
+          curl -sf -H "X-API-Key: ci-only-not-a-secret" http://127.0.0.1:8000/metrics
+          test "$(docker exec api id -u)" != 0
+      - name: Logs
+        if: always()
+        run: docker logs api

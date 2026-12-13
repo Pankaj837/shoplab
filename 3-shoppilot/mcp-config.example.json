@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "great-project-store": {
+      "command": "wsl",
+      "args": ["-e", "bash", "/path/to/great-project/setup/mcp.sh"]
+    }
+  }
+}

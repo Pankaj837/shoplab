@@ -1,0 +1,62 @@
+{
+  "results": [
+    {
+      "model": "bigram counts (last word only)",
+      "top1": 0.34609861177596934,
+      "top3": 0.5074198180947822,
+      "train_seconds": 0
+    },
+    {
+      "model": "LSTM (reads the whole prefix)",
+      "top1": 0.45189085686931546,
+      "top3": 0.585447582575395,
+      "val_top3": 0.5902912621359223,
+      "train_seconds": 15.3
+    },
+    {
+      "model": "GRU (reads the whole prefix)",
+      "top1": 0.44518908568693155,
+      "top3": 0.5887984681665869,
+      "val_top3": 0.5966019417475729,
+      "train_seconds": 11.9
+    }
+  ],
+  "best": "gru",
+  "examples": {
+    "red": [
+      "retrospot",
+      "spotty",
+      "gingham"
+    ],
+    "white hanging": [
+      "beads",
+      "heart",
+      "egg"
+    ],
+    "set of 6": [
+      "t-lights",
+      "ribbons",
+      "snack"
+    ],
+    "vintage": [
+      "bead",
+      "notebook",
+      "red"
+    ],
+    "heart": [
+      "t-light",
+      "of",
+      "shape"
+    ],
+    "paper": [
+      "lantern",
+      "chain",
+      "bunting"
+    ]
+  },
+  "n_names": 4706,
+  "vocab": 1320,
+  "test_prefixes": 2089,
+  "chosen_on": "validation names",
+  "note": "Names are split by product, but many names are variants of each other (colours, sizes), which makes the task easier."
+}

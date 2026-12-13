@@ -1,0 +1,29 @@
+name: tests
+# Runs on every push and pull request. The data and trained models are not in the repository, so the tests
+# that need them are skipped here; everything else (safety rules, agent logic, API security) runs.
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install
+        run: |
+          pip install torch==2.14.1 --index-url https://download.pytorch.org/whl/cpu
+          pip install -r requirements-ci.txt
+      - name: Code check
+        run: ruff check .
+      - name: Test
+        run: python -m pytest -q
+        env:
+          PYTHONPATH: .

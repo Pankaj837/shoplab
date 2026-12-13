@@ -1,0 +1,48 @@
+name: deploy
+# Runs ONLY when you press "Run workflow". It tests, builds the image and updates the Lambda function.
+# Needs (repository Settings > Variables): AWS_ROLE_ARN, AWS_REGION, ARTIFACT_BUCKET.
+# The role is assumed with GitHub's short-lived token, so no AWS keys are stored in GitHub.
+# NOT YET RUN.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency: deploy
+
+jobs:
+  deploy:
+    if: vars.ALLOW_PAID_SERVICES == 'yes'      # AWS can bill you: off unless you set this variable
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Test first
+        run: |
+          pip install torch==2.14.1 --index-url https://download.pytorch.org/whl/cpu
+          pip install -r requirements-ci.txt
+          PYTHONPATH=. python -m pytest -q
+      - uses: aws-actions/configure-aws-credentials@v6
+        with:
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION }}
+      - id: ecr
+        uses: aws-actions/amazon-ecr-login@v2
+      - name: Fetch the data and models (not stored in git)
+        run: |
+          aws s3 cp "s3://${{ vars.ARTIFACT_BUCKET }}/artifacts/store.db" data/processed/store.db
+          aws s3 sync "s3://${{ vars.ARTIFACT_BUCKET }}/artifacts/models" models
+      - name: Build, push and update
+        run: |
+          IMAGE="${{ steps.ecr.outputs.registry }}/great-project-api:${GITHUB_SHA}"
+          docker build --platform linux/amd64 --provenance=false -t "$IMAGE" .
+          docker push "$IMAGE"
+          aws lambda update-function-code --function-name great-project-api --image-uri "$IMAGE"
+          aws lambda wait function-updated --function-name great-project-api

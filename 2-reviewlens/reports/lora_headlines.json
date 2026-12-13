@@ -1,0 +1,83 @@
+{
+  "results": [
+    {
+      "model": "Qwen2.5-0.5B-Instruct, no training",
+      "rouge1": 0.10182570913559845,
+      "rouge2": 0.01545924620615023,
+      "rougeL": 0.09434579336853098
+    },
+    {
+      "model": "Qwen2.5-0.5B-Instruct + LoRA",
+      "rouge1": 0.11121972400377973,
+      "rouge2": 0.03560427194637721,
+      "rougeL": 0.10724975675053074,
+      "train_seconds": 1782.4
+    },
+    {
+      "model": "from-scratch encoder-decoder (no attention)",
+      "rouge1": 0.07150327221142046,
+      "rouge2": 0.010333333333333333,
+      "rougeL": 0.06905089125903952
+    },
+    {
+      "model": "from-scratch encoder-decoder + attention",
+      "rouge1": 0.07441764993978615,
+      "rouge2": 0.011577342047930284,
+      "rougeL": 0.07146188485863408
+    }
+  ],
+  "trainable_parameters": 8798208,
+  "total_parameters": 502830976,
+  "train_reviews": 5000,
+  "test_reviews": 300,
+  "examples": [
+    {
+      "review": "It was the recommended set in my sons elementary school. I think meets all requirements for beginners.He likes is - it has nice color ( we pick blue). He is also happy withe the book. The price is good as well much cheeper than in music store.",
+      "true_title": "Perfect for beginners.",
+      "base": "\"Recommended Set: A Great Choice for Elementary School Students with Nice Color and Happy",
+      "lora": "Great Book"
+    },
+    {
+      "review": "I purchased this software and when I tried to load it on my PDA's, I got an error message that said the program could not read the serial number of my device. After trying to load the software on a DELL Axim X5 and a Toshiba E335 PDA and getting the ",
+      "true_title": "Be careful of the fine print",
+      "base": "\"Error Message Confirms Device Not Supported - EIDOS Solution for Troub",
+      "lora": "Not supported by EIDOS"
+    },
+    {
+      "review": "The sound quality on these headphones is pretty much what you would expect from Sony for this price, i.e., not spectacular but good treble, slightly less good bass. To be honest, if you're jogging, you'd hardly notice unless you're used to awesome so",
+      "true_title": "Good phones, I'm spoiled by our shrinking electronics",
+      "base": "Sony Headphones: Not Just Sound Quality, But Portability Too",
+      "lora": "Not great for music lovers"
+    },
+    {
+      "review": "Although the delivery of this product was very quick, the DVD skips greatly. The skips work themselves out, but as a mother of a three year old who insists on watching the movie at bedtime, it is very annoying to watch the movie on constant pause.",
+      "true_title": "Transformers DVD",
+      "base": "\"Product Delivery Fails; DVD Skips Uncomfortably, Mother's Bed",
+      "lora": "Very Disappointing"
+    },
+    {
+      "review": "Brian Haig makes The Kingmaker another book you are unable to put down. His main character, Sean Drummond, takes you through his client interviews and investigations with characters you'd love to meet. Great find!",
+      "true_title": "The Kingmaker",
+      "base": "\"Brian Haig's 'The Kingmaker' Delivers an Unforgettable Experience",
+      "lora": "A great read"
+    },
+    {
+      "review": "I rented this game from blockbuster and hated it. I played it for about three minutes then turned it off. The graphics are pukey, the controls are pukey, the sound is pukey, and everything around it is pukey. Don't rent it, don't buy it. Thank You.",
+      "true_title": "this game is the worst game that I have ever played.",
+      "base": "\"Game of Thrones: The Ultimate Review - Hated It to Death!\"",
+      "lora": "Don't Rent It"
+    },
+    {
+      "review": "Swiss Diamond touts that you can treat this pan as any normal pan, using metal utensils and you won't have to worry about it flaking like low quality non stick pans.We used it delicately and used only non-stick utensils and it flaked within weeks of ",
+      "true_title": "Terrible quality not backed by company - BUYER BEWARE",
+      "base": "Swiss Diamond Pan Flakes Within Weeks, Wasting Money on Quality Warranty (",
+      "lora": "Don't waste your money"
+    },
+    {
+      "review": "This is my favorite product by Dr. McDougall. It tastes amazing and is very healthy. I'm addicted to it now. I eat one a day when I buy a 6 pack. I highly recommend it for anyone - vegan or not. Just great!",
+      "true_title": "love this product!",
+      "base": "\"Dr. McDougall's Best-Rated Product: A Delicious and Health",
+      "lora": "Great Product"
+    }
+  ]
+}

@@ -1,0 +1,154 @@
+{
+  "reviews_scored": 6000,
+  "accuracy": 0.936,
+  "calibration": {
+    "ece": 0.03330770308966836,
+    "bins": [
+      {
+        "confidence_from": 0.5,
+        "reviews": 57,
+        "mean_confidence": 0.5249984568601246,
+        "accuracy": 0.47368421052631576
+      },
+      {
+        "confidence_from": 0.55,
+        "reviews": 46,
+        "mean_confidence": 0.5733658714189199,
+        "accuracy": 0.5869565217391305
+      },
+      {
+        "confidence_from": 0.6,
+        "reviews": 46,
+        "mean_confidence": 0.6219613329488071,
+        "accuracy": 0.5217391304347826
+      },
+      {
+        "confidence_from": 0.65,
+        "reviews": 44,
+        "mean_confidence": 0.6743829660679568,
+        "accuracy": 0.7727272727272727
+      },
+      {
+        "confidence_from": 0.7,
+        "reviews": 59,
+        "mean_confidence": 0.7282084795540683,
+        "accuracy": 0.5932203389830508
+      },
+      {
+        "confidence_from": 0.75,
+        "reviews": 69,
+        "mean_confidence": 0.7758930247043458,
+        "accuracy": 0.7101449275362319
+      },
+      {
+        "confidence_from": 0.8,
+        "reviews": 86,
+        "mean_confidence": 0.8264043938906682,
+        "accuracy": 0.6162790697674418
+      },
+      {
+        "confidence_from": 0.85,
+        "reviews": 111,
+        "mean_confidence": 0.8777970732992937,
+        "accuracy": 0.7837837837837838
+      },
+      {
+        "confidence_from": 0.9,
+        "reviews": 255,
+        "mean_confidence": 0.9289350873993043,
+        "accuracy": 0.8235294117647058
+      },
+      {
+        "confidence_from": 0.95,
+        "reviews": 5227,
+        "mean_confidence": 0.9928205751822589,
+        "accuracy": 0.9699636502774058
+      }
+    ]
+  },
+  "errors": {
+    "count": 384,
+    "rate": 0.064,
+    "confident_95_plus": 157,
+    "share_of_errors_that_were_confident": 0.4088541666666667,
+    "most_confident_mistakes": [
+      {
+        "review": "Author fills too many pages with historical information vice carving information. I would have preferred more instruction on various wraping materials and techniques",
+        "title": "Good",
+        "true": "positive",
+        "model_said": "negative",
+        "confidence": 0.998
+      },
+      {
+        "review": "I don't know what's wrong with Corelle but their mugs just suck. They use poor material to make the mugs. It's a total waste of its nice design.",
+        "title": "Nice design poor quality of material",
+        "true": "positive",
+        "model_said": "negative",
+        "confidence": 0.998
+      },
+      {
+        "review": "This show is too funny. Kenny is rude and crude. If you like Danny Mcbrides humor you will love this show.",
+        "title": "Can't Wait for Season 2 on DVD",
+        "true": "positive",
+        "model_said": "negative",
+        "confidence": 0.998
+      },
+      {
+        "review": "This is a really lovely telling of the Christmas story. The intricate paper cut-outs of six Christmas scenes along with a one sentence description of the scene are so well done that I bought a copy for myself as well as for the da",
+        "title": "Beautiful Book",
+        "true": "negative",
+        "model_said": "positive",
+        "confidence": 0.998
+      },
+      {
+        "review": "disk skips during music. very disappointing.would have liked to have known this. thought that it was supppose to be in better condition.",
+        "title": "messed up disk",
+        "true": "positive",
+        "model_said": "negative",
+        "confidence": 0.998
+      },
+      {
+        "review": "This little dog is just too cute. As a corgi owner, I wanted one of these for myself, but I have also given one as a gift to a little boy who absolutley loves his Kirby.",
+        "title": "So cute",
+        "true": "positive",
+        "model_said": "negative",
+        "confidence": 0.997
+      }
+    ]
+  },
+  "deletion_test": {
+    "reviews": 300,
+    "words_deleted": 3,
+    "methods": {
+      "leave-one-out": {
+        "strongest evidence for the answer": {
+          "mean_confidence_lost": 0.2848683746103115,
+          "answer_flipped_share": 0.30666666666666664
+        },
+        "random words": {
+          "mean_confidence_lost": 0.04225495747550191,
+          "answer_flipped_share": 0.05333333333333334
+        },
+        "strongest evidence against the answer": {
+          "mean_confidence_lost": -0.026890084576403652,
+          "answer_flipped_share": 0.0
+        }
+      },
+      "sampled": {
+        "strongest evidence for the answer": {
+          "mean_confidence_lost": 0.3757922449472266,
+          "answer_flipped_share": 0.4033333333333333
+        },
+        "random words": {
+          "mean_confidence_lost": 0.04225495747550191,
+          "answer_flipped_share": 0.05333333333333334
+        },
+        "strongest evidence against the answer": {
+          "mean_confidence_lost": -0.02340277309622048,
+          "answer_flipped_share": 0.0
+        }
+      }
+    },
+    "note": "reviews of 8-60 words; only the first 60 words can be explained"
+  }
+}

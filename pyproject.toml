@@ -1,0 +1,15 @@
+[tool.ruff]
+line-length = 140
+target-version = "py312"
+extend-exclude = ["data", "models", "catboost_info", "infra/hf-space"]
+
+[tool.ruff.lint]
+# E/W: style errors, F: real mistakes (unused or missing names), B: likely bugs, I: import order
+select = ["E", "W", "F", "B", "I"]
+ignore = ["E501", "B905", "E741", "E702"]   # style only: long lines in tables/prompts, zip strictness, one-letter names, compact training loops
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["B017"]   # several tests only need "this input is refused", whatever the exact error type
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

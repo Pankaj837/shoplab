@@ -1,0 +1,39 @@
+{
+  "leaderboard": [
+    {
+      "model": "seasonal naive (same week last year)",
+      "mae_kgbp": 35.675268999999986,
+      "smape": 0.13202644286427948
+    },
+    {
+      "model": "LightGBM on lags",
+      "mae_kgbp": 35.70867939920385,
+      "smape": 0.12952115550965043
+    },
+    {
+      "model": "seasonal naive x recent growth",
+      "mae_kgbp": 43.63782415775478,
+      "smape": 0.14892536418645727
+    },
+    {
+      "model": "Holt damped trend",
+      "mae_kgbp": 53.23990507124502,
+      "smape": 0.1877099776017505
+    },
+    {
+      "model": "ARIMA(1,0,1) + yearly Fourier terms",
+      "mae_kgbp": 57.584196845839145,
+      "smape": 0.20648641482954555
+    },
+    {
+      "model": "naive (last week)",
+      "mae_kgbp": 58.93526100000001,
+      "smape": 0.2121754090026465
+    }
+  ],
+  "test_weeks": 10,
+  "n_weeks_total": 104,
+  "test_from": "2011-10-02",
+  "test_to": "2011-12-04",
+  "caveat": "Only about two years of history: one seasonal cycle for training, so seasonal methods have a single example."
+}

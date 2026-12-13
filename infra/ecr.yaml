@@ -1,0 +1,18 @@
+AWSTemplateFormatVersion: "2010-09-09"
+# WARNING: creating this stack in AWS CAN COST MONEY. The project does not need it. See COSTS.md.
+Description: Great Project - container registry (create this first, then push the image).
+Resources:
+  Repository:
+    Type: AWS::ECR::Repository
+    Properties:
+      RepositoryName: great-project-api
+      ImageScanningConfiguration:
+        ScanOnPush: true
+      LifecyclePolicy:
+        LifecyclePolicyText: |
+          {"rules":[{"rulePriority":1,"description":"keep the last 3 images",
+          "selection":{"tagStatus":"any","countType":"imageCountMoreThan","countNumber":3},
+          "action":{"type":"expire"}}]}
+Outputs:
+  RepositoryUri:
+    Value: !GetAtt Repository.RepositoryUri

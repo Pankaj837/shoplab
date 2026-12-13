@@ -1,0 +1,64 @@
+{
+  "rows": [
+    {
+      "task": "churn: deployed model, ROC-AUC",
+      "measured": "0.767",
+      "95% range": "0.749 to 0.784",
+      "test cases": 2780
+    },
+    {
+      "task": "churn: days since last order, ROC-AUC",
+      "measured": "0.658",
+      "95% range": "0.637 to 0.679",
+      "test cases": 2780
+    },
+    {
+      "task": "churn: model minus that rule (same customers)",
+      "measured": "0.108",
+      "95% range": "0.087 to 0.129",
+      "test cases": 2780
+    },
+    {
+      "task": "recommendations: hidden item in top 10",
+      "measured": "19.9%",
+      "95% range": "18.5% to 21.3%",
+      "test cases": 3000
+    },
+    {
+      "task": "reviews: DistilBERT accuracy",
+      "measured": "93.6%",
+      "95% range": "92.9% to 94.2%",
+      "test cases": 6000
+    },
+    {
+      "task": "clothing photos: best accuracy",
+      "measured": "93.9%",
+      "95% range": "93.5% to 94.4%",
+      "test cases": 10000
+    },
+    {
+      "task": "help-page search: right page first",
+      "measured": "96.0%",
+      "95% range": "86.5% to 98.9%",
+      "test cases": 50
+    },
+    {
+      "task": "agent: right tool",
+      "measured": "93.8%",
+      "95% range": "79.9% to 98.3%",
+      "test cases": 32
+    },
+    {
+      "task": "agent: answer holds the key fact",
+      "measured": "94.0%",
+      "95% range": "83.8% to 97.9%",
+      "test cases": 50
+    },
+    {
+      "task": "spend: average error, ours minus 'same as last 90 days'",
+      "measured": "GBP -39",
+      "95% range": "GBP -88 to +8",
+      "test cases": 2780
+    }
+  ]
+}

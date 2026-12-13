@@ -1,0 +1,127 @@
+{
+  "questions": 50,
+  "chunks": 40,
+  "results": {
+    "keyword (BM25)": {
+      "hit@1": 0.76,
+      "hit@3": 0.88,
+      "mrr": 0.8133333333333332,
+      "fact@3": 0.82,
+      "ms_per_question": 0.1,
+      "missed_ids": [
+        1,
+        10,
+        22,
+        24,
+        46,
+        47,
+        48,
+        49,
+        50
+      ]
+    },
+    "vector (Chroma)": {
+      "hit@1": 0.96,
+      "hit@3": 0.98,
+      "mrr": 0.9666666666666666,
+      "fact@3": 0.98,
+      "ms_per_question": 14.8,
+      "missed_ids": [
+        7
+      ]
+    },
+    "vector (FAISS)": {
+      "hit@1": 0.96,
+      "hit@3": 0.98,
+      "mrr": 0.9666666666666666,
+      "fact@3": 0.98,
+      "ms_per_question": 12.9,
+      "missed_ids": [
+        7
+      ]
+    },
+    "hybrid (BM25 + vector)": {
+      "hit@1": 0.86,
+      "hit@3": 0.94,
+      "mrr": 0.9,
+      "fact@3": 0.92,
+      "ms_per_question": 13.9,
+      "missed_ids": [
+        1,
+        22,
+        47,
+        50
+      ]
+    },
+    "hybrid + cross-encoder rerank": {
+      "hit@1": 0.96,
+      "hit@3": 0.98,
+      "mrr": 0.9666666666666667,
+      "fact@3": 0.98,
+      "ms_per_question": 241.4,
+      "missed_ids": [
+        47
+      ]
+    },
+    "vectorless (tree, word match)": {
+      "hit@1": 0.84,
+      "hit@3": 0.92,
+      "mrr": 0.8733333333333334,
+      "fact@3": 0.9,
+      "ms_per_question": 0.1,
+      "missed_ids": [
+        1,
+        22,
+        47,
+        48,
+        50
+      ]
+    },
+    "graph (Kuzu, Cypher)": {
+      "hit@1": 0.78,
+      "hit@3": 0.82,
+      "mrr": 0.7966666666666665,
+      "fact@3": 0.82,
+      "ms_per_question": 11.2,
+      "missed_ids": [
+        1,
+        4,
+        7,
+        11,
+        22,
+        47,
+        48,
+        49,
+        50
+      ]
+    },
+    "vector, fixed-size chunks": {
+      "hit@1": 0.92,
+      "hit@3": 0.96,
+      "mrr": 0.9366666666666668,
+      "fact@3": 0.9,
+      "ms_per_question": 15.3,
+      "missed_ids": [
+        7,
+        16,
+        21,
+        27,
+        41
+      ]
+    },
+    "vectorless (LLM reads contents)": {
+      "hit@1": 0.88,
+      "hit@3": 0.96,
+      "mrr": 0.9166666666666665,
+      "fact@3": 0.9,
+      "ms_per_question": 242.0,
+      "missed_ids": [
+        7,
+        9,
+        27,
+        29,
+        47
+      ]
+    }
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "results": [
+    {
+      "model": "bag-of-words + naive Bayes",
+      "accuracy": 0.8268333333333333,
+      "f1": 0.8230887110505704,
+      "roc_auc": 0.8959022907454134,
+      "train_seconds": 4.0
+    },
+    {
+      "model": "bag-of-words + logistic regression",
+      "accuracy": 0.8568333333333333,
+      "f1": 0.8559449941304712,
+      "roc_auc": 0.9272850895537049,
+      "train_seconds": 4.2
+    },
+    {
+      "model": "TF-IDF (1-2 words) + logistic regression",
+      "accuracy": 0.892,
+      "f1": 0.8912751677852349,
+      "roc_auc": 0.9602508623797101,
+      "train_seconds": 14.1
+    },
+    {
+      "model": "TF-IDF (1-2 words) + linear SVM",
+      "accuracy": 0.8923333333333333,
+      "f1": 0.8912091613337825,
+      "roc_auc": 0.9597217228126489,
+      "train_seconds": 0.6
+    },
+    {
+      "model": "word2vec average + logistic regression",
+      "accuracy": 0.803,
+      "f1": 0.7983623336745138,
+      "roc_auc": 0.8821719968051613,
+      "train_seconds": 29.2
+    },
+    {
+      "model": "embedding-bag neural net (PyTorch)",
+      "accuracy": 0.8626666666666667,
+      "f1": 0.8624373956594323,
+      "roc_auc": 0.9355220880767364,
+      "train_seconds": 10.2
+    }
+  ],
+  "word2vec_neighbours": {
+    "great": [
+      "wonderful",
+      "good",
+      "fantastic",
+      "nice",
+      "terrific"
+    ],
+    "terrible": [
+      "horrible",
+      "awful",
+      "lame",
+      "ridiculous",
+      "fantastic"
+    ],
+    "battery": [
+      "charger",
+      "unit",
+      "batteries",
+      "cord",
+      "motor"
+    ],
+    "refund": [
+      "replacement",
+      "return",
+      "shipping",
+      "vendor",
+      "repair"
+    ]
+  },
+  "word2vec_train_seconds": 23.8,
+  "n": {
+    "train": 48000,
+    "val": 6000,
+    "test": 6000
+  }
+}

@@ -1,0 +1,9 @@
+**/__pycache__
+**/.pytest_cache
+.env
+.git
+data/raw
+data/processed/*
+!data/processed/store.db
+models/qwen_headline_lora
+catboost_info

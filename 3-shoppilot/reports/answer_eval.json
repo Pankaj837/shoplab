@@ -1,0 +1,358 @@
+{
+  "model": "qwen3:4b-instruct-2507-q4_K_M",
+  "n": 50,
+  "key_fact_rate": 0.94,
+  "cites_right_page_rate": 0.96,
+  "rows": [
+    {
+      "id": 1,
+      "question": "How many days do I have to send something back?",
+      "answer": "You have 30 days to return an unused item in its original packaging. [returns] Returns and refunds - Returning an item",
+      "has_key_fact": true,
+      "cites_right_page": true
+    },
+    {
+      "id": 2,
+      "question": "Who pays for postage if I return a faulty vase?",
+      "answer": "You do not need to pay for postage if returning a faulty vase, as faulty items are covered by us. We will send a free prepaid return label. [damaged-or-missing]",
+      "has_key_fact": true,
+      "cites_right_page": false
+    },
+    {
+      "id": 3,
+      "question": "When will the money reach my card after a return?",
+      "answer": "The money will reach your card within 7 working days of the parcel reaching our warehouse. If you used a bank transfer (trade account), the refund will be made by bank transfer. [returns] Returns and refunds - When you get your money back",
+      "has_key_fact": true,
+      "cites_right_page": true
+    },
+    {
+      "id": 4,
+      "question": "Can I send back an opened candle?",
+      "answer": "No, opened candles cannot be returned unless they are faulty. [returns]",
+      "has_key_fact": true,
+      "cites_right_page": true
+    },
+    {
+      "id": 5,
+      "question": "How much is normal delivery in the UK?",
+      "answer": "Normal delivery in the UK, also known as standard delivery, costs 4.95 pounds. This option takes 3 to 5 working days. [shipping-uk]",
+      "has_key_fact": true,
+      "cites_right_page": true
+    },
+    {
+      "id": 6,
+      "question": "Is there a minimum spend for free UK delivery?",
+      "answer": "Yes, the minimum spend for free UK delivery is 75 pounds. This information is from the [shipping-uk] page.",
+      "has_key_fact": true,
+      "cites_right_page": true
+    },
+    {
+      "id": 7,
+      "question": "What time must I order by for same day dispatch?",
+      "answer": "You don't know and should contact customer service. [contact-hours]",
+      "has_key_fact": false,
+      "cites_right_page": false
+    },
+    {
+      "id": 8,
+      "question": "Do you deliver on Sundays?",
+      "answer": "No, we do not deliver on Sundays. This information is from the [shipping-uk] page.",
+      "has_key_fact": true,
+      "cites_right_page": true
+    },
+    {
+      "id": 9,
+      "question": "Is delivery to Northern Ireland more expensive?",
+      "answer": "Yes, delivery to Northern Ireland is more expensive because an additional 3 pounds is added to the delivery price. This is specified in the [shipping-uk] page.",
+      "has_key_fact": true,
+      "cites_right_page": true
+    },
+    {
+      "id": 10,
+      "question": "How long does delivery to France take?",
+      "answer": "Delivery to France takes 5 to 9 working days. [shipping-international]",
+      "has_key_fact": true,
+      "cites_right_page": true
+    },
+    {
+      "id": 11,
+      "question": "What does shipping to Australia cost?",
+      "answer": "Shipping to Australia costs 24.95 pounds for parcels up to 5 kg. This information is from the [shipping-international] page.",
+      "has_key_fact": true,
+      "cites_right_page": true
+    },
+    {
+      "id": 12,
+      "question": "From what order value is EU shipping free?",
+      "answer": "Shipping to the EU is free for orders of 400 pounds or more. [shipping-international]",
+      "has_key_fact": true,
+      "cites_right_page": true
+    },
+    {
+      "id": 13,
+      "question": "Who pays import duty on a parcel to the US?",
+      "answer": "[shipping-international] The customer pays import duties, customs fees, and local taxes on a parcel delivered to the US. We mark parcels with the true value; we cannot declare them as gifts of lower value.",
+      "has_key_fact": true,
+      "cites_right_page": true
+    },
+    {
+      "id": 14,
+      "question": "What is the smallest first order for a trade account?",
+      "answer": "The smallest first order for a trade account is 250 pounds. [wholesale] Trade and wholesale accounts - Opening an account",
+      "has_key_fact": true,
+      "cites_right_page": true
+    },
+    {
+      "id": 15,
+      "question": "How much cheaper is a line of 48 or more units?",
+      "answer": "A line of 48 or more units is about 15 percent cheaper. [wholesale]",
+      "has_key_fact": true,
+      "cites_right_page": true
+    },
+    {
+      "id": 16,
+      "question": "How long to pay an invoice once I am an approved trade customer?",
+      "answer": "Once you are an approved trade customer, you get payment terms of 30 days. This information is from the [wholesale] Trade and wholesale accounts - Opening an account page.",
+      "has_key_fact": true,
+      "cites_right_page": true
+    },
+    {
+      "id": 17,
+      "question": "Is there a restocking fee on large trade returns?",
+      "answer": "Yes, there is a restocking fee on returns above 500 pounds, which is 10 percent. This information is from the page [wholesale] Trade and wholesale accounts - Returns for trade orders.",
+      "has_key_fact": true,
+      "cites_right_page": true
+    },
+    {
+      "id": 18,
+      "question": "Which cards do you accept?",
+      "answer": "We accept Visa, Mastercard, American Express, and PayPal. Trade accounts can also pay by bank transfer. [payment]",
+      "has_key_fact": true,
+      "cites_right_page": true
+    },
+    {
+      "id": 19,
+      "question": "When is my card charged?",
+      "answer": "Your card is charged when the order is dispatched, not when it is placed. [payment]",
+      "has_key_fact": true,
+      "cites_right_page": true
+    },
+    {
+      "id": 20,
+      "question": "Is VAT included in the price?",
+      "answer": "Yes, VAT is included in the price for UK customers at 20 percent. Customers outside the UK do not pay UK VAT and see prices without it at checkout. [payment]",
+      "has_key_fact": true,
+      "cites_right_page": true
+    },
+    {
+      "id": 21,
+      "question": "What happens if my payment is declined?",
+      "answer": "If your payment is declined, we hold the order for 48 hours and email you. After that period, the order is cancelled. [payment]",
+      "has_key_fact": true,
+      "cites_right_page": true
+    },
+    {
+      "id": 22,
+      "question": "My mug arrived smashed. What should I do?",
+      "answer": "[damaged-or-missing] Tell us within 48 hours of delivery and attach a photo of the item and the box. We send a replacement or refund it, whichever you prefer, and you do not need to send the broken item back if it is glass or ceramic.",
+      "has_key_fact": true,
+      "cites_right_page": true
+    },
+    {
+      "id": 23,
+      "question": "How long do I have to report a faulty product?",
+      "answer": "You have 90 days to report a faulty product. [damaged-or-missing]",
+      "has_key_fact": true,
+      "cites_right_page": true
+    },
+    {
+      "id": 24,
+      "question": "My parcel never came. When can I report it?",
+      "answer": "You can report it if there is no delivery after 10 working days from dispatch. Contact us to open a search with the carrier. [damaged-or-missing]",
+      "has_key_fact": true,
+      "cites_right_page": true
+    },
+    {
+      "id": 25,
+      "question": "Can I cancel an order I placed ten minutes ago?",
+      "answer": "Yes, you can cancel an order you placed ten minutes ago because it is within the 2-hour window from placement. [cancellations]",
+      "has_key_fact": false,
+      "cites_right_page": true
+    },
+    {
+      "id": 26,
+      "question": "Can I cancel after it has been sent?",
+      "answer": "No, once an order has been dispatched, it cannot be cancelled. You can only refuse the delivery or use the returns policy instead. [cancellations]",
+      "has_key_fact": true,
+      "cites_right_page": true
+    },
+    {
+      "id": 27,
+      "question": "When does production start on a personalised item?",
+      "answer": "Production for personalised items starts 24 hours after the order. [cancellations]",
+      "has_key_fact": true,
+      "cites_right_page": true
+    },
+    {
+      "id": 28,
+      "question": "Can I use a normal candle in a tealight lantern?",
+      "answer": "No, you cannot use a normal candle in a tealight lantern. The care guide specifies that you should use tealights or candles that fit the holder. [care-candles-lanterns]",
+      "has_key_fact": true,
+      "cites_right_page": true
+    },
+    {
+      "id": 29,
+      "question": "How do I get wax out of a glass holder?",
+      "answer": "Place the glass holder in the freezer for one hour and then lift it out to remove wax. This method is specified in the [care-candles-lanterns] Care guide: candle holders and lanterns - Cleaning.",
+      "has_key_fact": true,
+      "cites_right_page": true
+    },
+    {
+      "id": 30,
+      "question": "What should I do with outdoor lanterns in frost?",
+      "answer": "[care-candles-lanterns] Bring them indoors during frost or heavy rain to prevent rust.",
+      "has_key_fact": true,
+      "cites_right_page": true
+    },
+    {
+      "id": 31,
+      "question": "Can I put my gold rimmed mug in the microwave?",
+      "answer": "No, you cannot put your gold-rimmed mug in the microwave. The metal trim can spark, which is unsafe. [care-ceramics-glass]",
+      "has_key_fact": false,
+      "cites_right_page": true
+    },
+    {
+      "id": 32,
+      "question": "How do I clean a cake stand?",
+      "answer": "Wash cake stands by hand in warm soapy water. Metal parts and painted decoration are not dishwasher safe. [care-ceramics-glass]",
+      "has_key_fact": true,
+      "cites_right_page": true
+    },
+    {
+      "id": 33,
+      "question": "Can glass jars go in the dishwasher?",
+      "answer": "Yes, glass jars can go in the dishwasher on a gentle cycle unless the label says otherwise. This information is from the [care-ceramics-glass] page.",
+      "has_key_fact": true,
+      "cites_right_page": true
+    },
+    {
+      "id": 34,
+      "question": "What does gift wrapping cost?",
+      "answer": "Gift wrapping costs 2.50 pounds per item, or 4 pounds for a bundle of up to 3 items sent together. [gift-wrap-and-messages]",
+      "has_key_fact": true,
+      "cites_right_page": true
+    },
+    {
+      "id": 35,
+      "question": "How long can a gift message be?",
+      "answer": "A handwritten message can be up to 150 characters. [gift-wrap-and-messages]",
+      "has_key_fact": true,
+      "cites_right_page": true
+    },
+    {
+      "id": 36,
+      "question": "When can I phone customer service?",
+      "answer": "You can phone customer service Monday to Friday, 9:00 to 17:00 UK time. We are closed on bank holidays. [contact-hours]",
+      "has_key_fact": true,
+      "cites_right_page": true
+    },
+    {
+      "id": 37,
+      "question": "When does the warehouse close for Christmas?",
+      "answer": "The warehouse closes on 23 December. [contact-hours]",
+      "has_key_fact": true,
+      "cites_right_page": true
+    },
+    {
+      "id": 38,
+      "question": "What is the last date to order standard delivery before Christmas?",
+      "answer": "The last date to order standard delivery before Christmas is 15 December. [contact-hours]",
+      "has_key_fact": true,
+      "cites_right_page": true
+    },
+    {
+      "id": 39,
+      "question": "Do I need an account to buy?",
+      "answer": "No, you do not need an account to buy. You can place orders as a guest. [privacy-and-accounts]",
+      "has_key_fact": true,
+      "cites_right_page": true
+    },
+    {
+      "id": 40,
+      "question": "Do you sell my personal data?",
+      "answer": "No, we never sell your data. We use your data to process orders and send order updates only. [privacy-and-accounts]",
+      "has_key_fact": true,
+      "cites_right_page": true
+    },
+    {
+      "id": 41,
+      "question": "How long do you keep order records?",
+      "answer": "We keep order records for 6 years because tax law requires it. [privacy-and-accounts] Accounts and privacy - Your data",
+      "has_key_fact": true,
+      "cites_right_page": true
+    },
+    {
+      "id": 42,
+      "question": "Will you restock Christmas decorations after they sell out?",
+      "answer": "No, seasonal Christmas ranges are made once a year and are not restocked after they sell out. [stock-and-lead-times]",
+      "has_key_fact": true,
+      "cites_right_page": true
+    },
+    {
+      "id": 43,
+      "question": "How often are everyday products restocked?",
+      "answer": "Everyday products are restocked every month. This information is from the [stock-and-lead-times] page.",
+      "has_key_fact": true,
+      "cites_right_page": true
+    },
+    {
+      "id": 44,
+      "question": "When do pre-ordered items ship?",
+      "answer": "Pre-ordered items ship within 14 days of arriving in our warehouse. [stock-and-lead-times]",
+      "has_key_fact": true,
+      "cites_right_page": true
+    },
+    {
+      "id": 45,
+      "question": "What are your opening times and what do I need to quote when I write?",
+      "answer": "Customer service is open Monday to Friday, 9:00 to 17:00 UK time, and is closed on bank holidays. When you write, you need to quote your order number or customer ID. [contact-hours]",
+      "has_key_fact": true,
+      "cites_right_page": true
+    },
+    {
+      "id": 46,
+      "question": "Where is my refund sent if I paid by PayPal?",
+      "answer": "[returns] Returns and refunds - When you get your money back  \nIf you paid by PayPal, your refund is sent to the original payment method, which is PayPal, within 7 working days of the parcel reaching our warehouse. We email you when the refund is made.",
+      "has_key_fact": true,
+      "cites_right_page": true
+    },
+    {
+      "id": 47,
+      "question": "I run a shop and want to send goods back after three weeks, can I?",
+      "answer": "[wholesale] Trade orders can be returned within 14 days, not 30. Since three weeks exceeds 14 days, you cannot return goods under the trade policy. Please contact customer service with your customer ID for further assistance.",
+      "has_key_fact": true,
+      "cites_right_page": true
+    },
+    {
+      "id": 48,
+      "question": "The product stopped working two months after it arrived, what now?",
+      "answer": "[damaged-or-missing] Faulty items are replaced or refunded within 90 days of delivery. We cover the return postage.",
+      "has_key_fact": true,
+      "cites_right_page": true
+    },
+    {
+      "id": 49,
+      "question": "Can you leave the price off a present?",
+      "answer": "Yes, orders sent as a gift have no prices in the parcel. [gift-wrap-and-messages]",
+      "has_key_fact": true,
+      "cites_right_page": true
+    },
+    {
+      "id": 50,
+      "question": "I want my profile erased, how long does that take?",
+      "answer": "To erase your profile, we will delete your account and marketing preferences within 30 days. Order records needed for tax are kept but are no longer linked to your name. [privacy-and-accounts]",
+      "has_key_fact": true,
+      "cites_right_page": true
+    }
+  ]
+}

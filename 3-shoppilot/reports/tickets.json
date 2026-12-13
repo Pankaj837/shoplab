@@ -1,0 +1,102 @@
+{
+  "accuracy": 1.0,
+  "tickets": [
+    {
+      "id": 1,
+      "expected": "damaged",
+      "category": "damaged",
+      "urgency": "medium",
+      "summary": "Customer reports that the glass lantern arrived with one side shattered and the box crushed. They have photos and request a replacement before Friday as it is a gift.",
+      "reply": "Please notify us within 48 hours of delivery and attach a photo of the item and the box. We send a replacement or refund it, whichever you prefer, and you do not need to send the broken item back if it is glass or ceramic."
+    },
+    {
+      "id": 2,
+      "expected": "delivery",
+      "category": "delivery",
+      "urgency": "medium",
+      "summary": "Customer is asking about the status of their order, specifically where their parcel is, as the tracking page has not updated in twelve days.",
+      "reply": "Tracking shows no delivery after 10 working days from dispatch. We open a search with the carrier. We resend the order or refund it within 5 working days of the search result."
+    },
+    {
+      "id": 3,
+      "expected": "refund",
+      "category": "refund",
+      "urgency": "medium",
+      "summary": "Customer has returned two cushion covers three weeks ago and is requesting a refund, stating they have not seen the money reflected on their card yet. They are asking for confirmation that the refund has been processed and credited to their account.",
+      "reply": "Faulty items are replaced or refunded within 90 days of delivery. We cover the return postage. You paid return postage, as the item was not faulty or wrong. Refund processing may take time."
+    },
+    {
+      "id": 4,
+      "expected": "wholesale",
+      "category": "wholesale",
+      "urgency": "low",
+      "summary": "Customer from a small tea shop in York is inquiring about opening a trade account, specifically asking about the minimum order and potential discount for 100 mugs.",
+      "reply": "A trade account requires a business name and a minimum first order of 250 pounds. For 100 mugs, since they are sold in packs of 12, 24, or 6, orders must be in whole packs. A 15% discount applies when one product line reaches 48 units or more."
+    },
+    {
+      "id": 5,
+      "expected": "praise",
+      "category": "praise",
+      "urgency": "low",
+      "summary": "Customer expresses satisfaction with the cake stand, noting it arrived early and was well-received by their daughter. They thank the company for the positive experience.",
+      "reply": "Thank you so much for your kind words. We are delighted you like it."
+    },
+    {
+      "id": 6,
+      "expected": "payment",
+      "category": "payment",
+      "urgency": "high",
+      "summary": "Customer was charged twice for the same order and is requesting immediate resolution.",
+      "reply": "We cannot assist with duplicate charges. Please contact your payment provider to resolve this issue. Our policy does not cover charge discrepancies."
+    },
+    {
+      "id": 7,
+      "expected": "product",
+      "category": "product",
+      "urgency": "low",
+      "summary": "Customer is asking whether the gold trimmed mug is safe to use in the dishwasher to avoid damaging it.",
+      "reply": "Gold-trimmed mugs should not be placed in the dishwasher. Hand wash only. Metal can spark in the microwave or dishwasher. Always follow the care guide for safety."
+    },
+    {
+      "id": 8,
+      "expected": "cancel",
+      "category": "cancel",
+      "urgency": "low",
+      "summary": "Customer requests to cancel an order due to picking the wrong color.",
+      "reply": "Your order was placed less than 2 hours ago. As it is still within the 2-hour window, you can cancel it free of charge from the order page."
+    },
+    {
+      "id": 9,
+      "expected": "damaged",
+      "category": "damaged",
+      "urgency": "medium",
+      "summary": "Customer reports that a string of lights stopped working after one month of use, with no physical damage or mishandling. Inquires about possible resolution.",
+      "reply": "Faulty items are replaced or refunded within 90 days of delivery. We cover the return postage."
+    },
+    {
+      "id": 10,
+      "expected": "delivery",
+      "category": "delivery",
+      "urgency": "low",
+      "summary": "Customer is asking about delivery to the Isle of Skye and wants to know the additional cost.",
+      "reply": "Yes, delivery to the Isle of Skye is available. Add \u00a33 to the delivery price. Delivery takes 1 to 2 working days longer than standard."
+    },
+    {
+      "id": 11,
+      "expected": "refund",
+      "category": "refund",
+      "urgency": "medium",
+      "summary": "Customer received the wrong item (ordered red tea set, received blue one) and requests a full refund instead of an exchange.",
+      "reply": "You received the wrong item, so we\u2019ll provide a free prepaid return label. You\u2019re entitled to a refund once we receive the returned item. Please allow us to process this per our policy."
+    },
+    {
+      "id": 12,
+      "expected": "product",
+      "category": "product",
+      "urgency": "low",
+      "summary": "Customer is asking about the restock status of the Christmas bunting, which sold out quickly.",
+      "reply": "Christmas bunting is a seasonal range made once a year and not restocked after selling out. Stock levels are live, and the warehouse closes on 23 December, reopening on 3 January."
+    }
+  ],
+  "note": "Invented sample tickets."
+}

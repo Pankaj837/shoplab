@@ -1,0 +1,6 @@
+# Linux line endings everywhere (shell scripts and containers break with Windows ones), except Windows .bat files
+* text=auto eol=lf
+*.bat text eol=crlf
+*.png binary
+*.jpg binary
+*.pdf binary

@@ -1,0 +1,6 @@
+# The demo pages have no login, so they listen on this computer only. (The hosted demo sets its own address.)
+[server]
+address = "localhost"
+
+[browser]
+gatherUsageStats = false

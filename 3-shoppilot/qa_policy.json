@@ -1,0 +1,405 @@
+[
+ {
+  "id": 1,
+  "question": "How many days do I have to send something back?",
+  "doc": "returns",
+  "must_contain": [
+   "30"
+  ]
+ },
+ {
+  "id": 2,
+  "question": "Who pays for postage if I return a faulty vase?",
+  "doc": "returns",
+  "must_contain": [
+   "free",
+   "label"
+  ]
+ },
+ {
+  "id": 3,
+  "question": "When will the money reach my card after a return?",
+  "doc": "returns",
+  "must_contain": [
+   "7 working days"
+  ]
+ },
+ {
+  "id": 4,
+  "question": "Can I send back an opened candle?",
+  "doc": "returns",
+  "must_contain": [
+   "faulty"
+  ]
+ },
+ {
+  "id": 5,
+  "question": "How much is normal delivery in the UK?",
+  "doc": "shipping-uk",
+  "must_contain": [
+   "4.95"
+  ]
+ },
+ {
+  "id": 6,
+  "question": "Is there a minimum spend for free UK delivery?",
+  "doc": "shipping-uk",
+  "must_contain": [
+   "75"
+  ]
+ },
+ {
+  "id": 7,
+  "question": "What time must I order by for same day dispatch?",
+  "doc": "shipping-uk",
+  "must_contain": [
+   "2pm"
+  ]
+ },
+ {
+  "id": 8,
+  "question": "Do you deliver on Sundays?",
+  "doc": "shipping-uk",
+  "must_contain": [
+   "not"
+  ]
+ },
+ {
+  "id": 9,
+  "question": "Is delivery to Northern Ireland more expensive?",
+  "doc": "shipping-uk",
+  "must_contain": [
+   "3 pounds"
+  ]
+ },
+ {
+  "id": 10,
+  "question": "How long does delivery to France take?",
+  "doc": "shipping-international",
+  "must_contain": [
+   "5 to 9"
+  ]
+ },
+ {
+  "id": 11,
+  "question": "What does shipping to Australia cost?",
+  "doc": "shipping-international",
+  "must_contain": [
+   "24.95"
+  ]
+ },
+ {
+  "id": 12,
+  "question": "From what order value is EU shipping free?",
+  "doc": "shipping-international",
+  "must_contain": [
+   "400"
+  ]
+ },
+ {
+  "id": 13,
+  "question": "Who pays import duty on a parcel to the US?",
+  "doc": "shipping-international",
+  "must_contain": [
+   "customer"
+  ]
+ },
+ {
+  "id": 14,
+  "question": "What is the smallest first order for a trade account?",
+  "doc": "wholesale",
+  "must_contain": [
+   "250"
+  ]
+ },
+ {
+  "id": 15,
+  "question": "How much cheaper is a line of 48 or more units?",
+  "doc": "wholesale",
+  "must_contain": [
+   "15"
+  ]
+ },
+ {
+  "id": 16,
+  "question": "How long to pay an invoice once I am an approved trade customer?",
+  "doc": "wholesale",
+  "must_contain": [
+   "30 days"
+  ]
+ },
+ {
+  "id": 17,
+  "question": "Is there a restocking fee on large trade returns?",
+  "doc": "wholesale",
+  "must_contain": [
+   "10 percent"
+  ]
+ },
+ {
+  "id": 18,
+  "question": "Which cards do you accept?",
+  "doc": "payment",
+  "must_contain": [
+   "visa"
+  ]
+ },
+ {
+  "id": 19,
+  "question": "When is my card charged?",
+  "doc": "payment",
+  "must_contain": [
+   "dispatch"
+  ]
+ },
+ {
+  "id": 20,
+  "question": "Is VAT included in the price?",
+  "doc": "payment",
+  "must_contain": [
+   "20 percent"
+  ]
+ },
+ {
+  "id": 21,
+  "question": "What happens if my payment is declined?",
+  "doc": "payment",
+  "must_contain": [
+   "48 hours"
+  ]
+ },
+ {
+  "id": 22,
+  "question": "My mug arrived smashed. What should I do?",
+  "doc": "damaged-or-missing",
+  "must_contain": [
+   "48 hours",
+   "photo"
+  ]
+ },
+ {
+  "id": 23,
+  "question": "How long do I have to report a faulty product?",
+  "doc": "damaged-or-missing",
+  "must_contain": [
+   "90 days"
+  ]
+ },
+ {
+  "id": 24,
+  "question": "My parcel never came. When can I report it?",
+  "doc": "damaged-or-missing",
+  "must_contain": [
+   "10 working days"
+  ]
+ },
+ {
+  "id": 25,
+  "question": "Can I cancel an order I placed ten minutes ago?",
+  "doc": "cancellations",
+  "must_contain": [
+   "2 hours"
+  ]
+ },
+ {
+  "id": 26,
+  "question": "Can I cancel after it has been sent?",
+  "doc": "cancellations",
+  "must_contain": [
+   "cannot"
+  ]
+ },
+ {
+  "id": 27,
+  "question": "When does production start on a personalised item?",
+  "doc": "cancellations",
+  "must_contain": [
+   "24 hours"
+  ]
+ },
+ {
+  "id": 28,
+  "question": "Can I use a normal candle in a tealight lantern?",
+  "doc": "care-candles-lanterns",
+  "must_contain": [
+   "fit"
+  ]
+ },
+ {
+  "id": 29,
+  "question": "How do I get wax out of a glass holder?",
+  "doc": "care-candles-lanterns",
+  "must_contain": [
+   "freezer"
+  ]
+ },
+ {
+  "id": 30,
+  "question": "What should I do with outdoor lanterns in frost?",
+  "doc": "care-candles-lanterns",
+  "must_contain": [
+   "indoors"
+  ]
+ },
+ {
+  "id": 31,
+  "question": "Can I put my gold rimmed mug in the microwave?",
+  "doc": "care-ceramics-glass",
+  "must_contain": [
+   "never"
+  ]
+ },
+ {
+  "id": 32,
+  "question": "How do I clean a cake stand?",
+  "doc": "care-ceramics-glass",
+  "must_contain": [
+   "hand"
+  ]
+ },
+ {
+  "id": 33,
+  "question": "Can glass jars go in the dishwasher?",
+  "doc": "care-ceramics-glass",
+  "must_contain": [
+   "gentle"
+  ]
+ },
+ {
+  "id": 34,
+  "question": "What does gift wrapping cost?",
+  "doc": "gift-wrap-and-messages",
+  "must_contain": [
+   "2.50"
+  ]
+ },
+ {
+  "id": 35,
+  "question": "How long can a gift message be?",
+  "doc": "gift-wrap-and-messages",
+  "must_contain": [
+   "150"
+  ]
+ },
+ {
+  "id": 36,
+  "question": "When can I phone customer service?",
+  "doc": "contact-hours",
+  "must_contain": [
+   "monday to friday"
+  ]
+ },
+ {
+  "id": 37,
+  "question": "When does the warehouse close for Christmas?",
+  "doc": "contact-hours",
+  "must_contain": [
+   "23 december"
+  ]
+ },
+ {
+  "id": 38,
+  "question": "What is the last date to order standard delivery before Christmas?",
+  "doc": "contact-hours",
+  "must_contain": [
+   "15 december"
+  ]
+ },
+ {
+  "id": 39,
+  "question": "Do I need an account to buy?",
+  "doc": "privacy-and-accounts",
+  "must_contain": [
+   "not"
+  ]
+ },
+ {
+  "id": 40,
+  "question": "Do you sell my personal data?",
+  "doc": "privacy-and-accounts",
+  "must_contain": [
+   "never"
+  ]
+ },
+ {
+  "id": 41,
+  "question": "How long do you keep order records?",
+  "doc": "privacy-and-accounts",
+  "must_contain": [
+   "6 years"
+  ]
+ },
+ {
+  "id": 42,
+  "question": "Will you restock Christmas decorations after they sell out?",
+  "doc": "stock-and-lead-times",
+  "must_contain": [
+   "not"
+  ]
+ },
+ {
+  "id": 43,
+  "question": "How often are everyday products restocked?",
+  "doc": "stock-and-lead-times",
+  "must_contain": [
+   "month"
+  ]
+ },
+ {
+  "id": 44,
+  "question": "When do pre-ordered items ship?",
+  "doc": "stock-and-lead-times",
+  "must_contain": [
+   "14 days"
+  ]
+ },
+ {
+  "id": 45,
+  "question": "What are your opening times and what do I need to quote when I write?",
+  "doc": "contact-hours",
+  "must_contain": [
+   "9:00",
+   "order number"
+  ]
+ },
+ {
+  "id": 46,
+  "question": "Where is my refund sent if I paid by PayPal?",
+  "doc": "returns",
+  "must_contain": [
+   "original payment method"
+  ]
+ },
+ {
+  "id": 47,
+  "question": "I run a shop and want to send goods back after three weeks, can I?",
+  "doc": "wholesale",
+  "must_contain": [
+   "14 days"
+  ]
+ },
+ {
+  "id": 48,
+  "question": "The product stopped working two months after it arrived, what now?",
+  "doc": "damaged-or-missing",
+  "must_contain": [
+   "90 days"
+  ]
+ },
+ {
+  "id": 49,
+  "question": "Can you leave the price off a present?",
+  "doc": "gift-wrap-and-messages",
+  "must_contain": [
+   "no prices"
+  ]
+ },
+ {
+  "id": 50,
+  "question": "I want my profile erased, how long does that take?",
+  "doc": "privacy-and-accounts",
+  "must_contain": [
+   "30 days"
+  ]
+ }
+]

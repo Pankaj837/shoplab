@@ -1,0 +1,22 @@
+# Extra packages the tests need in CI.
+-r requirements-api.txt
+pytest==9.2.0
+httpx==0.29.0
+matplotlib==3.11.2
+seaborn==0.13.2
+statsmodels==0.15.0
+mlxtend==0.25.0
+xgboost==3.4.1
+catboost==1.2.10
+openpyxl==3.1.5
+mcp==2.3.0
+kuzu==0.11.3
+faiss-cpu==1.16.1
+fpdf2==2.9.0
+pypdf==7.3.1
+youtube-transcript-api==1.2.6
+gensim==4.4.0
+streamlit==1.68.0
+boto3==1.44.22
+deepagents==0.7.46
+ruff==0.17.7
