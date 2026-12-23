@@ -1,160 +1,160 @@
 {
-  "n_baskets": 39516,
+  "n_baskets": 39411,
   "apriori": {
-    "itemsets": 666,
-    "seconds": 0.64
+    "itemsets": 664,
+    "seconds": 0.51
   },
   "eclat": {
-    "itemsets": 666,
-    "seconds": 1.37
+    "itemsets": 664,
+    "seconds": 1.24
   },
   "apriori_and_eclat_agree": true,
   "top_rules": [
     {
       "if_bought": "PINK  POLKADOT CUP",
       "also_bought": "BLUE POLKADOT CUP",
-      "support": 0.016666666666666666,
-      "confidence": 0.6946666666666667,
-      "lift": 28.34892950391645
+      "support": 0.01665812403895438,
+      "confidence": 0.6942590120160214,
+      "lift": 28.3293978027348
     },
     {
       "if_bought": "BLUE POLKADOT CUP",
       "also_bought": "PINK  POLKADOT CUP",
-      "support": 0.016666666666666666,
-      "confidence": 0.6801566579634465,
-      "lift": 28.348929503916448
+      "support": 0.01665812403895438,
+      "confidence": 0.6797385620915032,
+      "lift": 28.3293978027348
     },
     {
       "if_bought": "SET/6 RED SPOTTY PAPER PLATES",
       "also_bought": "SET/20 RED RETROSPOT PAPER NAPKINS + SET/6 RED SPOTTY PAPER CUPS",
-      "support": 0.015515035188739604,
-      "confidence": 0.49489795918367346,
-      "lift": 27.7747041365918
+      "support": 0.015472834443874936,
+      "confidence": 0.49336057201225736,
+      "lift": 27.749087596278606
     },
     {
       "if_bought": "WOODEN STAR CHRISTMAS SCANDINAVIAN",
       "also_bought": "WOODEN HEART CHRISTMAS SCANDINAVIAN",
-      "support": 0.017658349328214973,
-      "confidence": 0.7215686274509805,
-      "lift": 27.241830065359483
+      "support": 0.017683239364428498,
+      "confidence": 0.7215686274509804,
+      "lift": 27.203485838779958
     },
     {
       "if_bought": "WOODEN HEART CHRISTMAS SCANDINAVIAN",
       "also_bought": "WOODEN STAR CHRISTMAS SCANDINAVIAN",
-      "support": 0.017658349328214973,
-      "confidence": 0.6666666666666667,
-      "lift": 27.24183006535948
+      "support": 0.017683239364428498,
+      "confidence": 0.6666666666666666,
+      "lift": 27.203485838779955
     },
     {
       "if_bought": "SET/6 RED SPOTTY PAPER CUPS",
       "also_bought": "SET/20 RED RETROSPOT PAPER NAPKINS + SET/6 RED SPOTTY PAPER PLATES",
-      "support": 0.015515035188739604,
-      "confidence": 0.5766944114149822,
-      "lift": 26.317470512164004
-    },
-    {
-      "if_bought": "GARDENERS KNEELING PAD CUP OF TEA",
-      "also_bought": "GARDENERS KNEELING PAD KEEP CALM",
-      "support": 0.017466410748560462,
-      "confidence": 0.7250996015936256,
-      "lift": 24.908366533864548
+      "support": 0.015472834443874936,
+      "confidence": 0.5756853396901073,
+      "lift": 26.272797607845597
     },
     {
       "if_bought": "GARDENERS KNEELING PAD KEEP CALM",
       "also_bought": "GARDENERS KNEELING PAD CUP OF TEA",
-      "support": 0.017466410748560462,
-      "confidence": 0.6000000000000001,
-      "lift": 24.908366533864548
+      "support": 0.017458995386981035,
+      "confidence": 0.5995599559955996,
+      "lift": 24.921256439891664
+    },
+    {
+      "if_bought": "GARDENERS KNEELING PAD CUP OF TEA",
+      "also_bought": "GARDENERS KNEELING PAD KEEP CALM",
+      "support": 0.017458995386981035,
+      "confidence": 0.725699067909454,
+      "lift": 24.92125643989166
     },
     {
       "if_bought": "SET/6 RED SPOTTY PAPER CUPS",
       "also_bought": "SET/6 RED SPOTTY PAPER PLATES",
-      "support": 0.020825335892514396,
-      "confidence": 0.7740784780023782,
-      "lift": 24.691523696279937
+      "support": 0.020790620194771913,
+      "confidence": 0.7735399284862932,
+      "lift": 24.66478284742403
     },
     {
       "if_bought": "SET/6 RED SPOTTY PAPER PLATES",
       "also_bought": "SET/6 RED SPOTTY PAPER CUPS",
-      "support": 0.020825335892514396,
-      "confidence": 0.6642857142857143,
-      "lift": 24.691523696279937
-    },
-    {
-      "if_bought": "FELTCRAFT CUSHION BUTTERFLY",
-      "also_bought": "FELTCRAFT CUSHION RABBIT",
-      "support": 0.015706973768394115,
-      "confidence": 0.6286811779769527,
-      "lift": 24.443499531790472
+      "support": 0.020790620194771913,
+      "confidence": 0.6629213483146067,
+      "lift": 24.66478284742403
     },
     {
       "if_bought": "FELTCRAFT CUSHION RABBIT",
       "also_bought": "FELTCRAFT CUSHION BUTTERFLY",
-      "support": 0.015706973768394115,
-      "confidence": 0.6106965174129353,
-      "lift": 24.44349953179047
+      "support": 0.015729113275243466,
+      "confidence": 0.6106965174129354,
+      "lift": 24.409094094189747
     },
     {
-      "if_bought": "BLUE STRIPE CERAMIC DRAWER KNOB",
-      "also_bought": "RED STRIPE CERAMIC DRAWER KNOB",
-      "support": 0.015898912348048626,
-      "confidence": 0.6228070175438597,
-      "lift": 23.771608508450615
+      "if_bought": "FELTCRAFT CUSHION BUTTERFLY",
+      "also_bought": "FELTCRAFT CUSHION RABBIT",
+      "support": 0.015729113275243466,
+      "confidence": 0.6286811779769527,
+      "lift": 24.409094094189744
     },
     {
       "if_bought": "RED STRIPE CERAMIC DRAWER KNOB",
       "also_bought": "BLUE STRIPE CERAMIC DRAWER KNOB",
-      "support": 0.015898912348048626,
+      "support": 0.015921322398769863,
       "confidence": 0.6068376068376069,
-      "lift": 23.771608508450615
+      "lift": 23.767933168184115
+    },
+    {
+      "if_bought": "BLUE STRIPE CERAMIC DRAWER KNOB",
+      "also_bought": "RED STRIPE CERAMIC DRAWER KNOB",
+      "support": 0.015921322398769863,
+      "confidence": 0.6235884567126726,
+      "lift": 23.76793316818411
     },
     {
       "if_bought": "PINK REGENCY TEACUP AND SAUCER",
       "also_bought": "GREEN REGENCY TEACUP AND SAUCER + ROSES REGENCY TEACUP AND SAUCER",
-      "support": 0.023512476007677544,
-      "confidence": 0.7177734375,
-      "lift": 21.69980430971954
+      "support": 0.0234495130702204,
+      "confidence": 0.716242661448141,
+      "lift": 21.685965974553994
     }
   ],
-  "n_rules_lift_over_1_5": 237,
+  "n_rules_lift_over_1_5": 236,
   "recommender_hit_rate_on_validation": {
     "most popular items": {
-      "hit_rate": 0.05566666666666667,
-      "mrr": 0.01751058201058203,
+      "hit_rate": 0.049,
+      "mrr": 0.01583584656084657,
       "baskets_tested": 3000
     },
     "item-item cosine": {
-      "hit_rate": 0.215,
-      "mrr": 0.11014563492063492,
+      "hit_rate": 0.224,
+      "mrr": 0.1200003968253968,
       "baskets_tested": 3000
     },
     "SVD latent factors (64)": {
-      "hit_rate": 0.132,
-      "mrr": 0.06370291005290998,
+      "hit_rate": 0.134,
+      "mrr": 0.06441283068783064,
       "baskets_tested": 3000
     }
   },
   "recommender_chosen": "item-item cosine",
   "recommender_hit_rate_at_10": {
     "most popular items": {
-      "hit_rate": 0.03166666666666667,
-      "mrr": 0.010566666666666663,
+      "hit_rate": 0.027,
+      "mrr": 0.009526719576719574,
       "baskets_tested": 3000
     },
     "item-item cosine": {
-      "hit_rate": 0.19866666666666666,
-      "mrr": 0.10710767195767187,
+      "hit_rate": 0.19566666666666666,
+      "mrr": 0.09968306878306869,
       "baskets_tested": 3000
     },
     "SVD latent factors (64)": {
-      "hit_rate": 0.11866666666666667,
-      "mrr": 0.052313359788359735,
+      "hit_rate": 0.118,
+      "mrr": 0.05276547619047616,
       "baskets_tested": 3000
     }
   },
   "recommender_split": {
-    "train_baskets": 32126,
-    "test_baskets": 7390,
+    "train_baskets": 32045,
+    "test_baskets": 7366,
     "split": "2011-09-01"
   }
 }

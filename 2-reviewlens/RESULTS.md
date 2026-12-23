@@ -30,40 +30,40 @@ Reviews: Amazon Review Polarity sample (48,000 train / 6,000 validation / 6,000 
 
 | model | top1 | top3 | train_seconds |
 |---|---|---|---|
-| bigram counts (last word only) | 0.346 | 0.507 | 0 |
-| LSTM (reads the whole prefix) | 0.452 | 0.585 | 15.300 |
-| GRU (reads the whole prefix) | 0.445 | 0.589 | 11.900 |
+| bigram counts (last word only) | 0.336 | 0.468 | 0 |
+| LSTM (reads the whole prefix) | 0.440 | 0.541 | 29.500 |
+| GRU (reads the whole prefix) | 0.443 | 0.544 | 25.100 |
 
 
-Names are split by product, but many names are variants of each other (colours, sizes), which makes the task easier.
+Names are split by product, but many names are variants of each other (colours, sizes), which makes the task easier. Vocabulary: 1,307 words; a next word outside it always counts as a miss.
 
 ## 3. Write a headline for a review
 
 | model | rouge1 | rouge2 | rougeL |
 |---|---|---|---|
-| Qwen2.5-0.5B-Instruct + LoRA | 0.111 | 0.036 | 0.107 |
-| Qwen2.5-0.5B-Instruct, no training | 0.102 | 0.015 | 0.094 |
-| baseline: first 5 words of the review | 0.083 | 0.023 | 0.078 |
-| from-scratch encoder-decoder + attention | 0.074 | 0.012 | 0.071 |
-| from-scratch encoder-decoder (no attention) | 0.072 | 0.010 | 0.069 |
+| Qwen2.5-0.5B-Instruct + LoRA | 0.114 | 0.030 | 0.112 |
+| Qwen2.5-0.5B-Instruct, no training | 0.092 | 0.019 | 0.085 |
+| baseline: first 5 words of the review | 0.082 | 0.024 | 0.079 |
+| from-scratch encoder-decoder + attention | 0.073 | 0.010 | 0.071 |
+| from-scratch encoder-decoder (no attention) | 0.071 | 0.008 | 0.069 |
 
 
-Scored on 300 test reviews. LoRA trained 8,798,208 of 502,830,976 parameters on 5,000 reviews.
+Scored on 2000 test reviews. LoRA trained 8,798,208 of 502,830,976 parameters on 5,000 reviews.
 
 Honest reading:
 - The two encoder-decoders written from scratch lose to simply copying the first five words. They show how attention works (see `reports/attention_map.png`), not a usable product.
-- The pretrained model is far better, and LoRA improves it further, mostly by learning the short style of real titles.
+- LoRA against the untrained model: ROUGE-1 +0.022 (95% range +0.014 to +0.032), ROUGE-2 +0.011 (+0.005 to +0.018), from resampling the reviews. It mostly learned the short style of real titles.
 - ROUGE only counts shared words, so a good headline in other words scores low.
 
 Examples:
 
 | true title | untrained | LoRA |
 |---|---|---|
-| Perfect for beginners. | "Recommended Set: A Great Choice for Elementa | Great Book |
+| Perfect for beginners. | "Recommended Set Meets All Requirements for B | Great Book |
 | Be careful of the fine print | "Error Message Confirms Device Not Supported  | Not supported by EIDOS |
 | Good phones, I'm spoiled by our shrinkin | Sony Headphones: Not Just Sound Quality, But  | Not great for music lovers |
-| Transformers DVD | "Product Delivery Fails; DVD Skips Uncomforta | Very Disappointing |
-| The Kingmaker | "Brian Haig's 'The Kingmaker' Delivers an Unf | A great read |
+| Transformers DVD | "Product Delays and Skips: A Mother's Nightma | Very Disappointing |
+| The Kingmaker | "Brian Haig's 'The Kingmaker' Delivers an Unf | Great read |
 | this game is the worst game that I have  | "Game of Thrones: The Ultimate Review - Hated | Don't Rent It |
 
 
@@ -84,42 +84,42 @@ Most confused: Shirt -> T-shirt/top (81), T-shirt/top -> Shirt (72), Shirt -> Co
 
 | method | words deleted | confidence lost | answer flipped |
 |---|---|---|---|
-| leave-one-out | strongest evidence for the answer | 0.285 | 0.307 |
-| leave-one-out | random words | 0.042 | 0.053 |
-| leave-one-out | strongest evidence against the answer | -0.027 | 0.000 |
-| sampled | strongest evidence for the answer | 0.376 | 0.403 |
-| sampled | random words | 0.042 | 0.053 |
-| sampled | strongest evidence against the answer | -0.023 | 0.000 |
+| leave-one-out | strongest evidence for the answer | 0.272 | 0.307 |
+| leave-one-out | random words | 0.039 | 0.053 |
+| leave-one-out | strongest evidence against the answer | -0.034 | 0.000 |
+| sampled | strongest evidence for the answer | 0.353 | 0.403 |
+| sampled | random words | 0.039 | 0.053 |
+| sampled | strongest evidence against the answer | -0.028 | 0.000 |
 
 If the explanation is faithful, deleting its strongest evidence should hurt much more than deleting random words, and deleting evidence against the answer should not hurt at all.
 
-**Is its confidence honest?** Expected calibration error 0.033 on 6,000 reviews (0 = when it says 90% it is right 90% of the time). See `reports/sentiment_calibration.png`.
+**Is its confidence honest?** Expected calibration error 0.016 on 6,000 reviews (0 = when it says 90% it is right 90% of the time). The raw score was over-confident (0.033), so it is divided by 1.45, one number fitted on the validation reviews. No answer changes, only how sure the model says it is. See `reports/sentiment_calibration.png`.
 
 | confidence_from | reviews | mean_confidence | accuracy |
 |---|---|---|---|
-| 0.500 | 57 | 0.525 | 0.474 |
-| 0.550 | 46 | 0.573 | 0.587 |
-| 0.600 | 46 | 0.622 | 0.522 |
-| 0.650 | 44 | 0.674 | 0.773 |
-| 0.700 | 59 | 0.728 | 0.593 |
-| 0.750 | 69 | 0.776 | 0.710 |
-| 0.800 | 86 | 0.826 | 0.616 |
-| 0.850 | 111 | 0.878 | 0.784 |
-| 0.900 | 255 | 0.929 | 0.824 |
-| 0.950 | 5227 | 0.993 | 0.970 |
+| 0.500 | 79 | 0.524 | 0.532 |
+| 0.550 | 64 | 0.573 | 0.484 |
+| 0.600 | 58 | 0.624 | 0.793 |
+| 0.650 | 84 | 0.676 | 0.619 |
+| 0.700 | 88 | 0.726 | 0.614 |
+| 0.750 | 97 | 0.775 | 0.763 |
+| 0.800 | 154 | 0.829 | 0.818 |
+| 0.850 | 241 | 0.877 | 0.846 |
+| 0.900 | 596 | 0.930 | 0.879 |
+| 0.950 | 4539 | 0.978 | 0.983 |
 
-**Where is it wrong?** 384 of 6,000 reviews (6.4%); 157 of those mistakes were made with 95% or more confidence. The most confident mistakes:
+**Where is it wrong?** 384 of 6,000 reviews (6.4%); 76 of those mistakes were made with 95% or more confidence. The most confident mistakes:
 
 | review (start) | label | model said | confidence |
 |---|---|---|---|
-| Author fills too many pages with historical information vice carving information. I would have  | positive | negative | 0.998 |
-| I don't know what's wrong with Corelle but their mugs just suck. They use poor material to make | positive | negative | 0.998 |
-| This show is too funny. Kenny is rude and crude. If you like Danny Mcbrides humor you will love | positive | negative | 0.998 |
-| This is a really lovely telling of the Christmas story. The intricate paper cut-outs of six Chr | negative | positive | 0.998 |
-| disk skips during music. very disappointing.would have liked to have known this. thought that i | positive | negative | 0.998 |
-| This little dog is just too cute. As a corgi owner, I wanted one of these for myself, but I hav | positive | negative | 0.997 |
+| Author fills too many pages with historical information vice carving information. I would have  | positive | negative | 0.986 |
+| I don't know what's wrong with Corelle but their mugs just suck. They use poor material to make | positive | negative | 0.985 |
+| This show is too funny. Kenny is rude and crude. If you like Danny Mcbrides humor you will love | positive | negative | 0.985 |
+| This is a really lovely telling of the Christmas story. The intricate paper cut-outs of six Chr | negative | positive | 0.985 |
+| disk skips during music. very disappointing.would have liked to have known this. thought that i | positive | negative | 0.984 |
+| This little dog is just too cute. As a corgi owner, I wanted one of these for myself, but I hav | positive | negative | 0.984 |
 
 
 Reading these six by eye (12 Dec 2026 run; the examples can change if the model is retrained): three look like wrong labels in the dataset (a review saying 'very disappointing' labelled positive, a 'lovely' book labelled negative), one is arguable, and two are real model mistakes. So part of the remaining error is label noise, not the model.
 
-Calibration: the model is slightly over-confident at the top. 5,227 reviews were scored with 99.3% average confidence and were right 97.0% of the time.
+At the top, 4,539 reviews were scored with 97.8% average confidence and were right 98.3% of the time (raw score: 99.3% sure, right 97.0%).

@@ -1,32 +1,32 @@
 {
   "monthly_revenue_peak_month": "2011-11-01",
-  "q4_share_of_year_2010": 0.35199349750426173,
-  "uk_revenue_share": 0.8552722697942399,
-  "top1pct_customers_revenue_share": 0.31917414862074095,
-  "top10pct_customers_revenue_share": 0.6385982127591456,
+  "q4_share_of_year_2010": 0.3526238888184841,
+  "uk_revenue_share": 0.8533598648044206,
+  "top1pct_customers_revenue_share": 0.3108995717571199,
+  "top10pct_customers_revenue_share": 0.6328177813664252,
   "saturday_orders": 30,
   "uk_vs_export_order_value": {
-    "median_uk": 295.08500000000004,
-    "median_export": 421.37,
-    "mannwhitney_p": 9.780792090451689e-145,
+    "median_uk": 295.0,
+    "median_export": 423.73,
+    "mannwhitney_p": 1.1672093016412343e-148,
     "median_diff_95ci": [
-      -145.41787499999995,
-      -108.10425000000002
+      -148.1875,
+      -110.03987499999997
     ],
-    "n_uk_orders": 36184,
-    "n_export_orders": 3332,
-    "shapiro_on_log_uk_sample_p": 2.5766961657674412e-40
+    "n_uk_orders": 36102,
+    "n_export_orders": 3309,
+    "shapiro_on_log_uk_sample_p": 5.2029569282403005e-39
   },
   "orders_vs_avg_order_value_spearman": {
-    "rho": 0.2086229004930276,
-    "p": 1.4780393049679744e-58
+    "rho": 0.2087114250462429,
+    "p": 1.3494100729836216e-58
   },
   "rows": {
-    "sales": 1003214,
-    "returns": 17914,
-    "products": 4707,
-    "customers": 5852,
-    "invoices": 39516
+    "sales": 1001996,
+    "returns": 16696,
+    "products": 4702,
+    "customers": 5851,
+    "invoices": 39411
   },
-  "return_rate_by_value": 0.0364729011954708
+  "return_rate_by_value": 0.01949616180667482
 }

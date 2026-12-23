@@ -142,6 +142,12 @@ def resume(graph, approved: bool, approver: str, config) -> dict:
     return summarise(result, before)
 
 
+def returned_note(payload: dict) -> str:
+    """Tells the approver when goods from this order already came back."""
+    back = payload.get("returned_since_gbp", 0)
+    return f" CHECK FIRST: this customer has since returned GBP {back:.2f} of the same products." if back else ""
+
+
 def summarise(result, before=0) -> dict:
     msgs = result["messages"]
     new = msgs[max(0, before - 1):]
@@ -170,7 +176,8 @@ def main():
         out = ask(graph, text, cfg)
         while out["pending"]:
             p = out["pending"]
-            print(f"\n[APPROVAL NEEDED] refund GBP {p['amount_gbp']:.2f} on order {p['invoice']} ({p['reason']})")
+            print(f"\n[APPROVAL NEEDED] refund GBP {p['amount_gbp']:.2f} on order {p['invoice']} ({p['reason']})"
+                  f"{returned_note(p)}")
             name = input("approver name to approve, or just Enter to refuse> ").strip()
             out = resume(graph, bool(name), name, cfg)
         print("\nShopPilot>", out["answer"], f"\n   (tools: {', '.join(out['tools_used']) or 'none'})")

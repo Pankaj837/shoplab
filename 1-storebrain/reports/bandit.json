@@ -34,11 +34,11 @@
     "Thompson sampling": 50.92110000000066
   },
   "share_of_shows_on_best_offer": {
-    "random": 0.164,
-    "epsilon-greedy (0.1)": 0.6282,
-    "UCB1": 0.253,
-    "UCB (small bonus, c=0.1)": 0.3934,
-    "Thompson sampling": 0.6024
+    "random": 0.16680599999999998,
+    "epsilon-greedy (0.1)": 0.5312859999999999,
+    "UCB1": 0.22953600000000002,
+    "UCB (small bonus, c=0.1)": 0.49982600000000005,
+    "Thompson sampling": 0.5450119999999999
   },
   "note": "Clicks are simulated. Real click data would be needed before trusting these rates."
 }

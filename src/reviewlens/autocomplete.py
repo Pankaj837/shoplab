@@ -17,6 +17,7 @@ from src.reviewlens.data import Vocab
 from src.storebrain.data import connect
 
 SEED = 0
+PAD, UNK, BOS = 0, 1, 2                                   # vocabulary slots that are not words (see data.Vocab)
 DEV = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
 
@@ -62,18 +63,22 @@ def tensorise(prefixes, pad):
 
 @torch.no_grad()
 def topk_accuracy(model, prefixes, targets, k=(1, 3)):
+    """Share of prefixes whose real next word (or "the name ends here") is in the top k. A next word outside the vocabulary
+    can only be a miss: the search box cannot show "<unk>", so guessing it earns nothing."""
     model.eval()
     hits = {i: 0 for i in k}
     for s in range(0, len(prefixes), 1024):
         x, l = tensorise(prefixes[s:s + 1024], 0)
-        top = model(x, l).topk(max(k), dim=1).indices.cpu().numpy()
+        logits = model(x, l)
+        logits[:, [PAD, UNK, BOS]] = -float("inf")
+        top = logits.topk(max(k), dim=1).indices.cpu().numpy()
         tgt = targets[s:s + 1024]
         for i in k:
             hits[i] += int((top[:, :i] == tgt[:, None]).any(axis=1).sum())
     return {f"top{i}": hits[i] / len(prefixes) for i in k}
 
 
-def train(kind, vocab, tr, te, epochs=40):
+def train(kind, vocab, tr, epochs=40):
     torch.manual_seed(SEED)
     model = NextWord(len(vocab), kind).to(DEV)
     opt = torch.optim.Adam(model.parameters(), lr=3e-3)
@@ -120,18 +125,19 @@ def main():
     nxt = defaultdict(Counter)
     for p, t in zip(*tr):
         nxt[p[-1]][t] += 1
-    overall = Counter(tr[1]).most_common(3)
+    overall = Counter(tr[1]).most_common(4)
+
     def base_topk(prefixes, targets, k):
         hits = 0
         for p, t in zip(prefixes, targets):
-            top = [w for w, _ in (nxt[p[-1]].most_common(k) if p[-1] in nxt else overall)]
+            top = [w for w, _ in (nxt[p[-1]].most_common() if p[-1] in nxt else overall) if w != UNK][:k]
             hits += t in top
         return hits / len(prefixes)
     rows = [{"model": "bigram counts (last word only)", "top1": base_topk(*te, 1), "top3": base_topk(*te, 3), "train_seconds": 0}]
     models = {}
     for kind in ("lstm", "gru"):
         t0 = time.time()
-        m = train(kind, vocab, tr, te)
+        m = train(kind, vocab, tr)
         models[kind] = m
         rows.append({"model": kind.upper() + " (reads the whole prefix)", **topk_accuracy(m, *te),
                      "val_top3": topk_accuracy(m, *va)["top3"], "train_seconds": round(time.time() - t0, 1)})

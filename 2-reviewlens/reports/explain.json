@@ -2,6 +2,71 @@
   "reviews_scored": 6000,
   "accuracy": 0.936,
   "calibration": {
+    "ece": 0.016000997223967743,
+    "bins": [
+      {
+        "confidence_from": 0.5,
+        "reviews": 79,
+        "mean_confidence": 0.5242161931570294,
+        "accuracy": 0.5316455696202531
+      },
+      {
+        "confidence_from": 0.55,
+        "reviews": 64,
+        "mean_confidence": 0.5733652123174443,
+        "accuracy": 0.484375
+      },
+      {
+        "confidence_from": 0.6,
+        "reviews": 58,
+        "mean_confidence": 0.6238457850715196,
+        "accuracy": 0.7931034482758621
+      },
+      {
+        "confidence_from": 0.65,
+        "reviews": 84,
+        "mean_confidence": 0.676091551390558,
+        "accuracy": 0.6190476190476191
+      },
+      {
+        "confidence_from": 0.7,
+        "reviews": 88,
+        "mean_confidence": 0.7263767696748862,
+        "accuracy": 0.6136363636363636
+      },
+      {
+        "confidence_from": 0.75,
+        "reviews": 97,
+        "mean_confidence": 0.775464139207905,
+        "accuracy": 0.7628865979381443
+      },
+      {
+        "confidence_from": 0.8,
+        "reviews": 154,
+        "mean_confidence": 0.8285897783354528,
+        "accuracy": 0.8181818181818182
+      },
+      {
+        "confidence_from": 0.85,
+        "reviews": 241,
+        "mean_confidence": 0.8774376155588993,
+        "accuracy": 0.8464730290456431
+      },
+      {
+        "confidence_from": 0.9,
+        "reviews": 596,
+        "mean_confidence": 0.9295723377743021,
+        "accuracy": 0.8791946308724832
+      },
+      {
+        "confidence_from": 0.95,
+        "reviews": 4539,
+        "mean_confidence": 0.9777740752432603,
+        "accuracy": 0.9832562238378497
+      }
+    ]
+  },
+  "calibration_raw": {
     "ece": 0.03330770308966836,
     "bins": [
       {
@@ -66,53 +131,54 @@
       }
     ]
   },
+  "temperature": 1.4523935908987868,
   "errors": {
     "count": 384,
     "rate": 0.064,
-    "confident_95_plus": 157,
-    "share_of_errors_that_were_confident": 0.4088541666666667,
+    "confident_95_plus": 76,
+    "share_of_errors_that_were_confident": 0.19791666666666666,
     "most_confident_mistakes": [
       {
         "review": "Author fills too many pages with historical information vice carving information. I would have preferred more instruction on various wraping materials and techniques",
         "title": "Good",
         "true": "positive",
         "model_said": "negative",
-        "confidence": 0.998
+        "confidence": 0.986
       },
       {
         "review": "I don't know what's wrong with Corelle but their mugs just suck. They use poor material to make the mugs. It's a total waste of its nice design.",
         "title": "Nice design poor quality of material",
         "true": "positive",
         "model_said": "negative",
-        "confidence": 0.998
+        "confidence": 0.985
       },
       {
         "review": "This show is too funny. Kenny is rude and crude. If you like Danny Mcbrides humor you will love this show.",
         "title": "Can't Wait for Season 2 on DVD",
         "true": "positive",
         "model_said": "negative",
-        "confidence": 0.998
+        "confidence": 0.985
       },
       {
         "review": "This is a really lovely telling of the Christmas story. The intricate paper cut-outs of six Christmas scenes along with a one sentence description of the scene are so well done that I bought a copy for myself as well as for the da",
         "title": "Beautiful Book",
         "true": "negative",
         "model_said": "positive",
-        "confidence": 0.998
+        "confidence": 0.985
       },
       {
         "review": "disk skips during music. very disappointing.would have liked to have known this. thought that it was supppose to be in better condition.",
         "title": "messed up disk",
         "true": "positive",
         "model_said": "negative",
-        "confidence": 0.998
+        "confidence": 0.984
       },
       {
         "review": "This little dog is just too cute. As a corgi owner, I wanted one of these for myself, but I have also given one as a gift to a little boy who absolutley loves his Kirby.",
         "title": "So cute",
         "true": "positive",
         "model_said": "negative",
-        "confidence": 0.997
+        "confidence": 0.984
       }
     ]
   },
@@ -122,29 +188,29 @@
     "methods": {
       "leave-one-out": {
         "strongest evidence for the answer": {
-          "mean_confidence_lost": 0.2848683746103115,
+          "mean_confidence_lost": 0.27175961722821396,
           "answer_flipped_share": 0.30666666666666664
         },
         "random words": {
-          "mean_confidence_lost": 0.04225495747550191,
+          "mean_confidence_lost": 0.039119705451536764,
           "answer_flipped_share": 0.05333333333333334
         },
         "strongest evidence against the answer": {
-          "mean_confidence_lost": -0.026890084576403652,
+          "mean_confidence_lost": -0.03374930114714309,
           "answer_flipped_share": 0.0
         }
       },
       "sampled": {
         "strongest evidence for the answer": {
-          "mean_confidence_lost": 0.3757922449472266,
+          "mean_confidence_lost": 0.35282232757965254,
           "answer_flipped_share": 0.4033333333333333
         },
         "random words": {
-          "mean_confidence_lost": 0.04225495747550191,
+          "mean_confidence_lost": 0.039119705451536764,
           "answer_flipped_share": 0.05333333333333334
         },
         "strongest evidence against the answer": {
-          "mean_confidence_lost": -0.02340277309622048,
+          "mean_confidence_lost": -0.027854717632814587,
           "answer_flipped_share": 0.0
         }
       }

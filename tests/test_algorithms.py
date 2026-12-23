@@ -4,7 +4,7 @@ import pandas as pd
 from mlxtend.frequent_patterns import apriori
 
 from src.storebrain.abtest import sample_size
-from src.storebrain.bandit import POLICIES, TRUE_RATES, average_regret
+from src.storebrain.bandit import POLICIES, TRUE_RATES, average_runs
 from src.storebrain.basket import eclat, one_hot
 
 
@@ -21,7 +21,7 @@ def test_eclat_matches_apriori_on_random_baskets():
 
 
 def test_bandits_beat_random_and_regret_grows_slowly():
-    curves = {p.name: average_regret(p, TRUE_RATES, rounds=4000, runs=12) for p in POLICIES}
+    curves = {p.name: average_runs(p, TRUE_RATES, rounds=4000, runs=12)[0] for p in POLICIES}
     assert curves["Thompson sampling"][-1] < 0.65 * curves["random"][-1]
     assert curves["UCB (small bonus, c=0.1)"][-1] < 0.65 * curves["random"][-1]
     assert curves["Thompson sampling"][-1] < curves["UCB1"][-1]     # textbook UCB1 over-explores at 5% click rates

@@ -2,249 +2,249 @@
   "population": {
     "validation": {
       "bgnbd_r_alpha_a_b": [
-        0.6870828544504611,
-        9.571163807602368,
-        0.15274495482699355,
-        3.247795417286544
+        0.6879735334293362,
+        9.59567947962781,
+        0.1525978019937773,
+        3.2313187075534406
       ],
       "gamma_gamma_p_q_gamma": [
-        2.4112021050869945,
-        3.476350844468866,
-        414.8013759029749
+        2.3993776851937025,
+        3.5255317123471306,
+        422.96189508169573
       ],
-      "customers_in_fit": 4908,
-      "gg_spearman_frequency_vs_value": 0.24986394055935324
+      "customers_in_fit": 4906,
+      "gg_spearman_frequency_vs_value": 0.2493720347953289
     },
     "test": {
       "bgnbd_r_alpha_a_b": [
-        0.6437186098126622,
-        9.14227863722966,
-        0.18127921647615125,
-        2.9608228688040956
+        0.6445759287593963,
+        9.16756256046306,
+        0.18124764295690696,
+        2.9541657603046754
       ],
       "gamma_gamma_p_q_gamma": [
-        2.2796247922942086,
-        3.489477920748113,
-        432.10426465858694
+        2.2672857910326814,
+        3.533808494997734,
+        440.21031472827406
       ],
-      "customers_in_fit": 5224,
-      "gg_spearman_frequency_vs_value": 0.2715148708844361
+      "customers_in_fit": 5222,
+      "gg_spearman_frequency_vs_value": 0.27112369260660396
     }
   },
   "spend": {
     "validation": {
       "mean of training months": {
-        "mae_gbp": 715.2953371851572,
-        "rmse_gbp": 2745.4266242359386,
-        "total_predicted_over_actual": 0.9477382260611609,
+        "mae_gbp": 709.3521660540126,
+        "rmse_gbp": 2725.5789828432225,
+        "total_predicted_over_actual": 0.938442091467879,
         "rank_correlation": null,
-        "top10pct_share_of_actual_spend": 0.11004541602537558
+        "top10pct_share_of_actual_spend": 0.1287954871850624
       },
       "rule: next 90 days = last 90 days": {
-        "mae_gbp": 454.06708333333336,
-        "rmse_gbp": 1582.2857847670543,
-        "total_predicted_over_actual": 1.0945559607960638,
-        "rank_correlation": 0.47090283201308086,
-        "top10pct_share_of_actual_spend": 0.5850977041458414
+        "mae_gbp": 451.5527279493858,
+        "rmse_gbp": 1569.800484778446,
+        "total_predicted_over_actual": 1.0961182215767538,
+        "rank_correlation": 0.4712136762779754,
+        "top10pct_share_of_actual_spend": 0.5833252332956844
       },
       "deployed LightGBM (tuned, log)": {
-        "mae_gbp": 388.61196271692035,
-        "rmse_gbp": 1808.9410237633372,
-        "total_predicted_over_actual": 0.5179270051984113,
-        "rank_correlation": 0.5771269236146139,
-        "top10pct_share_of_actual_spend": 0.595693317155722
+        "mae_gbp": 389.3378838121594,
+        "rmse_gbp": 1782.336916735019,
+        "total_predicted_over_actual": 0.5233952136210676,
+        "rank_correlation": 0.5786648336706938,
+        "top10pct_share_of_actual_spend": 0.5926213380445029
       },
       "BG/NBD + Gamma-Gamma": {
-        "mae_gbp": 415.4920861664265,
-        "rmse_gbp": 1303.3135885924344,
-        "total_predicted_over_actual": 1.0462226123477034,
-        "rank_correlation": 0.5691001892750093,
-        "top10pct_share_of_actual_spend": 0.6078926314212578
+        "mae_gbp": 410.7732177824839,
+        "rmse_gbp": 1296.2223638887945,
+        "total_predicted_over_actual": 1.0369895740140789,
+        "rank_correlation": 0.5706186922762868,
+        "top10pct_share_of_actual_spend": 0.6073323537783315
       },
       "average of those two": {
-        "mae_gbp": 383.2289216017236,
-        "rmse_gbp": 1499.0439949895456,
-        "total_predicted_over_actual": 0.7820748087730574,
-        "rank_correlation": 0.5809019332890945,
-        "top10pct_share_of_actual_spend": 0.6062606056432499
+        "mae_gbp": 380.5785456758229,
+        "rmse_gbp": 1485.2449278483766,
+        "total_predicted_over_actual": 0.7801923938175734,
+        "rank_correlation": 0.5820357720744036,
+        "top10pct_share_of_actual_spend": 0.6089586781672963
       },
       "two-part model (will they buy x how much)": {
-        "mae_gbp": 440.5892358854056,
-        "rmse_gbp": 1588.229294500318,
-        "total_predicted_over_actual": 1.1028908821782797,
-        "rank_correlation": 0.5506682527411554,
-        "top10pct_share_of_actual_spend": 0.610456804551169
+        "mae_gbp": 436.69709194541497,
+        "rmse_gbp": 1592.9445494066704,
+        "total_predicted_over_actual": 1.0897239331672188,
+        "rank_correlation": 0.551680106381422,
+        "top10pct_share_of_actual_spend": 0.609836553171846
       },
       "LightGBM, same settings, 5 seeds": {
-        "mae_gbp": 387.9402543729795,
-        "rmse_gbp": 1791.9240690601882,
-        "total_predicted_over_actual": 0.5136082434475256,
-        "rank_correlation": 0.5789121797763394,
-        "top10pct_share_of_actual_spend": 0.5918133216084364
+        "mae_gbp": 391.00173331727376,
+        "rmse_gbp": 1832.277156448957,
+        "total_predicted_over_actual": 0.5162854899548391,
+        "rank_correlation": 0.5781334928190359,
+        "top10pct_share_of_actual_spend": 0.5935176583653273
       },
       "LightGBM + BG/NBD features, 5 seeds": {
-        "mae_gbp": 397.1399589497492,
-        "rmse_gbp": 1882.0228976129451,
-        "total_predicted_over_actual": 0.43771418257011496,
-        "rank_correlation": 0.5822265947485119,
-        "top10pct_share_of_actual_spend": 0.5983602336672448
+        "mae_gbp": 404.1355661052181,
+        "rmse_gbp": 1940.0794683240872,
+        "total_predicted_over_actual": 0.4028789526758753,
+        "rank_correlation": 0.5828583513627945,
+        "top10pct_share_of_actual_spend": 0.5954482812590647
       }
     },
     "test": {
       "mean of training months": {
-        "mae_gbp": 886.6278052704995,
-        "rmse_gbp": 4213.416004487086,
-        "total_predicted_over_actual": 0.6241798990511238,
+        "mae_gbp": 877.8801657602938,
+        "rmse_gbp": 4193.561339219391,
+        "total_predicted_over_actual": 0.6206056015408954,
         "rank_correlation": null,
-        "top10pct_share_of_actual_spend": 0.10803704958296614
+        "top10pct_share_of_actual_spend": 0.10864469416883364
       },
       "rule: next 90 days = last 90 days": {
-        "mae_gbp": 624.2128489208633,
-        "rmse_gbp": 2629.607475983438,
-        "total_predicted_over_actual": 0.7762116929059034,
-        "rank_correlation": 0.45612347242277457,
-        "top10pct_share_of_actual_spend": 0.5334747124655681
+        "mae_gbp": 620.9682841726619,
+        "rmse_gbp": 2628.7846829151113,
+        "total_predicted_over_actual": 0.779253422022786,
+        "rank_correlation": 0.4567261190692188,
+        "top10pct_share_of_actual_spend": 0.5336801695109029
       },
       "deployed LightGBM (tuned, log)": {
-        "mae_gbp": 625.5696214613508,
-        "rmse_gbp": 3224.758318399473,
-        "total_predicted_over_actual": 0.37731848692249453,
-        "rank_correlation": 0.5856345723502037,
-        "top10pct_share_of_actual_spend": 0.5411935441357674
+        "mae_gbp": 623.132677039346,
+        "rmse_gbp": 3333.8934714522675,
+        "total_predicted_over_actual": 0.38534494086777143,
+        "rank_correlation": 0.5903522008014894,
+        "top10pct_share_of_actual_spend": 0.5503886129203956
       },
       "BG/NBD + Gamma-Gamma": {
-        "mae_gbp": 568.3659438737694,
-        "rmse_gbp": 2677.5219826967714,
-        "total_predicted_over_actual": 0.6652866866404855,
-        "rank_correlation": 0.5879744548393461,
-        "top10pct_share_of_actual_spend": 0.5639897160485937
+        "mae_gbp": 564.1663194616772,
+        "rmse_gbp": 2682.77286282306,
+        "total_predicted_over_actual": 0.6667724014523554,
+        "rank_correlation": 0.587839998786949,
+        "top10pct_share_of_actual_spend": 0.5639851096046954
       },
       "average of those two": {
-        "mae_gbp": 585.5192648005689,
-        "rmse_gbp": 2921.385962002853,
-        "total_predicted_over_actual": 0.52130258678149,
-        "rank_correlation": 0.5988732596361706,
-        "top10pct_share_of_actual_spend": 0.5579556120015545
+        "mae_gbp": 582.3070909890811,
+        "rmse_gbp": 2978.1320789246743,
+        "total_predicted_over_actual": 0.5260586711600633,
+        "rank_correlation": 0.6004204269479871,
+        "top10pct_share_of_actual_spend": 0.5579943001050405
       },
       "two-part model (will they buy x how much)": {
-        "mae_gbp": 614.9292139798794,
-        "rmse_gbp": 2923.162123814203,
-        "total_predicted_over_actual": 0.9585448424675818,
-        "rank_correlation": 0.5640268398502092,
-        "top10pct_share_of_actual_spend": 0.5648213278911848
+        "mae_gbp": 611.2217983885885,
+        "rmse_gbp": 2936.99111398402,
+        "total_predicted_over_actual": 0.9529666665127534,
+        "rank_correlation": 0.5637847147200752,
+        "top10pct_share_of_actual_spend": 0.5633758122528155
       },
       "LightGBM, same settings, 5 seeds": {
-        "mae_gbp": 602.6792247866215,
-        "rmse_gbp": 3180.1819609888703,
-        "total_predicted_over_actual": 0.45704400484726754,
-        "rank_correlation": 0.579917248658636,
-        "top10pct_share_of_actual_spend": 0.5502446627502697
+        "mae_gbp": 607.7927658345181,
+        "rmse_gbp": 3260.3081267064567,
+        "total_predicted_over_actual": 0.45167051201553454,
+        "rank_correlation": 0.5783797406504896,
+        "top10pct_share_of_actual_spend": 0.54847574915674
       },
       "LightGBM + BG/NBD features, 5 seeds": {
-        "mae_gbp": 626.0603845247795,
-        "rmse_gbp": 3270.5605574503984,
-        "total_predicted_over_actual": 0.37737560211802235,
-        "rank_correlation": 0.5787536028765007,
-        "top10pct_share_of_actual_spend": 0.5499482022281268
+        "mae_gbp": 650.2612292491071,
+        "rmse_gbp": 3411.7129113176707,
+        "total_predicted_over_actual": 0.3214597771583633,
+        "rank_correlation": 0.5789883672614673,
+        "top10pct_share_of_actual_spend": 0.5514249833867078
       }
     }
   },
   "churn": {
     "validation": {
-      "BG/NBD (fewer expected purchases = more likely to leave)": 0.7793286702291394,
-      "BG/NBD probability alive": 0.5468443769252744,
-      "LightGBM, same settings (mean of 5 seeds)": 0.7781668619161615,
-      "LightGBM + BG/NBD features (mean of 5 seeds)": 0.779872563718141,
+      "BG/NBD (fewer expected purchases = more likely to leave)": 0.779029321584458,
+      "BG/NBD probability alive": 0.5457819403152118,
+      "LightGBM, same settings (mean of 5 seeds)": 0.7783865648834661,
+      "LightGBM + BG/NBD features (mean of 5 seeds)": 0.7796672580257324,
       "seed spread (std) plain / with BG/NBD": [
-        0.0006559903405542469,
-        0.001196565944977992
+        0.0006974558668865252,
+        0.0005535322966541855
       ]
     },
     "test": {
-      "BG/NBD (fewer expected purchases = more likely to leave)": 0.7616332116788322,
-      "BG/NBD probability alive": 0.5284168732770429,
-      "LightGBM, same settings (mean of 5 seeds)": 0.7604721661147424,
-      "LightGBM + BG/NBD features (mean of 5 seeds)": 0.7609201891568562,
+      "BG/NBD (fewer expected purchases = more likely to leave)": 0.7619929738023823,
+      "BG/NBD probability alive": 0.5283290999878635,
+      "LightGBM, same settings (mean of 5 seeds)": 0.7603926825250967,
+      "LightGBM + BG/NBD features (mean of 5 seeds)": 0.7605677956551138,
       "seed spread (std) plain / with BG/NBD": [
-        0.0006765637243005501,
-        0.000930766243458987
+        0.00152873799380876,
+        0.0016005072898027347
       ]
     }
   },
   "notes": {
     "validation": {
-      "customers": 2688,
-      "mean_expected_orders_90d": 1.1848740291493647,
-      "mean_actual_orders_90d": 1.1640625
+      "customers": 2687,
+      "mean_expected_purchase_days_90d": 1.182827033599427,
+      "mean_actual_purchase_days_90d": 1.0416821734276145
     },
     "test": {
       "customers": 2780,
-      "mean_expected_orders_90d": 1.153437278339746,
-      "mean_actual_orders_90d": 1.6007194244604317
+      "mean_expected_purchase_days_90d": 1.1511963668588707,
+      "mean_actual_purchase_days_90d": 1.410071942446043
     }
   },
   "mae_difference": {
     "validation": {
       "BG/NBD minus deployed LightGBM": {
-        "mean_difference_gbp": 26.880123449506083,
-        "low": -12.082829151977199,
-        "high": 58.613322985969766,
+        "mean_difference_gbp": 21.435333970324468,
+        "low": -17.430455670010755,
+        "high": 52.45760390401532,
         "clearly_different": false
       },
       "BG/NBD minus rule": {
-        "mean_difference_gbp": -38.57499716690687,
-        "low": -76.40819016992013,
-        "high": -5.583296331649477,
+        "mean_difference_gbp": -40.77951016690205,
+        "low": -77.98860996902539,
+        "high": -8.73084679474781,
         "clearly_different": true
       },
       "deployed LightGBM minus rule": {
-        "mean_difference_gbp": -65.45512061641296,
-        "low": -100.46487884529128,
-        "high": -28.58411035563294,
+        "mean_difference_gbp": -62.21484413722652,
+        "low": -97.35837130774853,
+        "high": -25.617761947208358,
         "clearly_different": true
       },
       "average minus deployed LightGBM": {
-        "mean_difference_gbp": -5.383041115196784,
-        "low": -24.72260258893953,
-        "high": 10.670638617125395,
+        "mean_difference_gbp": -8.759338136336476,
+        "low": -28.944562310802628,
+        "high": 7.1632210923235595,
         "clearly_different": false
       },
       "average minus rule": {
-        "mean_difference_gbp": -70.83816173160974,
-        "low": -102.15881535430393,
-        "high": -41.6702875238854,
+        "mean_difference_gbp": -70.97418227356302,
+        "low": -101.91552831647536,
+        "high": -41.51525679566614,
         "clearly_different": true
       }
     },
     "test": {
       "BG/NBD minus deployed LightGBM": {
-        "mean_difference_gbp": -57.2036775875814,
-        "low": -98.11362747320939,
-        "high": -24.126722605792587,
+        "mean_difference_gbp": -58.96635757766882,
+        "low": -102.02585089263133,
+        "high": -23.255988390100967,
         "clearly_different": true
       },
       "BG/NBD minus rule": {
-        "mean_difference_gbp": -55.84690504709389,
-        "low": -103.2935563240749,
-        "high": -15.721720839302051,
+        "mean_difference_gbp": -56.80196471098475,
+        "low": -104.37028714149662,
+        "high": -17.089040315804272,
         "clearly_different": true
       },
       "deployed LightGBM minus rule": {
-        "mean_difference_gbp": 1.356772540487509,
-        "low": -55.90065951197908,
-        "high": 61.74725125202303,
+        "mean_difference_gbp": 2.164392866684075,
+        "low": -56.784333760794034,
+        "high": 64.74828781390735,
         "clearly_different": false
       },
       "average minus deployed LightGBM": {
-        "mean_difference_gbp": -40.050356660782015,
-        "low": -60.916212027414566,
-        "high": -22.903224216716808,
+        "mean_difference_gbp": -40.82558605026496,
+        "low": -62.54767682292371,
+        "high": -22.69803631686,
         "clearly_different": true
       },
       "average minus rule": {
-        "mean_difference_gbp": -38.693584120294496,
-        "low": -88.47901602421511,
-        "high": 7.962214832834386,
+        "mean_difference_gbp": -38.661193183580885,
+        "low": -89.79510368196648,
+        "high": 8.16470205925336,
         "clearly_different": false
       }
     }
@@ -252,53 +252,53 @@
   "calibration_deciles": [
     {
       "decile": 1,
-      "predicted": 0.2621681568363524,
-      "actual": 0.41007194244604317
+      "predicted": 0.262239142510566,
+      "actual": 0.37050359712230213
     },
     {
       "decile": 2,
-      "predicted": 0.37160130148908266,
-      "actual": 0.49280575539568344
+      "predicted": 0.3715797651949169,
+      "actual": 0.46402877697841727
     },
     {
       "decile": 3,
-      "predicted": 0.48400321998046975,
-      "actual": 0.7014388489208633
+      "predicted": 0.4834357789117376,
+      "actual": 0.6798561151079137
     },
     {
       "decile": 4,
-      "predicted": 0.5863122581085585,
-      "actual": 0.8633093525179856
+      "predicted": 0.5847289279355375,
+      "actual": 0.7841726618705036
     },
     {
       "decile": 5,
-      "predicted": 0.7148373993694915,
-      "actual": 0.8057553956834532
+      "predicted": 0.7129165617942527,
+      "actual": 0.7697841726618705
     },
     {
       "decile": 6,
-      "predicted": 0.8498555082196791,
-      "actual": 1.2410071942446044
+      "predicted": 0.8481808720626325,
+      "actual": 1.143884892086331
     },
     {
       "decile": 7,
-      "predicted": 1.0392746780604443,
-      "actual": 1.4532374100719425
+      "predicted": 1.0385210811661425,
+      "actual": 1.3201438848920863
     },
     {
       "decile": 8,
-      "predicted": 1.319867418518342,
-      "actual": 1.6978417266187051
+      "predicted": 1.317473897822733,
+      "actual": 1.5467625899280575
     },
     {
       "decile": 9,
-      "predicted": 1.808940834059035,
-      "actual": 2.41726618705036
+      "predicted": 1.8053596795616498,
+      "actual": 2.1906474820143886
     },
     {
       "decile": 10,
-      "predicted": 4.097512008756005,
-      "actual": 5.924460431654676
+      "predicted": 4.087527961628538,
+      "actual": 4.830935251798561
     }
   ],
   "settings_source": {

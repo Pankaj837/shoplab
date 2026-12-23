@@ -158,3 +158,30 @@ def test_amounts_that_are_not_real_money_are_refused(tmp_path, amount):
         pytest.skip("store database not built")
     with pytest.raises(orders.RefundError):
         orders.check_refund("489434", amount, path=tmp_path / "refunds.db")
+
+
+@needs_db
+@pytest.mark.parametrize("sql", ["select length(zeroblob(1000000000))", "select length(hex(zeroblob(900000)))"])
+def test_one_huge_value_cannot_eat_the_memory(sql):
+    with pytest.raises(Exception, match="too big"):
+        run_readonly_sql(sql)
+
+
+def test_a_cut_tool_result_says_so():
+    from src.shoppilot.tools import _dump
+    assert _dump({"a": 1}) == '{"a": 1}'
+    assert "CUT HERE" in _dump(["x" * 100] * 100)
+
+
+@needs_db
+def test_the_approver_is_told_when_the_goods_already_came_back():
+    from src.shoppilot.agent import returned_note
+    from src.shoppilot.orders import _store, get_order, returned_since
+    con = _store()
+    invoice = con.execute("SELECT s.invoice FROM sales s JOIN returns r ON r.customer_id = s.customer_id AND r.stock_code = s.stock_code "
+                          "AND r.quantity = -s.quantity AND r.invoice_date > s.invoice_date LIMIT 1").fetchone()[0]
+    clean = con.execute("SELECT invoice FROM sales WHERE customer_id NOT IN (SELECT customer_id FROM returns WHERE customer_id IS NOT NULL) LIMIT 1").fetchone()[0]
+    con.close()
+    assert 0 < returned_since(invoice) <= get_order(invoice)["total_gbp"] + 0.01
+    assert returned_since(clean) == 0
+    assert "already" not in returned_note({"returned_since_gbp": 0}) and "12.50" in returned_note({"returned_since_gbp": 12.5})

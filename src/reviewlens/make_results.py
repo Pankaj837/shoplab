@@ -12,7 +12,7 @@ def pick(rows, cols):
     return [{c: r.get(c, "") for c in cols} for r in rows]
 
 
-def first_words_baseline(n=300, words=5) -> dict:
+def first_words_baseline(n, words=5) -> dict:
     """The headline = the first five words of the review, on the same test reviews as the language models."""
     te = load_sample()
     te = te[te["split"] == "test"].head(n)
@@ -21,7 +21,7 @@ def first_words_baseline(n=300, words=5) -> dict:
 
 def inside_section(ex):
     """Section 5: explanations, honesty of the confidence, mistakes. All numbers from reports/explain.json."""
-    cal, err, dele = ex["calibration"], ex["errors"], ex["deletion_test"]
+    cal, raw, err, dele = ex["calibration"], ex["calibration_raw"], ex["errors"], ex["deletion_test"]
     arms = [{"method": m, "words deleted": k, "confidence lost": v["mean_confidence_lost"], "answer flipped": v["answer_flipped_share"]}
             for m, res in dele["methods"].items() for k, v in res.items()]
     return [
@@ -33,7 +33,9 @@ def inside_section(ex):
         "If the explanation is faithful, deleting its strongest evidence should hurt much more than deleting random words, "
         "and deleting evidence against the answer should not hurt at all.", "",
         f"**Is its confidence honest?** Expected calibration error {cal['ece']:.3f} on {ex['reviews_scored']:,} reviews "
-        "(0 = when it says 90% it is right 90% of the time). See `reports/sentiment_calibration.png`.", "",
+        f"(0 = when it says 90% it is right 90% of the time). The raw score was over-confident ({raw['ece']:.3f}), so it is divided by "
+        f"{ex['temperature']:.2f}, one number fitted on the validation reviews. No answer changes, only how sure the model says it is. "
+        "See `reports/sentiment_calibration.png`.", "",
         table(cal["bins"], ["confidence_from", "reviews", "mean_confidence", "accuracy"]),
         f"**Where is it wrong?** {err['count']} of {ex['reviews_scored']:,} reviews ({err['rate']:.1%}); "
         f"{err['confident_95_plus']} of those mistakes were made with 95% or more confidence. The most confident mistakes:", "",
@@ -42,8 +44,9 @@ def inside_section(ex):
         "Reading these six by eye (12 Dec 2026 run; the examples can change if the model is retrained): three look like wrong labels in "
         "the dataset (a review saying 'very disappointing' labelled positive, a 'lovely' book labelled negative), one is arguable, and "
         "two are real model mistakes. So part of the remaining error is label noise, not the model.", "",
-        f"Calibration: the model is slightly over-confident at the top. {cal['bins'][-1]['reviews']:,} reviews were scored with "
-        f"{cal['bins'][-1]['mean_confidence']:.1%} average confidence and were right {cal['bins'][-1]['accuracy']:.1%} of the time.", ""]
+        f"At the top, {cal['bins'][-1]['reviews']:,} reviews were scored with {cal['bins'][-1]['mean_confidence']:.1%} average confidence "
+        f"and were right {cal['bins'][-1]['accuracy']:.1%} of the time (raw score: {raw['bins'][-1]['mean_confidence']:.1%} sure, "
+        f"right {raw['bins'][-1]['accuracy']:.1%}).", ""]
 
 
 def main():
@@ -56,6 +59,7 @@ def main():
     tfidf = max(r["accuracy"] for r in base["results"] if r["model"].startswith("TF-IDF"))
     heads = pick(lora["results"], ("model", "rouge1", "rouge2", "rougeL"))
     heads.append({"model": "baseline: first 5 words of the review", **first_words_baseline(lora["test_reviews"])})
+    gain = lora["lora_minus_untrained"]
     heads.sort(key=lambda r: -r["rouge1"])
     text = [
         "# ReviewLens - results", "",
@@ -70,14 +74,16 @@ def main():
         f"- Its recorded training time ({bert['train_seconds']:,.0f} s) is inflated: the laptop was busy or asleep during that run. "
         "An earlier run on 20,000 reviews for one pass took 140 s, so expect roughly 10 minutes for the 48,000 reviews x 2 passes.", "",
         "## 2. Search box: next word of a product name", "", table(pick(auto["results"], ("model", "top1", "top3", "train_seconds"))), "",
-        f"{auto['note']}", "",
+        f"{auto['note']} Vocabulary: {auto['vocab']:,} words; a next word outside it always counts as a miss.", "",
         "## 3. Write a headline for a review", "", table(heads), "",
         f"Scored on {lora['test_reviews']} test reviews. LoRA trained {lora['trainable_parameters']:,} of "
         f"{lora['total_parameters']:,} parameters on {lora['train_reviews']:,} reviews.", "",
         "Honest reading:",
         "- The two encoder-decoders written from scratch lose to simply copying the first five words. They show how "
         "attention works (see `reports/attention_map.png`), not a usable product.",
-        "- The pretrained model is far better, and LoRA improves it further, mostly by learning the short style of real titles.",
+        f"- LoRA against the untrained model: ROUGE-1 {gain['rouge1']['mean']:+.3f} (95% range {gain['rouge1']['low']:+.3f} to "
+        f"{gain['rouge1']['high']:+.3f}), ROUGE-2 {gain['rouge2']['mean']:+.3f} ({gain['rouge2']['low']:+.3f} to {gain['rouge2']['high']:+.3f}), "
+        "from resampling the reviews. It mostly learned the short style of real titles.",
         "- ROUGE only counts shared words, so a good headline in other words scores low.", "",
         "Examples:", "", table([{"true title": e["true_title"][:40], "untrained": e["base"][:45], "LoRA": e["lora"][:40]} for e in lora["examples"][:6]]), "",
         "## 4. Clothing photos (10 classes)", "", table(pick(vision["results"], ("model", "test_accuracy", "parameters", "train_seconds"))), "",

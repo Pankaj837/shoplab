@@ -86,3 +86,12 @@ def test_summary_never_sees_the_cutoff_or_later():
     changed = sales.assign(revenue=[10.0, 20.0, 1.0, 5.0])
     assert summary(purchase_days(changed), "2011-03-01").equals(summary(days, "2011-03-01"))
     assert summary(days, "2011-03-01").loc[2, "x"] == 0
+
+
+def test_what_happened_is_counted_in_purchase_days_not_invoices():
+    import pandas as pd
+
+    from src.storebrain.clv_probabilistic import actual_purchase_days, purchase_days
+    when = ["2011-05-31 10:00", "2011-06-01 09:00", "2011-06-01 15:00", "2011-07-01 09:00", "2011-08-30 09:00"]   # the last is day 91
+    sales = pd.DataFrame({"customer_id": 1, "invoice_date": pd.to_datetime(when), "revenue": 5.0})
+    assert actual_purchase_days(purchase_days(sales), "2011-06-01").to_dict() == {1: 2}

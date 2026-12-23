@@ -235,7 +235,7 @@ def ask(body: Ask):
 @app.get("/approvals", dependencies=[Depends(require_staff)])
 def approvals():
     from src.common.markdown import strip_links
-    keys = ("invoice", "customer_id", "amount_gbp", "order_total_gbp", "reason")
+    keys = ("invoice", "customer_id", "amount_gbp", "order_total_gbp", "returned_since_gbp", "reason")
     return [{"id": i, **{k: p["payload"][k] for k in keys}, "reason": strip_links(str(p["payload"]["reason"]))}
             for i, p in _pending.items()]
 

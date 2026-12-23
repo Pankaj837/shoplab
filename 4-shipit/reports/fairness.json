@@ -4,39 +4,39 @@
       "group": "UK",
       "customers": 2510,
       "really_churned": 0.399,
-      "roc_auc": 0.767,
-      "share_flagged": 0.207,
-      "right_when_flagged": 0.696,
-      "churners_found": 0.361
+      "roc_auc": 0.769,
+      "share_flagged": 0.205,
+      "right_when_flagged": 0.707,
+      "churners_found": 0.364
     },
     {
       "group": "outside UK",
       "customers": 270,
       "really_churned": 0.352,
-      "roc_auc": 0.757,
-      "share_flagged": 0.137,
-      "right_when_flagged": 0.622,
-      "churners_found": 0.242
+      "roc_auc": 0.746,
+      "share_flagged": 0.152,
+      "right_when_flagged": 0.634,
+      "churners_found": 0.274
     },
     {
       "group": "smaller spenders",
       "customers": 893,
       "really_churned": 0.6,
-      "roc_auc": 0.632,
-      "share_flagged": 0.561,
-      "right_when_flagged": 0.681,
-      "churners_found": 0.636
+      "roc_auc": 0.635,
+      "share_flagged": 0.552,
+      "right_when_flagged": 0.694,
+      "churners_found": 0.638
     },
     {
       "group": "bigger spenders",
       "customers": 1887,
       "really_churned": 0.297,
-      "roc_auc": 0.765,
-      "share_flagged": 0.029,
-      "right_when_flagged": 0.782,
-      "churners_found": 0.077
+      "roc_auc": 0.767,
+      "share_flagged": 0.033,
+      "right_when_flagged": 0.762,
+      "churners_found": 0.086
     }
   ],
-  "reading": "Smaller spenders are flagged 56% of the time and bigger spenders 3%. They also really churn more (60% against 30%), so part of that gap is true behaviour. The bigger problem: one shared list finds only 8% of the bigger spenders who leave, so to keep valuable customers rank each group on its own. Use the score to offer something, never to withdraw something.",
+  "reading": "Smaller spenders are flagged 55% of the time and bigger spenders 3%. They also really churn more (60% against 30%), so part of that gap is true behaviour. The bigger problem: one shared list finds only 9% of the bigger spenders who leave, so to keep valuable customers rank each group on its own. Use the score to offer something, never to withdraw something.",
   "median_spend_gbp": 769
 }

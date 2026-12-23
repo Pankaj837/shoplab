@@ -7,7 +7,7 @@ A customer never sees Approve / Refuse buttons: waiting refunds appear only on t
 import streamlit as st
 
 from src.common.markdown import strip_links
-from src.shoppilot.agent import ask, build_agent, default_judge, resume, run_config
+from src.shoppilot.agent import ask, build_agent, default_judge, resume, returned_note, run_config
 from src.shoppilot.llm import get_model
 
 st.set_page_config(page_title="ShopPilot")
@@ -47,7 +47,7 @@ if role == "staff":
     for i, (_, c) in enumerate(waiting):
         p = c["pending"]
         st.warning(f"Refund waiting: GBP {p['amount_gbp']:.2f} on order {p['invoice']} of customer {p['customer_id']} "
-                   f"(order total GBP {p['order_total_gbp']:.2f}). Reason: {strip_links(str(p['reason']))}")      # the reason is customer text
+                   f"(order total GBP {p['order_total_gbp']:.2f}). Reason: {strip_links(str(p['reason']))}{returned_note(p)}")   # the reason is customer text
         yes, no = st.columns(2)
         approve = yes.button("Approve", key=f"yes{i}", disabled=not approver.strip())
         refuse = no.button("Refuse", key=f"no{i}", disabled=not approver.strip())

@@ -5,6 +5,7 @@ autocomplete(prefix)   next-word suggestions for the search box
 headline(review)       Qwen2.5-0.5B + LoRA if it was trained, otherwise None
 Everything runs on the CPU unless REVIEWLENS_DEVICE=cuda, so the GPU stays free for the chat model.
 """
+import json
 import math
 import os
 from functools import lru_cache
@@ -18,6 +19,7 @@ DEVICE = os.environ.get("REVIEWLENS_DEVICE", "cpu")
 BERT_DIR = MODELS / "distilbert_sentiment"
 LORA_DIR = MODELS / "qwen_headline_lora"
 MAX_CHARS = 4000
+TEMPERATURE_FILE = "temperature.json"
 
 
 @lru_cache(maxsize=1)
@@ -42,9 +44,22 @@ def margins(texts: list, batch: int = 64) -> list:
     return out
 
 
+@lru_cache(maxsize=1)
+def temperature() -> float:
+    """The raw scores are over-confident, so they are divided by one number, fitted on the validation reviews (explain.py).
+    It never changes an answer, only how sure the model says it is. 1.0 (no change) if it was not fitted."""
+    file = BERT_DIR / TEMPERATURE_FILE
+    return float(json.loads(file.read_text(encoding="utf-8"))["temperature"]) if file.exists() else 1.0
+
+
+def confidence(margin: float) -> float:
+    """P(positive) from the raw score."""
+    return 1 / (1 + math.exp(-margin / temperature()))
+
+
 def positive_probabilities(texts: list, batch: int = 64) -> list:
     """P(positive) for many reviews at once (DistilBERT only)."""
-    return [1 / (1 + math.exp(-m)) for m in margins(texts, batch)]
+    return [confidence(m) for m in margins(texts, batch)]
 
 
 def explain(text: str, max_words: int = 60, method: str = "sampled", samples: int = 300, seed: int = 0) -> dict:
@@ -72,11 +87,11 @@ def explain(text: str, max_words: int = 60, method: str = "sampled", samples: in
         penalty = np.eye(design.shape[1]) * 1.0
         penalty[-1, -1] = 0.0                                     # the intercept is not shrunk
         beta = np.linalg.solve(design.T @ design + penalty, design.T @ scores)
-        return {"probability_positive": round(1 / (1 + math.exp(-scores[0])), 4), "log_odds": round(float(scores[0]), 2),
+        return {"probability_positive": round(confidence(float(scores[0])), 4), "log_odds": round(float(scores[0]), 2),
                 "words": [{"word": w, "effect": round(float(b), 3)} for w, b in zip(words, beta[:-1])]}
     variants = [" ".join(words + rest)] + [" ".join(words[:i] + words[i + 1:] + rest) for i in range(len(words))]
     scores = margins(variants)
-    return {"probability_positive": round(1 / (1 + math.exp(-scores[0])), 4), "log_odds": round(scores[0], 2),
+    return {"probability_positive": round(confidence(scores[0]), 4), "log_odds": round(scores[0], 2),
             "words": [{"word": w, "effect": round(scores[0] - m, 3)} for w, m in zip(words, scores[1:])]}
 
 
@@ -97,9 +112,7 @@ def sentiment(text: str) -> dict:
     if not text:
         return {"error": "Empty review."}
     if BERT_DIR.exists():
-        tok, model = _bert()
-        enc = tok(text, truncation=True, max_length=128, return_tensors="pt").to(DEVICE)
-        p = float(model(**enc).logits.softmax(-1)[0, 1])
+        p = confidence(margins([text])[0])
         name = "DistilBERT fine-tuned"
     else:
         from src.reviewlens.data import tokenize

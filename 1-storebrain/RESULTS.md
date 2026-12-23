@@ -5,50 +5,53 @@ Offer clicks and the A/B test are **simulated**; everything else is measured on 
 
 ## 1. Data and cleaning
 
-1,067,371 raw rows became 1,003,214 sales lines, 17,914 return lines, 4,707 products and 5,852 identified customers.
+1,067,371 raw rows became 1,001,996 sales lines, 16,696 return lines, 4,702 products and 5,851 identified customers.
 
 | rule | rows |
 |---|---|
 | exact duplicate rows dropped | 34335 |
 | non-product codes dropped (postage, fees, samples) | 5980 |
 | zero price or stock corrections dropped | 5928 |
+| sales lines cancelled the same day (GBP 340,061), dropped with their cancellation | 1218 |
 | sales lines with no customer id (kept for revenue, not for customer models) | 226637 |
 
+
+Same-day cancellations matter: the biggest "order" in the raw data (80,995 paper birds, GBP 168,470) was cancelled 12 minutes after it was typed in. Counted as a sale it would make that customer one of the shop's best.
 
 ## 2. What the data says (statistics)
 
 - Revenue peaks in 2011-11; Q4 2010 was 35% of that year's revenue.
-- UK customers bring 86% of revenue. The top 1% of customers bring 32%, the top 10% bring 64%.
-- Median UK order is GBP 295, median export order GBP 421 (Mann-Whitney p = 9.8e-145; bootstrap 95% CI of the difference -145 to -108). Order values are not normal (Shapiro p = 2.6e-40 even after a log), so no t-test was used.
+- UK customers bring 85% of revenue. The top 1% of customers bring 31%, the top 10% bring 63%.
+- Median UK order is GBP 295, median export order GBP 424 (Mann-Whitney p = 1.2e-148; bootstrap 95% CI of the difference -148 to -110). Order values are not normal (Shapiro p = 5.2e-39 even after a log), so no t-test was used.
 - Customers who order more often also spend more per order: Spearman rho = 0.21.
-- Returns are 3.6% of sales value.
+- Returns are 1.9% of sales value.
 
 ## 3. Regression: spend of each active customer in the next 90 days
 
-Split by time: train on snapshots up to March 2011, choose on June 2011, test once on September 2011 (30,749 / 2,688 / 2,780 customer snapshots). Models predict log(1 + spend).
+Split by time: train on snapshots up to March 2011, choose on June 2011, test once on September 2011 (30,727 / 2,687 / 2,780 customer snapshots). Models predict log(1 + spend), except Tweedie, which predicts pounds directly.
 
 | model | val_r2_log | val_rmse_log | val_mae_gbp | val_rmse_gbp |
 |---|---|---|---|---|
-| multiple linear | 0.312 | 2.661 | 511.100 | 2,924 |
-| XGBoost | 0.270 | 2.739 | 380.530 | 1,605 |
-| LightGBM | 0.266 | 2.748 | 371.338 | 1,483 |
-| LightGBM tuned (5-fold grid search) | 0.260 | 2.758 | 388.612 | 1,809 |
-| average of 4 tree ensembles | 0.245 | 2.787 | 370.333 | 1,536 |
-| CatBoost | 0.241 | 2.794 | 385.059 | 1,465 |
-| polynomial (deg 2) + ridge | 0.187 | 2.891 | 773.464 | 4,870 |
-| random forest | 0.156 | 2.947 | 380.749 | 1,713 |
-| simple linear (revenue_90 only) | 0.120 | 3.009 | 562.784 | 2,789 |
-| decision tree | 0.104 | 3.036 | 405.056 | 1,742 |
-| SVR (rbf) | 0.077 | 3.080 | 660.947 | 2,481 |
-| mean baseline | -0.001 | 3.208 | 569.428 | 2,800 |
-| rule: next 90 days = last 90 days | -0.340 | 3.712 | 454.067 | 1,582 |
-| LightGBM Tweedie (raw GBP) | -0.500 | 3.928 | 443.073 | 1,463 |
+| multiple linear | 0.312 | 2.661 | 509.949 | 2,868 |
+| LightGBM | 0.271 | 2.738 | 369.412 | 1,501 |
+| LightGBM tuned (5-fold grid search) | 0.269 | 2.741 | 389.338 | 1,782 |
+| XGBoost | 0.267 | 2.746 | 386.272 | 1,582 |
+| average of 4 tree ensembles | 0.243 | 2.791 | 366.807 | 1,496 |
+| CatBoost | 0.231 | 2.812 | 366.845 | 1,333 |
+| polynomial (deg 2) + ridge | 0.186 | 2.893 | 774.332 | 4,875 |
+| random forest | 0.158 | 2.943 | 378.641 | 1,673 |
+| decision tree | 0.126 | 2.997 | 411.620 | 1,853 |
+| SVR (rbf) | 0.120 | 3.007 | 614.698 | 2,568 |
+| simple linear (revenue_90 only) | 0.120 | 3.009 | 560.712 | 2,769 |
+| mean baseline | -0.001 | 3.208 | 567.354 | 2,780 |
+| rule: next 90 days = last 90 days | -0.340 | 3.712 | 451.553 | 1,570 |
+| LightGBM Tweedie (raw GBP) | -0.518 | 3.952 | 445.712 | 1,443 |
 
-**Winner on validation (lowest mean error in pounds):** average of 4 tree ensembles. On the untouched test set: MAE GBP 585, RMSE GBP 2803, R2 (log) 0.234. Rule of thumb 'next = last 90 days' on test: MAE GBP 624, RMSE GBP 2630. Mean baseline: MAE GBP 860. Best by log error instead: multiple linear (test MAE GBP 753). Tweedie on test: MAE GBP 607, RMSE GBP 2617. Gradient boosting trained on the training months only: test MAE GBP 606 (the shipped copy is refit on training + validation months and is measured in section 3b).
+**Winner on validation (lowest mean error in pounds):** average of 4 tree ensembles. On the untouched test set: MAE GBP 580, RMSE GBP 2755, R2 (log) 0.233. Rule of thumb 'next = last 90 days' on test: MAE GBP 621, RMSE GBP 2629. Mean baseline: MAE GBP 854. Best by log error instead: multiple linear (test MAE GBP 745). Tweedie on test: MAE GBP 616, RMSE GBP 2694. Gradient boosting trained on the training months only: test MAE GBP 600 (the shipped copy is refit on training + validation months and is measured in section 3b).
 
 Honest reading: predicting one customer's spend is hard here. These models beat the average by a wide margin but gradient boosting alone is not clearly better than the simple rule; the test window is the Christmas peak, which the training months do not contain in full. Section 3b adds a second method that does better.
 
-**Polynomial regression: bulk discount.** Unit price relative to the product's usual price, against quantity on the line (250,000 lines, 5-fold CV grouped by product). Best polynomial (degree 5) R2 = 0.143; a depth-2 decision tree R2 = 0.135. The discount is a step, not a smooth curve:
+**Polynomial regression: bulk discount.** Unit price relative to the product's usual price, against quantity on the line (250,000 lines, 5-fold CV grouped by product). Best polynomial (degree 5) R2 = 0.143; a depth-2 decision tree R2 = 0.134. The discount is a step, not a smooth curve:
 
 | quantity on the line | median relative price |
 |---|---|
@@ -69,27 +72,27 @@ Retail analysts often use a probabilistic model instead of machine learning for 
 
 | method | MAE (GBP) | RMSE (GBP) | predicted total / actual | rank correlation | top 10% share of real spend |
 |---|---|---|---|---|---|
-| mean of training months | 715.295 | 2,745 | 0.948 |  | 0.110 |
-| rule: next 90 days = last 90 days | 454.067 | 1,582 | 1.095 | 0.471 | 0.585 |
-| deployed LightGBM (tuned, log) | 388.612 | 1,809 | 0.518 | 0.577 | 0.596 |
-| BG/NBD + Gamma-Gamma | 415.492 | 1,303 | 1.046 | 0.569 | 0.608 |
-| average of those two | 383.229 | 1,499 | 0.782 | 0.581 | 0.606 |
-| two-part model (will they buy x how much) | 440.589 | 1,588 | 1.103 | 0.551 | 0.610 |
-| LightGBM, same settings, 5 seeds | 387.940 | 1,792 | 0.514 | 0.579 | 0.592 |
-| LightGBM + BG/NBD features, 5 seeds | 397.140 | 1,882 | 0.438 | 0.582 | 0.598 |
+| mean of training months | 709.352 | 2,726 | 0.938 |  | 0.129 |
+| rule: next 90 days = last 90 days | 451.553 | 1,570 | 1.096 | 0.471 | 0.583 |
+| deployed LightGBM (tuned, log) | 389.338 | 1,782 | 0.523 | 0.579 | 0.593 |
+| BG/NBD + Gamma-Gamma | 410.773 | 1,296 | 1.037 | 0.571 | 0.607 |
+| average of those two | 380.579 | 1,485 | 0.780 | 0.582 | 0.609 |
+| two-part model (will they buy x how much) | 436.697 | 1,593 | 1.090 | 0.552 | 0.610 |
+| LightGBM, same settings, 5 seeds | 391.002 | 1,832 | 0.516 | 0.578 | 0.594 |
+| LightGBM + BG/NBD features, 5 seeds | 404.136 | 1,940 | 0.403 | 0.583 | 0.595 |
 
 **Untouched test month (September 2011):**
 
 | method | MAE (GBP) | RMSE (GBP) | predicted total / actual | rank correlation | top 10% share of real spend |
 |---|---|---|---|---|---|
-| mean of training months | 886.628 | 4,213 | 0.624 |  | 0.108 |
-| rule: next 90 days = last 90 days | 624.213 | 2,630 | 0.776 | 0.456 | 0.533 |
-| deployed LightGBM (tuned, log) | 625.570 | 3,225 | 0.377 | 0.586 | 0.541 |
-| BG/NBD + Gamma-Gamma | 568.366 | 2,678 | 0.665 | 0.588 | 0.564 |
-| average of those two | 585.519 | 2,921 | 0.521 | 0.599 | 0.558 |
-| two-part model (will they buy x how much) | 614.929 | 2,923 | 0.959 | 0.564 | 0.565 |
-| LightGBM, same settings, 5 seeds | 602.679 | 3,180 | 0.457 | 0.580 | 0.550 |
-| LightGBM + BG/NBD features, 5 seeds | 626.060 | 3,271 | 0.377 | 0.579 | 0.550 |
+| mean of training months | 877.880 | 4,194 | 0.621 |  | 0.109 |
+| rule: next 90 days = last 90 days | 620.968 | 2,629 | 0.779 | 0.457 | 0.534 |
+| deployed LightGBM (tuned, log) | 623.133 | 3,334 | 0.385 | 0.590 | 0.550 |
+| BG/NBD + Gamma-Gamma | 564.166 | 2,683 | 0.667 | 0.588 | 0.564 |
+| average of those two | 582.307 | 2,978 | 0.526 | 0.600 | 0.558 |
+| two-part model (will they buy x how much) | 611.222 | 2,937 | 0.953 | 0.564 | 0.563 |
+| LightGBM, same settings, 5 seeds | 607.793 | 3,260 | 0.452 | 0.578 | 0.548 |
+| LightGBM + BG/NBD features, 5 seeds | 650.261 | 3,412 | 0.321 | 0.579 | 0.551 |
 
 Customers are a noisy sample, so each difference in average error was resampled (2,000 times, customers drawn with replacement):
 
@@ -97,33 +100,33 @@ Validation:
 
 | pair (MAE of first minus MAE of second, GBP) | difference | 95% range | clearly different |
 |---|---|---|---|
-| BG/NBD minus deployed LightGBM | 26.880 | -12 to 59 | no |
-| BG/NBD minus rule | -38.575 | -76 to -6 | yes |
-| deployed LightGBM minus rule | -65.455 | -100 to -29 | yes |
-| average minus deployed LightGBM | -5.383 | -25 to 11 | no |
-| average minus rule | -70.838 | -102 to -42 | yes |
+| BG/NBD minus deployed LightGBM | 21.435 | -17 to 52 | no |
+| BG/NBD minus rule | -40.780 | -78 to -9 | yes |
+| deployed LightGBM minus rule | -62.215 | -97 to -26 | yes |
+| average minus deployed LightGBM | -8.759 | -29 to 7 | no |
+| average minus rule | -70.974 | -102 to -42 | yes |
 
 Test:
 
 | pair (MAE of first minus MAE of second, GBP) | difference | 95% range | clearly different |
 |---|---|---|---|
-| BG/NBD minus deployed LightGBM | -57.204 | -98 to -24 | yes |
-| BG/NBD minus rule | -55.847 | -103 to -16 | yes |
-| deployed LightGBM minus rule | 1.357 | -56 to 62 | no |
-| average minus deployed LightGBM | -40.050 | -61 to -23 | yes |
-| average minus rule | -38.694 | -88 to 8 | no |
+| BG/NBD minus deployed LightGBM | -58.966 | -102 to -23 | yes |
+| BG/NBD minus rule | -56.802 | -104 to -17 | yes |
+| deployed LightGBM minus rule | 2.164 | -57 to 65 | no |
+| average minus deployed LightGBM | -40.826 | -63 to -23 | yes |
+| average minus rule | -38.661 | -90 to 8 | no |
 
-**Decision.** On the validation month the average of the two methods had the lowest pound error (by a margin within noise over gradient boosting alone), so the API and dashboard show that average (test MAE GBP 586, against GBP 626 for gradient boosting alone once it was refit on validation data, and GBP 624 for the simple rule). The average is clearly better than gradient boosting alone on the test month, but its edge over the simple rule is within noise (range -88 to 8). BG/NBD alone had the lowest test error (GBP 568) and beat the simple rule clearly in both months, but it was not chosen: its validation error was higher, and picking it now, after seeing the test month, would be choosing on the test set.
+**Decision.** On the validation month the average of the two methods had the lowest pound error (by a margin within noise over gradient boosting alone), so the API and dashboard show that average (test MAE GBP 582, against GBP 623 for gradient boosting alone once it was refit on validation data, and GBP 621 for the simple rule). On the test month the average is clearly better than gradient boosting alone, and its edge over the simple rule is within noise (range -90 to 8). BG/NBD alone scored GBP 564 on the test month. It was not chosen, because its validation error was higher, and picking a method after seeing the test month would be choosing on the test set.
 
 On the validation month gradient boosting is fitted on the training months only, because the shipped copy has already seen that month.
 
 What else was learned:
-- Shop-wide fit (September cutoff): r = 0.64, alpha = 9.1, a = 0.18, b = 2.96. A small `a` means most customers rarely leave while a few leave at once; the formulas were tested at that shape.
-- Expected purchase days in 90 days vs what happened: validation 1.18 vs 1.16 (close); test 1.15 vs 1.60 (the model has no Christmas effect, so it under-predicts the peak).
+- Shop-wide fit (September cutoff): r = 0.64, alpha = 9.2, a = 0.18, b = 2.95. A small `a` means most customers rarely leave while a few leave at once; the formulas were tested at that shape.
+- Expected purchase days in 90 days vs what happened: validation 1.18 vs 1.04; test 1.15 vs 1.41 (the model has no Christmas effect, so it under-predicts the peak).
 - Gamma-Gamma assumes customers who buy often do not spend differently per purchase. Here they do, a little (rank correlation 0.27), so its pounds are approximate.
 - For finding who will not return, expected purchases from BG/NBD score ROC-AUC 0.762 on the test month (gradient boosting 0.760), but its 'probability alive' scores only 0.53: almost everyone is rated alive, so that output is not used.
-- Giving gradient boosting the BG/NBD numbers as extra inputs did not help: churn AUC 0.761 vs 0.760 (seed noise about 0.001), and spend error did not improve. Recency and frequency are already in the 19 inputs.
-- A two-part model (chance of ordering x size of order) was no better than the others.
+- Giving gradient boosting the BG/NBD numbers as extra inputs did not help: churn AUC 0.761 vs 0.760 (seed noise about 0.002), and spend error did not improve. Recency and frequency are already in the 19 inputs.
+- A two-part model (chance of ordering x size of order) had a higher average error than the shipped average, though on the test month its total was the closest to the real one (0.95 of actual): better for a budget than for one customer.
 
 ![BG/NBD expected vs actual purchases by decile](reports/clv_deciles.png)
 
@@ -133,12 +136,12 @@ Rolling one-week-ahead forecast for the last 10 full weeks (2011-10-02 to 2011-1
 
 | model | MAE (thousand GBP) | smape |
 |---|---|---|
-| seasonal naive (same week last year) | 35.675 | 0.132 |
-| LightGBM on lags | 35.709 | 0.130 |
-| seasonal naive x recent growth | 43.638 | 0.149 |
-| Holt damped trend | 53.240 | 0.188 |
-| ARIMA(1,0,1) + yearly Fourier terms | 57.584 | 0.206 |
-| naive (last week) | 58.935 | 0.212 |
+| seasonal naive (same week last year) | 35.521 | 0.132 |
+| LightGBM on lags | 38.097 | 0.137 |
+| seasonal naive x recent growth | 43.274 | 0.149 |
+| Holt damped trend | 53.455 | 0.190 |
+| naive (last week) | 60.040 | 0.218 |
+| ARIMA(1,0,1) + yearly Fourier terms | 61.496 | 0.222 |
 
 Caveat: Only about two years of history: one seasonal cycle for training, so seasonal methods have a single example.
 
@@ -150,89 +153,89 @@ Positive rate: train 52%, validation 50%, test 39%.
 
 | model | val_roc_auc | val_pr_auc | val_f1 | fit_seconds |
 |---|---|---|---|---|
-| ensemble (rank average of top 3) | 0.780 | 0.746 | 0.751 | 0.000 |
-| random forest | 0.778 | 0.742 | 0.750 | 23.200 |
-| LightGBM tuned (5-fold grid search) | 0.777 | 0.746 | 0.748 | 0.000 |
-| XGBoost | 0.777 | 0.744 | 0.747 | 3.200 |
-| LightGBM | 0.776 | 0.743 | 0.743 | 0.900 |
-| logistic regression | 0.775 | 0.748 | 0.741 | 2.200 |
-| neural network (PyTorch) | 0.775 | 0.745 | 0.739 | 28.200 |
-| linear SVM | 0.775 | 0.747 | 0.742 | 0.600 |
-| CatBoost | 0.774 | 0.738 | 0.743 | 19.700 |
-| naive Bayes | 0.769 | 0.739 | 0.736 | 0.100 |
-| k-nearest neighbours | 0.768 | 0.727 | 0.741 | 0.000 |
-| kernel SVM (rbf) | 0.747 | 0.722 | 0.724 | 1.900 |
-| decision tree | 0.731 | 0.681 | 0.733 | 0.500 |
+| ensemble (rank average of top 3) | 0.780 | 0.747 | 0.749 | 0.000 |
+| LightGBM tuned (5-fold grid search) | 0.780 | 0.750 | 0.749 | 0.000 |
+| random forest | 0.778 | 0.741 | 0.751 | 9.600 |
+| LightGBM | 0.777 | 0.744 | 0.747 | 0.500 |
+| XGBoost | 0.776 | 0.742 | 0.746 | 0.900 |
+| CatBoost | 0.776 | 0.741 | 0.745 | 3.300 |
+| logistic regression | 0.775 | 0.747 | 0.740 | 0.600 |
+| linear SVM | 0.774 | 0.746 | 0.741 | 0.200 |
+| neural network (PyTorch) | 0.773 | 0.741 | 0.741 | 19.400 |
+| naive Bayes | 0.764 | 0.734 | 0.733 | 0.000 |
+| k-nearest neighbours | 0.756 | 0.716 | 0.734 | 0.000 |
+| kernel SVM (rbf) | 0.755 | 0.727 | 0.735 | 0.700 |
+| decision tree | 0.733 | 0.683 | 0.733 | 0.100 |
 
-**Winner on validation:** ensemble (rank average of top 3). Untouched test set: ROC-AUC 0.761, PR-AUC 0.641 (base rate 39%), precision 0.51, recall 0.92, F1 0.66. Of the 20% of customers ranked highest, 68% really were positive (1.7x better than chance). One feature alone (recency_days) gets ROC-AUC 0.658. The deployed model is the tuned LightGBM (single model, easier to ship than the ensemble): test ROC-AUC 0.767. Best 5-fold grid search (grouped by customer) AUC 0.778 with {'learning_rate': 0.03, 'min_child_samples': 20, 'n_estimators': 200, 'num_leaves': 15}.
+**Winner on validation:** ensemble (rank average of top 3). Untouched test set: ROC-AUC 0.762, PR-AUC 0.641 (base rate 39%), precision 0.50, recall 0.92, F1 0.65. Of the 20% of customers ranked highest, 67% really were positive (1.7x better than chance). One feature alone (recency_days) gets ROC-AUC 0.658. The deployed model is the tuned LightGBM (single model, easier to ship than the ensemble): test ROC-AUC 0.768. Best 5-fold grid search (grouped by customer) AUC 0.778 with {'learning_rate': 0.03, 'min_child_samples': 20, 'n_estimators': 200, 'num_leaves': 15}.
 
-Top SHAP features: season_cos (0.4218), orders_total (0.3201), orders_180 (0.2805), season_sin (0.2144), revenue_total (0.1259), avg_gap_days (0.0957), distinct_products (0.0949), tenure_days (0.0831)
+Top SHAP features: season_cos (0.4022), orders_total (0.3107), orders_180 (0.2864), season_sin (0.224), revenue_total (0.1197), units_total (0.0976), distinct_products (0.0953), avg_gap_days (0.0926)
 
 ### will return goods in the next 90 days
 
-Positive rate: train 16%, validation 16%, test 17%.
+Positive rate: train 15%, validation 15%, test 17%.
 
 | model | val_roc_auc | val_pr_auc | val_f1 | fit_seconds |
 |---|---|---|---|---|
-| ensemble (rank average of top 3) | 0.805 | 0.484 | 0.488 | 0.000 |
-| linear SVM | 0.802 | 0.479 | 0.488 | 0.300 |
-| logistic regression | 0.802 | 0.479 | 0.485 | 0.800 |
-| LightGBM tuned (5-fold grid search) | 0.801 | 0.477 | 0.487 | 0.000 |
-| CatBoost | 0.795 | 0.478 | 0.474 | 17.500 |
-| neural network (PyTorch) | 0.794 | 0.465 | 0.468 | 16.100 |
-| random forest | 0.792 | 0.475 | 0.487 | 18.000 |
-| XGBoost | 0.791 | 0.471 | 0.476 | 2.400 |
-| LightGBM | 0.786 | 0.470 | 0.476 | 1.700 |
-| naive Bayes | 0.782 | 0.442 | 0.465 | 0.000 |
-| kernel SVM (rbf) | 0.773 | 0.355 | 0.459 | 1.000 |
-| k-nearest neighbours | 0.771 | 0.441 | 0.456 | 0.000 |
-| decision tree | 0.765 | 0.398 | 0.468 | 0.200 |
+| ensemble (rank average of top 3) | 0.808 | 0.487 | 0.485 | 0.000 |
+| LightGBM tuned (5-fold grid search) | 0.805 | 0.482 | 0.482 | 0.000 |
+| neural network (PyTorch) | 0.803 | 0.481 | 0.475 | 7.600 |
+| linear SVM | 0.802 | 0.469 | 0.476 | 0.200 |
+| logistic regression | 0.802 | 0.470 | 0.479 | 0.600 |
+| CatBoost | 0.797 | 0.479 | 0.476 | 3.100 |
+| random forest | 0.795 | 0.476 | 0.490 | 9.500 |
+| LightGBM | 0.792 | 0.473 | 0.473 | 0.600 |
+| XGBoost | 0.790 | 0.468 | 0.472 | 0.700 |
+| naive Bayes | 0.777 | 0.408 | 0.451 | 0.000 |
+| k-nearest neighbours | 0.767 | 0.435 | 0.463 | 0.000 |
+| kernel SVM (rbf) | 0.766 | 0.330 | 0.451 | 0.600 |
+| decision tree | 0.765 | 0.406 | 0.458 | 0.100 |
 
-**Winner on validation:** ensemble (rank average of top 3). Untouched test set: ROC-AUC 0.775, PR-AUC 0.476 (base rate 17%), precision 0.41, recall 0.54, F1 0.46. Of the 20% of customers ranked highest, 43% really were positive (2.5x better than chance). One feature alone (return_lines) gets ROC-AUC 0.725. The deployed model is the tuned LightGBM (single model, easier to ship than the ensemble): test ROC-AUC 0.778. Best 5-fold grid search (grouped by customer) AUC 0.786 with {'learning_rate': 0.06, 'min_child_samples': 60, 'n_estimators': 200, 'num_leaves': 7}.
+**Winner on validation:** ensemble (rank average of top 3). Untouched test set: ROC-AUC 0.778, PR-AUC 0.471 (base rate 17%), precision 0.39, recall 0.55, F1 0.46. Of the 20% of customers ranked highest, 43% really were positive (2.5x better than chance). One feature alone (return_lines) gets ROC-AUC 0.728. The deployed model is the tuned LightGBM (single model, easier to ship than the ensemble): test ROC-AUC 0.778. Best 5-fold grid search (grouped by customer) AUC 0.789 with {'learning_rate': 0.03, 'min_child_samples': 60, 'n_estimators': 400, 'num_leaves': 7}.
 
-Top SHAP features: return_lines (0.3453), season_cos (0.3145), season_sin (0.1803), return_unit_ratio (0.1767), revenue_90 (0.1699), revenue_180 (0.1665), tenure_days (0.1561), recency_days (0.152)
+Top SHAP features: return_lines (0.3965), season_cos (0.2878), season_sin (0.192), revenue_180 (0.1879), recency_days (0.1799), tenure_days (0.1651), revenue_90 (0.1528), return_unit_ratio (0.1503)
 
 ## 6. Customer groups
 
-K-Means with k = 4 (best silhouette among 3-6). Agreement with hierarchical clustering (ARI) 0.32. PCA keeps 63% of variance in 2D; neighbour preservation: PCA 0.881, Kernel PCA 0.839. One LDA direction separates churners with test AUC 0.755.
+K-Means with k = 4 (best silhouette among 3-6). Agreement with hierarchical clustering (ARI) 0.65. PCA keeps 63% of variance in 2D; neighbour preservation: PCA 0.881, Kernel PCA 0.836. One LDA direction separates churners with test AUC 0.755.
 
 | segment_name | customers | share_of_customers | share_of_revenue | description |
 |---|---|---|---|---|
-| Champions | 2249 | 0.384 | 0.857 | 2249 customers (38%) bring 86% of revenue; typical customer ordered 8 times, last 31 days ago, spent GBP 2,939, returned 0% of units. |
-| Lapsed small buyers | 2660 | 0.455 | 0.084 | 2660 customers (45%) bring 8% of revenue; typical customer ordered 2 times, last 373 days ago, spent GBP 407, returned 0% of units. |
-| Newer / occasional | 865 | 0.148 | 0.034 | 865 customers (15%) bring 3% of revenue; typical customer ordered 2 times, last 33 days ago, spent GBP 443, returned 0% of units. |
-| Heavy returners | 78 | 0.013 | 0.025 | 78 customers (1%) bring 3% of revenue; typical customer ordered 2 times, last 275 days ago, spent GBP 423, returned 50% of units. |
+| Champions | 2253 | 0.385 | 0.871 | 2253 customers (39%) bring 87% of revenue; typical customer ordered 8 times, last 31 days ago, spent GBP 2,930, returned 0% of units. |
+| Lapsed small buyers | 2665 | 0.455 | 0.085 | 2665 customers (46%) bring 9% of revenue; typical customer ordered 2 times, last 373 days ago, spent GBP 406, returned 0% of units. |
+| Newer / occasional | 873 | 0.149 | 0.037 | 873 customers (15%) bring 4% of revenue; typical customer ordered 2 times, last 33 days ago, spent GBP 443, returned 0% of units. |
+| Heavy returners | 60 | 0.010 | 0.007 | 60 customers (1%) bring 1% of revenue; typical customer ordered 1 times, last 278 days ago, spent GBP 305, returned 53% of units. |
 
 
 ## 7. Bought together and recommendations
 
-Apriori found 666 frequent itemsets in 0.64s; my own Eclat found 666 in 1.37s; they agree: yes. Strongest rules:
+Apriori found 664 frequent itemsets in 0.51s; my own Eclat found 664 in 1.24s; they agree: yes. Strongest rules:
 
 | if_bought | also_bought | support | confidence | lift |
 |---|---|---|---|---|
-| PINK  POLKADOT CUP | BLUE POLKADOT CUP | 0.017 | 0.695 | 28.349 |
-| BLUE POLKADOT CUP | PINK  POLKADOT CUP | 0.017 | 0.680 | 28.349 |
-| SET/6 RED SPOTTY PAPER PLATES | SET/20 RED RETROSPOT PAPER NAPKINS + SET/6 RED SPOTTY PAPER CUPS | 0.016 | 0.495 | 27.775 |
-| WOODEN STAR CHRISTMAS SCANDINAVIAN | WOODEN HEART CHRISTMAS SCANDINAVIAN | 0.018 | 0.722 | 27.242 |
-| WOODEN HEART CHRISTMAS SCANDINAVIAN | WOODEN STAR CHRISTMAS SCANDINAVIAN | 0.018 | 0.667 | 27.242 |
-| SET/6 RED SPOTTY PAPER CUPS | SET/20 RED RETROSPOT PAPER NAPKINS + SET/6 RED SPOTTY PAPER PLATES | 0.016 | 0.577 | 26.317 |
-| GARDENERS KNEELING PAD CUP OF TEA | GARDENERS KNEELING PAD KEEP CALM | 0.017 | 0.725 | 24.908 |
-| GARDENERS KNEELING PAD KEEP CALM | GARDENERS KNEELING PAD CUP OF TEA | 0.017 | 0.600 | 24.908 |
-| SET/6 RED SPOTTY PAPER CUPS | SET/6 RED SPOTTY PAPER PLATES | 0.021 | 0.774 | 24.692 |
-| SET/6 RED SPOTTY PAPER PLATES | SET/6 RED SPOTTY PAPER CUPS | 0.021 | 0.664 | 24.692 |
-| FELTCRAFT CUSHION BUTTERFLY | FELTCRAFT CUSHION RABBIT | 0.016 | 0.629 | 24.443 |
-| FELTCRAFT CUSHION RABBIT | FELTCRAFT CUSHION BUTTERFLY | 0.016 | 0.611 | 24.443 |
-| BLUE STRIPE CERAMIC DRAWER KNOB | RED STRIPE CERAMIC DRAWER KNOB | 0.016 | 0.623 | 23.772 |
-| RED STRIPE CERAMIC DRAWER KNOB | BLUE STRIPE CERAMIC DRAWER KNOB | 0.016 | 0.607 | 23.772 |
-| PINK REGENCY TEACUP AND SAUCER | GREEN REGENCY TEACUP AND SAUCER + ROSES REGENCY TEACUP AND SAUCER | 0.024 | 0.718 | 21.700 |
+| PINK  POLKADOT CUP | BLUE POLKADOT CUP | 0.017 | 0.694 | 28.329 |
+| BLUE POLKADOT CUP | PINK  POLKADOT CUP | 0.017 | 0.680 | 28.329 |
+| SET/6 RED SPOTTY PAPER PLATES | SET/20 RED RETROSPOT PAPER NAPKINS + SET/6 RED SPOTTY PAPER CUPS | 0.015 | 0.493 | 27.749 |
+| WOODEN STAR CHRISTMAS SCANDINAVIAN | WOODEN HEART CHRISTMAS SCANDINAVIAN | 0.018 | 0.722 | 27.203 |
+| WOODEN HEART CHRISTMAS SCANDINAVIAN | WOODEN STAR CHRISTMAS SCANDINAVIAN | 0.018 | 0.667 | 27.203 |
+| SET/6 RED SPOTTY PAPER CUPS | SET/20 RED RETROSPOT PAPER NAPKINS + SET/6 RED SPOTTY PAPER PLATES | 0.015 | 0.576 | 26.273 |
+| GARDENERS KNEELING PAD KEEP CALM | GARDENERS KNEELING PAD CUP OF TEA | 0.017 | 0.600 | 24.921 |
+| GARDENERS KNEELING PAD CUP OF TEA | GARDENERS KNEELING PAD KEEP CALM | 0.017 | 0.726 | 24.921 |
+| SET/6 RED SPOTTY PAPER CUPS | SET/6 RED SPOTTY PAPER PLATES | 0.021 | 0.774 | 24.665 |
+| SET/6 RED SPOTTY PAPER PLATES | SET/6 RED SPOTTY PAPER CUPS | 0.021 | 0.663 | 24.665 |
+| FELTCRAFT CUSHION RABBIT | FELTCRAFT CUSHION BUTTERFLY | 0.016 | 0.611 | 24.409 |
+| FELTCRAFT CUSHION BUTTERFLY | FELTCRAFT CUSHION RABBIT | 0.016 | 0.629 | 24.409 |
+| RED STRIPE CERAMIC DRAWER KNOB | BLUE STRIPE CERAMIC DRAWER KNOB | 0.016 | 0.607 | 23.768 |
+| BLUE STRIPE CERAMIC DRAWER KNOB | RED STRIPE CERAMIC DRAWER KNOB | 0.016 | 0.624 | 23.768 |
+| PINK REGENCY TEACUP AND SAUCER | GREEN REGENCY TEACUP AND SAUCER + ROSES REGENCY TEACUP AND SAUCER | 0.023 | 0.716 | 21.686 |
 
 Recommender test: hide one item of 3,000 later baskets and look for it in the top 10 (learned before 2011-09-01). The method was chosen on an earlier period (June-August 2011), where item-item cosine also came first.
 
 | method | hit_rate | mrr |
 |---|---|---|
-| most popular items | 0.032 | 0.011 |
-| item-item cosine | 0.199 | 0.107 |
-| SVD latent factors (64) | 0.119 | 0.052 |
+| most popular items | 0.027 | 0.010 |
+| item-item cosine | 0.196 | 0.100 |
+| SVD latent factors (64) | 0.118 | 0.053 |
 
 
 ## 8. Offer picker (reinforcement learning, simulated clicks)
@@ -241,11 +244,11 @@ Recommender test: hide one item of 3,000 later baskets and look for it in the to
 
 | policy | final regret | share of shows on best offer |
 |---|---|---|
-| random | 108.279 | 0.164 |
-| epsilon-greedy (0.1) | 51.395 | 0.628 |
-| UCB1 | 96.385 | 0.253 |
-| UCB (small bonus, c=0.1) | 57.263 | 0.393 |
-| Thompson sampling | 50.921 | 0.602 |
+| random | 108.279 | 0.167 |
+| epsilon-greedy (0.1) | 51.395 | 0.531 |
+| UCB1 | 96.385 | 0.230 |
+| UCB (small bonus, c=0.1) | 57.263 | 0.500 |
+| Thompson sampling | 50.921 | 0.545 |
 
 Textbook UCB1 explores too much when click rates are about 5%; a smaller bonus fixes it but must be tuned. Thompson sampling needs no such constant.
 

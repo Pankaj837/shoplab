@@ -23,7 +23,9 @@ Money is GBP. Data covers 2009-12-01 to 2011-12-09."""
 
 
 def _dump(obj) -> str:
-    return json.dumps(obj, default=str)[:3500]
+    """JSON for the model, cut to a size it can read. A cut is said out loud, so half a list is not taken for all of it."""
+    text = json.dumps(obj, default=str)
+    return text if len(text) <= 3500 else text[:3500] + " ... (CUT HERE: more was found than is shown; ask for less)"
 
 
 def _session(config: RunnableConfig) -> tuple[str, int | None]:
@@ -131,7 +133,8 @@ def request_refund(invoice: str, amount_gbp: float, reason: str, config: Runnabl
     amount_gbp = round(float(amount_gbp), 2)              # the approver sees exactly what would be recorded
     # The graph stops here until a person answers. Nothing has been written yet.
     decision = interrupt({"type": "refund_approval", "invoice": order["invoice"], "customer_id": order["customer_id"],
-                          "amount_gbp": amount_gbp, "order_total_gbp": order["total_gbp"], "reason": reason})
+                          "amount_gbp": amount_gbp, "order_total_gbp": order["total_gbp"],
+                          "returned_since_gbp": orders.returned_since(order["invoice"]), "reason": reason})
     if not (isinstance(decision, dict) and decision.get("approved") is True and decision.get("approver")):
         return "The refund was NOT approved. Nothing was refunded."
     try:

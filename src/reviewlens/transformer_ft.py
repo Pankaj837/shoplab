@@ -1,7 +1,7 @@
 """Step 2.5 - pretrained transformers: fine-tune DistilBERT for sentiment, and LoRA-tune Qwen2.5-0.5B to write headlines.
 
 Downloads (from Hugging Face, Apache-2.0): distilbert-base-uncased (~270 MB), Qwen/Qwen2.5-0.5B-Instruct (~1 GB).
-Run:  setup/py.sh -m src.reviewlens.transformer_ft [sentiment|headlines]
+Run:  setup/py.sh -m src.reviewlens.transformer_ft [sentiment|headlines|score-headlines]
 """
 import sys
 import time
@@ -103,15 +103,8 @@ def lora_headlines(n_train=5000, batch=8, accum=2, lr=2e-4, max_prompt_words=120
     torch.manual_seed(SEED)
     df = load_sample()
     tr = df[df["split"] == "train"].head(n_train).reset_index(drop=True)
-    te = df[df["split"] == "test"].head(300).reset_index(drop=True)
     tok = AutoTokenizer.from_pretrained(LLM, revision=revision(LLM))
     model = AutoModelForCausalLM.from_pretrained(LLM, dtype=torch.bfloat16, revision=revision(LLM)).to(DEV)
-    refs = [tokenize(t) for t in te["title"]]
-
-    base_out = generate(model, tok, list(te["text"]))                 # zero-shot, no training
-    base_scores = rouge_all([tokenize(t) for t in base_out], refs)
-    print("base model:", base_scores, base_out[:3])
-
     cfg = LoraConfig(r=16, lora_alpha=32, lora_dropout=0.05, task_type="CAUSAL_LM",
                      target_modules=["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"])
     model = get_peft_model(model, cfg)
@@ -145,23 +138,46 @@ def lora_headlines(n_train=5000, batch=8, accum=2, lr=2e-4, max_prompt_words=120
         if (b + 1) % 50 == 0:
             print(f"  batch {b + 1} loss {np.mean(losses[-50:]):.3f}")
     train_secs = time.time() - t0
-    tuned_out = generate(model, tok, list(te["text"]))
-    tuned_scores = rouge_all([tokenize(t) for t in tuned_out], refs)
-    print("tuned:", tuned_scores, tuned_out[:3])
     model.save_pretrained(MODELS / "qwen_headline_lora")
+    return score_headlines({"train_seconds": round(train_secs, 1), "trainable_parameters": trainable, "total_parameters": total,
+                            "train_reviews": len(tr)})
 
-    s2s = {}
-    try:
-        s = load_json("reviewlens", "seq2seq")
-        for name, preds in s["predictions_first_300"].items():
-            s2s[name] = rouge_all([p.split() for p in preds], [r.split() for r in s["references_first_300"]])
-    except FileNotFoundError:
-        pass
+
+def paired_gain(a, b, refs, n_boot=2000):
+    """Mean of (ROUGE of a - ROUGE of b) per review, with a 95% range from resampling the reviews."""
+    rng = np.random.default_rng(SEED)
+    each = [[rouge_all([p], [r]) for p, r in zip(preds, refs)] for preds in (a, b)]
+    out = {}
+    for m in ("rouge1", "rouge2", "rougeL"):
+        d = np.array([x[m] - y[m] for x, y in zip(*each)])
+        lo, hi = np.percentile(rng.choice(d, (n_boot, len(d))).mean(axis=1), [2.5, 97.5])
+        out[m] = {"mean": float(d.mean()), "low": float(lo), "high": float(hi)}
+    return out
+
+
+def score_headlines(training: dict):
+    """Untrained and LoRA-tuned model on the same test reviews that seq2seq.py scores."""
+    from peft import PeftModel
+
+    from src.reviewlens.seq2seq import N_TEST
+    df = load_sample()
+    te = df[df["split"] == "test"].head(N_TEST).reset_index(drop=True)
+    refs = [tokenize(t) for t in te["title"]]
+    tok = AutoTokenizer.from_pretrained(LLM, revision=revision(LLM))
+    model = AutoModelForCausalLM.from_pretrained(LLM, dtype=torch.bfloat16, revision=revision(LLM)).to(DEV)
+    base_out = generate(model, tok, list(te["text"]), batch=64)
+    model = PeftModel.from_pretrained(model, MODELS / "qwen_headline_lora").to(DEV)
+    tuned_out = generate(model, tok, list(te["text"]), batch=64)
+    base_tok, tuned_tok = [tokenize(t) for t in base_out], [tokenize(t) for t in tuned_out]
+    base_scores, tuned_scores = rouge_all(base_tok, refs), rouge_all(tuned_tok, refs)
+    print("untrained:", base_scores, "tuned:", tuned_scores)
+    s2s = {r["model"]: {k: r[k] for k in ("rouge1", "rouge2", "rougeL")}
+           for r in load_json("reviewlens", "seq2seq")["results"] if r["model"].startswith("encoder-decoder")}
     result = {"results": [
         {"model": "Qwen2.5-0.5B-Instruct, no training", **base_scores},
-        {"model": "Qwen2.5-0.5B-Instruct + LoRA", **tuned_scores, "train_seconds": round(train_secs, 1)},
+        {"model": "Qwen2.5-0.5B-Instruct + LoRA", **tuned_scores, "train_seconds": training["train_seconds"]},
         *[{"model": f"from-scratch {k}", **v} for k, v in s2s.items()]],
-        "trainable_parameters": trainable, "total_parameters": total, "train_reviews": len(tr), "test_reviews": len(te),
+        **training, "test_reviews": len(te), "lora_minus_untrained": paired_gain(tuned_tok, base_tok, refs),
         "examples": [{"review": te["text"][i][:250], "true_title": te["title"][i], "base": base_out[i], "lora": tuned_out[i]} for i in range(8)]}
     return result
 
@@ -172,3 +188,8 @@ if __name__ == "__main__":
         save_json("reviewlens", "transformer_sentiment", finetune_sentiment())
     if which in ("all", "headlines"):
         save_json("reviewlens", "lora_headlines", lora_headlines())
+    if which == "score-headlines":                                     # score the saved model again, no training
+        old = load_json("reviewlens", "lora_headlines")
+        training = {k: old[k] for k in ("trainable_parameters", "total_parameters", "train_reviews")}
+        training["train_seconds"] = old.get("train_seconds") or old["results"][1]["train_seconds"]
+        save_json("reviewlens", "lora_headlines", score_headlines(training))

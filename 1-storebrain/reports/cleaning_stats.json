@@ -2,13 +2,15 @@
   "raw_rows": 1067371,
   "exact_duplicate_rows_dropped": 34335,
   "non_product_rows_dropped": 5980,
-  "sales_rows": 1003214,
-  "return_rows": 17914,
   "other_rows_dropped": 5928,
+  "sales_rows_cancelled_same_day": 1218,
+  "value_cancelled_same_day_gbp": 340061,
+  "sales_rows": 1001996,
+  "return_rows": 16696,
   "sales_rows_without_customer": 226637,
-  "products": 4707,
-  "customers": 5852,
+  "products": 4702,
+  "customers": 5851,
   "date_from": "2009-12-01 07:45:00",
   "date_to": "2011-12-09 12:50:00",
-  "seconds": 138
+  "seconds": 146
 }

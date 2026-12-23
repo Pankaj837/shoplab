@@ -89,27 +89,32 @@ POLICIES = [RandomPolicy, EpsilonGreedy, UCB1, UCBSmallBonus, Thompson]
 
 
 def simulate(policy_cls, rates, rounds, seed):
+    """One run. Returns the running regret and how many times each offer was shown."""
     rng = np.random.default_rng(seed)
     policy = policy_cls(len(rates), rng)
     best = rates.max()
-    regret = np.zeros(rounds)
+    regret, shown = np.zeros(rounds), np.zeros(len(rates))
     total = 0.0
     for t in range(rounds):
         arm = policy.choose(t)
         reward = float(rng.random() < rates[arm])
         policy.update(arm, reward)
+        shown[arm] += 1
         total += best - rates[arm]          # expected regret: what we lost by not showing the best offer
         regret[t] = total
-    return regret
+    return regret, shown
 
 
-def average_regret(policy_cls, rates, rounds=5000, runs=100):
-    return np.mean([simulate(policy_cls, rates, rounds, seed) for seed in range(runs)], axis=0)
+def average_runs(policy_cls, rates, rounds=5000, runs=100):
+    """Mean regret curve and mean share of shows per offer, over many independent runs."""
+    results = [simulate(policy_cls, rates, rounds, seed) for seed in range(runs)]
+    return np.mean([r for r, _ in results], axis=0), np.mean([s for _, s in results], axis=0) / rounds
 
 
 def main():
     rounds, runs = 5000, 100
-    curves = {p.name: average_regret(p, TRUE_RATES, rounds, runs) for p in POLICIES}
+    averages = {p.name: average_runs(p, TRUE_RATES, rounds, runs) for p in POLICIES}
+    curves = {name: curve for name, (curve, _) in averages.items()}
     fig, ax = plt.subplots(figsize=(7.5, 4.2))
     for name, c in curves.items():
         ax.plot(c, label=name)
@@ -126,7 +131,7 @@ def main():
         class _U(UCB1):
             def __init__(self, n, rng, c=c):
                 super().__init__(n, rng, c=c)
-        sweep[c] = float(average_regret(_U, TRUE_RATES, rounds, 30)[-1])
+        sweep[c] = float(average_runs(_U, TRUE_RATES, rounds, 30)[0][-1])
     fig, ax = plt.subplots(figsize=(5.5, 3.6))
     ax.plot(list(sweep), list(sweep.values()), marker="o")
     ax.axhline(curves["Thompson sampling"][-1], ls="--", c="green", label="Thompson (no constant to tune)")
@@ -137,22 +142,11 @@ def main():
     ax.legend()
     save_fig("storebrain", "bandit_ucb_constant", fig)
 
-    # one live run to show what each policy actually shows
-    shows = {}
-    for p in POLICIES:
-        rng = np.random.default_rng(7)
-        pol = p(len(TRUE_RATES), rng)
-        counts = np.zeros(len(TRUE_RATES), dtype=int)
-        for t in range(rounds):
-            a = pol.choose(t)
-            pol.update(a, float(rng.random() < TRUE_RATES[a]))
-            counts[a] += 1
-        shows[p.name] = {OFFERS[i]: int(c) for i, c in enumerate(counts)}
     res = {"offers": OFFERS, "true_click_rates_simulated": dict(zip(OFFERS, TRUE_RATES)),
            "rounds": rounds, "runs": runs,
            "ucb_regret_by_constant": sweep,
            "final_regret": {k: float(v[-1]) for k, v in curves.items()},
-           "share_of_shows_on_best_offer": {k: v[OFFERS[int(np.argmax(TRUE_RATES))]] / rounds for k, v in shows.items()},
+           "share_of_shows_on_best_offer": {k: float(share[np.argmax(TRUE_RATES)]) for k, (_, share) in averages.items()},
            "note": "Clicks are simulated. Real click data would be needed before trusting these rates."}
     save_json("storebrain", "bandit", res)
     print(res["final_regret"], res["share_of_shows_on_best_offer"])

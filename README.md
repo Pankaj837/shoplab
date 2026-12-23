@@ -19,9 +19,9 @@ flowchart LR
 
 | Task | Result | 95% range | Compared with |
 |---|---|---|---|
-| Which customers will stop buying (next 90 days) | ROC-AUC **0.767** (deployed model; **0.761** for the train-only ensemble) | 0.749 to 0.784 | 0.658 using only "days since last order" |
-| What a customer will spend (next 90 days) | average error **£586** (two methods averaged) | £88 better to £8 worse than the simple rule: **may be luck** | £624 "same as last 90 days", £887 "the average" |
-| Product recommendations (hit rate in top 10) | **19.9%** | 18.5% to 21.3% | 3.2% recommending bestsellers |
+| Which customers will stop buying (next 90 days) | ROC-AUC **0.768** (deployed model; **0.762** for the train-only ensemble) | 0.749 to 0.784 | 0.658 using only "days since last order" |
+| What a customer will spend (next 90 days) | average error **£582** (two methods averaged) | £90 better to £8 worse than the simple rule: **may be luck** | £621 "same as last 90 days", £878 "the average" |
+| Product recommendations (hit rate in top 10) | **19.6%** | 18.2% to 21.0% | 2.7% recommending bestsellers |
 | Review positive or negative | **93.6%** (DistilBERT) | 92.9% to 94.2% | 89.2% TF-IDF, 87.9% best recurrent network |
 | Clothing photos, 10 classes | **93.9%** (ResNet18) | 93.5% to 94.4% | 92.9% own CNN, 83.9% pixels + regression |
 | Finding the right help page (first result) | **96%** vector search | 87% to 99% | 76% keyword search |
@@ -34,6 +34,9 @@ the headline writers built from scratch lose to copying the first five words, an
 [ReviewLens](2-reviewlens/RESULTS.md), [ShopPilot](3-shoppilot/RESULTS.md),
 [model cards](4-shipit/MODEL_CARDS.md), [fairness check](4-shipit/reports/fairness.md),
 [drift report](4-shipit/reports/drift.md).
+
+**Cleaning mattered.** The shop's biggest "order" (80,995 paper birds, £168,470) was cancelled 12 minutes after it was typed in.
+1,218 such lines worth £340,061 were cancelled the same day; they are removed, so they never count as sales or good customers.
 
 ## What it looks like
 
@@ -56,6 +59,7 @@ More: [one customer's profile](assets/storebrain_customer.png), [model compariso
 - Tools depend on who is signed in; the customer number comes from the session, never from the model.
 - Database access is read-only and time-limited; a refund is checked in code, paused, and needs a named staff member (in the API,
   with a separate staff key). The check and the write are one locked step, so simultaneous approvals cannot pay twice.
+- The person approving a refund is warned if the customer has already sent those products back.
 - Links and images are removed from answers, so hostile text cannot make a page call an outside site.
 - Numbers in reports are computed by code; model text containing other numbers is rejected or marked unverified.
 - A word filter alone stopped none of the reworded attacks, so protection does not depend on it.

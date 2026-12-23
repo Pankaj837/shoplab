@@ -31,6 +31,7 @@ def clv_section(clv):
                  "95% range": f"{v['low']:.0f} to {v['high']:.0f}", "clearly different": v["clearly_different"]}
                 for k, v in clv["mae_difference"][split].items()]
 
+    gap = clv["mae_difference"]["test"]
     pop, notes = clv["population"]["test"], clv["notes"]
     r, alpha, a, b = pop["bgnbd_r_alpha_a_b"]
     churn_t = clv["churn"]["test"]
@@ -52,20 +53,21 @@ def clv_section(clv):
         f"against GBP {clv['spend']['test']['deployed LightGBM (tuned, log)']['mae_gbp']:.0f} for gradient boosting alone "
         "once it was refit on validation data, and GBP "
         f"{clv['spend']['test']['rule: next 90 days = last 90 days']['mae_gbp']:.0f} for the simple rule). "
-        f"The average is clearly better than gradient boosting alone on the test month, but its edge over the simple rule is "
+        f"On the test month the average is {'clearly' if gap['average minus deployed LightGBM']['high'] < 0 else 'not clearly'} better than "
+        "gradient boosting alone, and its edge over the simple rule is "
         f"{'clear' if clv['mae_difference']['test']['average minus rule']['clearly_different'] else 'within noise'} "
         f"(range {clv['mae_difference']['test']['average minus rule']['low']:.0f} to {clv['mae_difference']['test']['average minus rule']['high']:.0f}). "
-        f"BG/NBD alone had the lowest test error (GBP {clv['spend']['test']['BG/NBD + Gamma-Gamma']['mae_gbp']:.0f}) and beat the simple "
-        "rule clearly in both months, but it was not chosen: its validation error was higher, "
-        "and picking it now, after seeing the test month, would be choosing on the test set.", "",
+        f"BG/NBD alone scored GBP {clv['spend']['test']['BG/NBD + Gamma-Gamma']['mae_gbp']:.0f} on the test month. "
+        "It was not chosen, because its validation error was higher, and picking a method after seeing the test month would be "
+        "choosing on the test set.", "",
         "On the validation month gradient boosting is fitted on the training months only, because the shipped copy has "
         "already seen that month.", "",
         "What else was learned:",
         f"- Shop-wide fit (September cutoff): r = {r:.2f}, alpha = {alpha:.1f}, a = {a:.2f}, b = {b:.2f}. A small `a` means most "
         "customers rarely leave while a few leave at once; the formulas were tested at that shape.",
-        f"- Expected purchase days in 90 days vs what happened: validation {notes['validation']['mean_expected_orders_90d']:.2f} vs "
-        f"{notes['validation']['mean_actual_orders_90d']:.2f} (close); test {notes['test']['mean_expected_orders_90d']:.2f} vs "
-        f"{notes['test']['mean_actual_orders_90d']:.2f} (the model has no Christmas effect, so it under-predicts the peak).",
+        f"- Expected purchase days in 90 days vs what happened: validation {notes['validation']['mean_expected_purchase_days_90d']:.2f} vs "
+        f"{notes['validation']['mean_actual_purchase_days_90d']:.2f}; test {notes['test']['mean_expected_purchase_days_90d']:.2f} vs "
+        f"{notes['test']['mean_actual_purchase_days_90d']:.2f} (the model has no Christmas effect, so it under-predicts the peak).",
         "- Gamma-Gamma assumes customers who buy often do not spend differently per purchase. Here they do, a little "
         f"(rank correlation {pop['gg_spearman_frequency_vs_value']:.2f}), so its pounds are approximate.",
         f"- For finding who will not return, expected purchases from BG/NBD score ROC-AUC {list(churn_t.values())[0]:.3f} on the test "
@@ -74,7 +76,9 @@ def clv_section(clv):
         f"- Giving gradient boosting the BG/NBD numbers as extra inputs did not help: churn AUC {churn_t['LightGBM + BG/NBD features (mean of 5 seeds)']:.3f} "
         f"vs {churn_t['LightGBM, same settings (mean of 5 seeds)']:.3f} (seed noise about {churn_t['seed spread (std) plain / with BG/NBD'][0]:.3f}), "
         "and spend error did not improve. Recency and frequency are already in the 19 inputs.",
-        "- A two-part model (chance of ordering x size of order) was no better than the others.", "",
+        "- A two-part model (chance of ordering x size of order) had a higher average error than the shipped average, though on the test "
+        f"month its total was the closest to the real one ({clv['spend']['test']['two-part model (will they buy x how much)']['total_predicted_over_actual']:.2f} "
+        "of actual): better for a budget than for one customer.", "",
         "![BG/NBD expected vs actual purchases by decile](reports/clv_deciles.png)", ""]
 
 
@@ -93,7 +97,11 @@ def main():
            table([{"rule": "exact duplicate rows dropped", "rows": clean["exact_duplicate_rows_dropped"]},
                   {"rule": "non-product codes dropped (postage, fees, samples)", "rows": clean["non_product_rows_dropped"]},
                   {"rule": "zero price or stock corrections dropped", "rows": clean["other_rows_dropped"]},
-                  {"rule": "sales lines with no customer id (kept for revenue, not for customer models)", "rows": clean["sales_rows_without_customer"]}]), ""]
+                  {"rule": f"sales lines cancelled the same day (GBP {clean['value_cancelled_same_day_gbp']:,}), dropped with their cancellation",
+                   "rows": clean["sales_rows_cancelled_same_day"]},
+                  {"rule": "sales lines with no customer id (kept for revenue, not for customer models)", "rows": clean["sales_rows_without_customer"]}]), "",
+           "Same-day cancellations matter: the biggest \"order\" in the raw data (80,995 paper birds, GBP 168,470) was cancelled 12 minutes "
+           "after it was typed in. Counted as a sale it would make that customer one of the shop's best.", ""]
 
     u = eda["uk_vs_export_order_value"]
     md += ["## 2. What the data says (statistics)", "",
@@ -111,7 +119,7 @@ def main():
     md += ["## 3. Regression: spend of each active customer in the next 90 days", "",
            f"Split by time: train on snapshots up to March 2011, choose on June 2011, test once on September 2011 "
            f"({reg['sizes']['train']:,} / {reg['sizes']['val']:,} / {reg['sizes']['test']:,} customer snapshots). "
-           "Models predict log(1 + spend).", "",
+           "Models predict log(1 + spend), except Tweedie, which predicts pounds directly.", "",
            table(r, ["model", "val_r2_log", "val_rmse_log", "val_mae_gbp", "val_rmse_gbp"]),
            f"**Winner on validation (lowest mean error in pounds):** {reg['winner']}. On the untouched test set: "
            f"MAE GBP {rt['mae_gbp']:.0f}, RMSE GBP {rt['rmse_gbp']:.0f}, R2 (log) {rt['r2_log']:.3f}. "

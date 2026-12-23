@@ -83,7 +83,7 @@ Plain vector search wins; adding keyword search made it worse here and the re-ra
 
 ## 6. Cost and speed
 
-1185 model calls logged, 530,366 tokens, median 0.29 s per call, cost 0 (local). Most calls are one-word judge calls, which pulls the median down.
+1188 model calls logged, 532,024 tokens, median 0.29 s per call, cost 0 (local). Most calls are one-word judge calls, which pulls the median down.
 
 ## Not done
 

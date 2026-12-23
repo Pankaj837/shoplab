@@ -117,6 +117,13 @@ def summary(days, cutoff):
     return pd.DataFrame({"x": x, "t_x": (last - first).dt.days / 7, "T": (cutoff - first).dt.days / 7, "m": repeat_mean})
 
 
+def actual_purchase_days(days, cutoff):
+    """What really happened: each customer's number of purchase days in the 90 days from the cutoff (the unit BG/NBD predicts;
+    `future_orders` counts invoices, and one day can hold several)."""
+    cutoff = pd.Timestamp(cutoff)
+    return days[(days["day"] >= cutoff) & (days["day"] < cutoff + pd.Timedelta(days=HORIZON_DAYS))].groupby("customer_id").size()
+
+
 def fit_shop(days, cutoff):
     """Fits both models on everything before the cutoff."""
     s = summary(days, cutoff)
@@ -215,6 +222,7 @@ def main():
         f = frame.merge(tab, on="customer_id", how="left")
         if not f["bg_expected_spend"].notna().all():               # a real check: asserts vanish under python -O
             raise ValueError("BG/NBD gave no number for some customer")
+        f["actual_days"] = f["customer_id"].map(actual_purchase_days(days, cutoff)).fillna(0)
         y = f["future_spend"].values
         mean_pred = np.full(len(f), train["future_spend"].mean())
         booster = train_only if name == "validation" else deployed["model"]
@@ -239,8 +247,8 @@ def main():
                               float(roc_auc_score(f["churned"], -f["bg_expected_orders"])),
                               "BG/NBD probability alive": float(roc_auc_score(f["churned"], -f["bg_p_alive"]))}
         out["notes"][name] = {"customers": int(len(f)),
-                              "mean_expected_orders_90d": float(f["bg_expected_orders"].mean()),
-                              "mean_actual_orders_90d": float(f["future_orders"].mean())}
+                              "mean_expected_purchase_days_90d": float(f["bg_expected_orders"].mean()),
+                              "mean_actual_purchase_days_90d": float(f["actual_days"].mean())}
         if name == "test":
             test_f = f
     # what the API and dashboard use: the shop-wide numbers fitted on all history, as of the day after the last sale
@@ -275,7 +283,7 @@ def main():
     # 3. do the expected purchases match what really happened? (deciles of the prediction, test cutoff)
     d = test_f.copy()
     d["decile"] = pd.qcut(d["bg_expected_orders"].rank(method="first"), 10, labels=False) + 1
-    by = d.groupby("decile").agg(predicted=("bg_expected_orders", "mean"), actual=("future_orders", "mean"))
+    by = d.groupby("decile").agg(predicted=("bg_expected_orders", "mean"), actual=("actual_days", "mean"))
     out["calibration_deciles"] = by.reset_index().to_dict("records")
     import matplotlib.pyplot as plt
     fig, ax = plt.subplots(figsize=(6, 4))

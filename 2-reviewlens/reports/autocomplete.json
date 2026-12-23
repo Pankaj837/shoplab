@@ -2,23 +2,23 @@
   "results": [
     {
       "model": "bigram counts (last word only)",
-      "top1": 0.34609861177596934,
-      "top3": 0.5074198180947822,
+      "top1": 0.3355899419729207,
+      "top3": 0.46760154738878146,
       "train_seconds": 0
     },
     {
       "model": "LSTM (reads the whole prefix)",
-      "top1": 0.45189085686931546,
-      "top3": 0.585447582575395,
-      "val_top3": 0.5902912621359223,
-      "train_seconds": 15.3
+      "top1": 0.4400386847195358,
+      "top3": 0.5411025145067698,
+      "val_top3": 0.5396593673965937,
+      "train_seconds": 29.5
     },
     {
       "model": "GRU (reads the whole prefix)",
-      "top1": 0.44518908568693155,
-      "top3": 0.5887984681665869,
-      "val_top3": 0.5966019417475729,
-      "train_seconds": 11.9
+      "top1": 0.44294003868471954,
+      "top3": 0.5440038684719536,
+      "val_top3": 0.5425790754257908,
+      "train_seconds": 25.1
     }
   ],
   "best": "gru",
@@ -26,27 +26,27 @@
     "red": [
       "retrospot",
       "spotty",
-      "gingham"
+      "peony"
     ],
     "white hanging": [
-      "beads",
       "heart",
-      "egg"
+      "beads",
+      "quilted"
     ],
     "set of 6": [
       "t-lights",
-      "ribbons",
-      "snack"
+      "kashmir",
+      "strawberry"
     ],
     "vintage": [
       "bead",
-      "notebook",
-      "red"
+      "union",
+      "glass"
     ],
     "heart": [
-      "t-light",
-      "of",
-      "shape"
+      "shaped",
+      "shape",
+      "filigree"
     ],
     "paper": [
       "lantern",
@@ -54,9 +54,9 @@
       "bunting"
     ]
   },
-  "n_names": 4706,
-  "vocab": 1320,
-  "test_prefixes": 2089,
+  "n_names": 4701,
+  "vocab": 1307,
+  "test_prefixes": 2068,
   "chosen_on": "validation names",
   "note": "Names are split by product, but many names are variants of each other (colours, sizes), which makes the task easier."
 }

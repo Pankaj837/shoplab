@@ -2,7 +2,7 @@
   "rows": [
     {
       "task": "churn: deployed model, ROC-AUC",
-      "measured": "0.767",
+      "measured": "0.768",
       "95% range": "0.749 to 0.784",
       "test cases": 2780
     },
@@ -14,14 +14,14 @@
     },
     {
       "task": "churn: model minus that rule (same customers)",
-      "measured": "0.108",
-      "95% range": "0.087 to 0.129",
+      "measured": "0.110",
+      "95% range": "0.088 to 0.130",
       "test cases": 2780
     },
     {
       "task": "recommendations: hidden item in top 10",
-      "measured": "19.9%",
-      "95% range": "18.5% to 21.3%",
+      "measured": "19.6%",
+      "95% range": "18.2% to 21.0%",
       "test cases": 3000
     },
     {
@@ -57,7 +57,7 @@
     {
       "task": "spend: average error, ours minus 'same as last 90 days'",
       "measured": "GBP -39",
-      "95% range": "GBP -88 to +8",
+      "95% range": "GBP -90 to +8",
       "test cases": 2780
     }
   ]

@@ -2,39 +2,57 @@
   "results": [
     {
       "model": "Qwen2.5-0.5B-Instruct, no training",
-      "rouge1": 0.10182570913559845,
-      "rouge2": 0.01545924620615023,
-      "rougeL": 0.09434579336853098
+      "rouge1": 0.09179224954081698,
+      "rouge2": 0.018657990181473152,
+      "rougeL": 0.08482616214805397
     },
     {
       "model": "Qwen2.5-0.5B-Instruct + LoRA",
-      "rouge1": 0.11121972400377973,
-      "rouge2": 0.03560427194637721,
-      "rougeL": 0.10724975675053074,
+      "rouge1": 0.11407170982906223,
+      "rouge2": 0.029850042213548405,
+      "rougeL": 0.11225264627737484,
       "train_seconds": 1782.4
     },
     {
       "model": "from-scratch encoder-decoder (no attention)",
-      "rouge1": 0.07150327221142046,
-      "rouge2": 0.010333333333333333,
-      "rougeL": 0.06905089125903952
+      "rouge1": 0.07096110064374636,
+      "rouge2": 0.008186587432175667,
+      "rougeL": 0.06925524749276937
     },
     {
       "model": "from-scratch encoder-decoder + attention",
-      "rouge1": 0.07441764993978615,
-      "rouge2": 0.011577342047930284,
-      "rougeL": 0.07146188485863408
+      "rouge1": 0.07282917409800176,
+      "rouge2": 0.0096696093938741,
+      "rougeL": 0.07148280387723525
     }
   ],
   "trainable_parameters": 8798208,
   "total_parameters": 502830976,
   "train_reviews": 5000,
-  "test_reviews": 300,
+  "train_seconds": 1782.4,
+  "test_reviews": 2000,
+  "lora_minus_untrained": {
+    "rouge1": {
+      "mean": 0.02227946028824524,
+      "low": 0.013588894206665491,
+      "high": 0.0317656763253521
+    },
+    "rouge2": {
+      "mean": 0.011192052032075253,
+      "low": 0.004895700834038681,
+      "high": 0.01766409783852198
+    },
+    "rougeL": {
+      "mean": 0.02742648412932086,
+      "low": 0.01823712725055773,
+      "high": 0.03640945513325384
+    }
+  },
   "examples": [
     {
       "review": "It was the recommended set in my sons elementary school. I think meets all requirements for beginners.He likes is - it has nice color ( we pick blue). He is also happy withe the book. The price is good as well much cheeper than in music store.",
       "true_title": "Perfect for beginners.",
-      "base": "\"Recommended Set: A Great Choice for Elementary School Students with Nice Color and Happy",
+      "base": "\"Recommended Set Meets All Requirements for Beginners: Blue Book with Nice Color and",
       "lora": "Great Book"
     },
     {
@@ -52,14 +70,14 @@
     {
       "review": "Although the delivery of this product was very quick, the DVD skips greatly. The skips work themselves out, but as a mother of a three year old who insists on watching the movie at bedtime, it is very annoying to watch the movie on constant pause.",
       "true_title": "Transformers DVD",
-      "base": "\"Product Delivery Fails; DVD Skips Uncomfortably, Mother's Bed",
+      "base": "\"Product Delays and Skips: A Mother's Nightmare in Watching 'The",
       "lora": "Very Disappointing"
     },
     {
       "review": "Brian Haig makes The Kingmaker another book you are unable to put down. His main character, Sean Drummond, takes you through his client interviews and investigations with characters you'd love to meet. Great find!",
       "true_title": "The Kingmaker",
       "base": "\"Brian Haig's 'The Kingmaker' Delivers an Unforgettable Experience",
-      "lora": "A great read"
+      "lora": "Great read"
     },
     {
       "review": "I rented this game from blockbuster and hated it. I played it for about three minutes then turned it off. The graphics are pukey, the controls are pukey, the sound is pukey, and everything around it is pukey. Don't rent it, don't buy it. Thank You.",
@@ -77,7 +95,7 @@
       "review": "This is my favorite product by Dr. McDougall. It tastes amazing and is very healthy. I'm addicted to it now. I eat one a day when I buy a 6 pack. I highly recommend it for anyone - vegan or not. Just great!",
       "true_title": "love this product!",
       "base": "\"Dr. McDougall's Best-Rated Product: A Delicious and Health",
-      "lora": "Great Product"
+      "lora": "Dr. McDougall's Best Product"
     }
   ]
 }

@@ -43,6 +43,21 @@ def get_order(invoice: str, customer_id: int | None = None) -> dict:
             "lines": [{"stock_code": r[0], "description": r[1], "quantity": r[2], "unit_price_gbp": r[3]} for r in rows[:15]]}
 
 
+def returned_since(invoice: str) -> float:
+    """Value of this order's products that the same customer has sent back since (at most what the order had of each).
+    The shop's return records do not say which order they belong to, so this is a warning for the approver, not a rule:
+    the money may already have been given back."""
+    con = _store()
+    try:
+        rows = con.execute(
+            "SELECT o.value, (SELECT -SUM(r.revenue) FROM returns r WHERE r.customer_id = o.customer_id AND r.stock_code = o.stock_code "
+            "AND r.invoice_date >= o.bought) FROM (SELECT customer_id, stock_code, MIN(invoice_date) AS bought, SUM(revenue) AS value "
+            "FROM sales WHERE invoice = ? GROUP BY customer_id, stock_code) o", (str(invoice).strip().upper(),)).fetchall()
+    finally:
+        con.close()
+    return round(sum(min(value, back) for value, back in rows if back), 2)
+
+
 def refunded_so_far(invoice: str, path=LEDGER) -> float:
     con = _ledger(path)
     try:
