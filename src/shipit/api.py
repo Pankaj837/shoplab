@@ -212,7 +212,7 @@ def get_agent():
 @app.post("/ask", dependencies=[Depends(require_key)])
 def ask(body: Ask):
     from src.shoppilot.agent import ask as turn
-    from src.shoppilot.agent import run_config
+    from src.shoppilot.agent import open_pause, run_config
     try:
         agent = get_agent()
     except RuntimeError as e:
@@ -233,7 +233,8 @@ def ask(body: Ask):
         _threads[thread] = RUNNING
     out = None
     try:
-        if agent.get_state(config).interrupts:
+        out = open_pause(agent, config)
+        if out:                                         # paused but not on the staff list: wait_for_staff lists it
             return waiting
         out = turn(agent, body.message, config)
     except Exception as e:                              # e.g. the local model server is not running
@@ -275,7 +276,7 @@ class Decide(BaseModel):
 
 @app.post("/approvals/{approval_id}", dependencies=[Depends(require_staff)])
 def decide(approval_id: str, body: Decide):
-    from src.shoppilot.agent import resume
+    from src.shoppilot.agent import open_pause, resume
     with _threads_lock:
         waiting = _pending.pop(approval_id, None)       # taken out first, so it cannot be approved twice
         if waiting is None:
@@ -284,8 +285,14 @@ def decide(approval_id: str, body: Decide):
     try:
         out = resume(get_agent(), body.approve, body.approver.strip(), waiting["config"], waiting["interrupt_id"])
     except LookupError as e:                            # not the pause staff were shown: nothing was applied
-        wait_for_staff(waiting["thread"], waiting["config"], None)
-        raise HTTPException(409, "This request no longer matches the conversation; nothing was done.") from e
+        try:
+            now = open_pause(get_agent(), waiting["config"])    # the pause that is open is listed in its place
+        except Exception:
+            log.exception("could not read the conversation")
+            now = None                                  # the customer's next message lists it instead
+        wait_for_staff(waiting["thread"], waiting["config"], now)
+        raise HTTPException(409, "This request no longer matches the conversation; nothing was done. "
+                                 "The request waiting now is in the list.") from e
     except Exception as e:
         log.exception("could not finish the decision")
         with _threads_lock:
