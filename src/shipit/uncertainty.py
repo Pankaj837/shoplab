@@ -83,13 +83,13 @@ def rows() -> list:
     tools = load_json("shoppilot", "tool_eval")
     add("agent: right tool", tools["accuracy"], share_range(tools["accuracy"], tools["n"]), tools["n"])
     answers = load_json("shoppilot", "answer_eval")
-    add("agent: answer holds the key fact", answers["key_fact_rate"], share_range(answers["key_fact_rate"], answers["n"]), answers["n"])
+    add("search-then-answer chain: answer holds the key fact", answers["key_fact_rate"], share_range(answers["key_fact_rate"], answers["n"]), answers["n"])
 
     unseen, chat = load_json("shoppilot", "unseen_eval"), load_json("shoppilot", "chat_eval")["with the rule"]
     for task, share, n in (("unseen questions: right page first", unseen["search"]["vector (Chroma)"]["hit@1"], unseen["answers"]["n"]),
                            ("unseen questions: right tool", unseen["tools"]["accuracy"], unseen["tools"]["n"]),
-                           ("unseen questions: answer holds the key fact", unseen["answers"]["key_fact_rate"], unseen["answers"]["n"]),
-                           ("unseen casual messages: answer holds the key fact", chat["key_fact_rate"], chat["n"])):
+                           ("unseen questions: search-then-answer chain holds the key fact", unseen["answers"]["key_fact_rate"], unseen["answers"]["n"]),
+                           ("unseen casual messages: agent answer holds the key fact", chat["key_fact_rate"], chat["n"])):
         add(task, share, share_range(share, n), n)
 
     spend = load_json("storebrain", "clv_probabilistic")["mae_difference"]["test"]["average minus rule"]

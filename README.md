@@ -26,11 +26,11 @@ flowchart LR
 | Clothing photos, 10 classes | **93.9%** (ResNet18) | 93.5% to 94.4% | 92.9% own CNN, 83.9% pixels + regression |
 | Finding the right help page (first result), unseen questions | **82%** vector search | 69% to 90% | 66% keyword search |
 | Agent picks the right tool, unseen requests | **88%** of 32 requests | 72% to 95% | 81% with a smaller 3B model |
-| Agent answer contains the key fact, unseen questions | **92%** of 50 questions | 81% to 97% | 88% with the 3B model |
-| The same, for casually worded messages | **70%** of 40 messages | 55% to 82% | 9 of 40 before the fix below |
+| Answer contains the key fact, unseen questions (fixed search-then-answer chain, not the agent) | **92%** of 50 questions | 81% to 97% | 88% with the 3B model |
+| Agent answer contains the key fact, unseen casually worded messages | **70%** of 40 messages | 55% to 82% | 9 of 40 before the fix below |
 
 "Unseen" questions were written after the assistant was final. On the questions used to choose the search method and the
-model the first three agent rows read 96%, 94% and 94%: scores on your own practice questions flatter you. Writing the new ones also
+model the first three ShopPilot rows read 96%, 94% and 94%: scores on your own practice questions flatter you. Writing the new ones also
 showed that the model often answered casual messages ("plate turned up in bits this morning") without opening the help pages.
 Now code, not the model, makes sure they are searched first ([details](3-shoppilot/RESULTS.md)).
 

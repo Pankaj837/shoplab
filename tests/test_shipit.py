@@ -1,4 +1,7 @@
 """API security and behaviour, and the drift measures."""
+import threading
+from types import SimpleNamespace
+
 import numpy as np
 import pytest
 from fastapi.testclient import TestClient
@@ -122,6 +125,73 @@ def test_refund_waits_until_staff_decide(client, monkeypatch, tmp_path):
     assert client.post(path, headers=staff, json={"approve": True, "approver": "Asha"}).status_code == 200
     assert client.post(path, headers=staff, json={"approve": True, "approver": "Asha"}).status_code == 404   # not twice
     assert orders.refunded_so_far("489434", ledger) == 10.0
+
+
+class _FakeGraph:
+    """Stands in for the agent, so the API's own bookkeeping is tested without a model or database."""
+
+    def get_state(self, config):
+        return SimpleNamespace(interrupts=(), values={})
+
+
+@pytest.fixture
+def fresh_queue(monkeypatch):
+    monkeypatch.setattr(api, "_agent", _FakeGraph())
+    monkeypatch.setattr(api, "_pending", {})
+    monkeypatch.setattr(api, "_threads", {})
+
+
+def test_one_conversation_runs_one_turn_at_a_time(client, monkeypatch, fresh_queue):
+    """Two messages at once on one conversation could each open a refund; the second must wait for the first."""
+    from src.shoppilot import agent
+    started, finish = threading.Event(), threading.Event()
+
+    def slow_turn(graph, text, config):
+        if not started.is_set():                         # only the first turn is slow
+            started.set()
+            finish.wait(10)
+        return {"answer": "ok", "tools_used": [], "pending": None, "interrupt_id": None}
+    monkeypatch.setattr(agent, "ask", slow_turn)
+    body = {"message": "hi", "customer_id": 1, "conversation_id": "abc"}
+    first = []
+    runner = threading.Thread(target=lambda: first.append(api.ask(api.Ask(**body))), daemon=True)
+    runner.start()
+    assert started.wait(10)
+    assert client.post("/ask", headers=KEY, json=body).status_code == 409
+    assert client.post("/ask", headers=KEY, json={**body, "conversation_id": "abd"}).status_code == 200   # others go on
+    finish.set()
+    runner.join(10)
+    assert first[0]["answer"] == "ok"
+    assert client.post("/ask", headers=KEY, json=body).status_code == 200                 # free again
+
+
+def test_a_waiting_refund_holds_the_conversation_and_staff_answer_the_one_they_saw(client, monkeypatch, fresh_queue):
+    from src.shoppilot import agent
+    monkeypatch.setenv("SHIPIT_STAFF_KEY", "staff-key-456")
+    staff = {"X-Staff-Key": "staff-key-456"}
+    refund = {"invoice": "489434", "customer_id": 1, "amount_gbp": 5.0, "order_total_gbp": 50.0, "returned_since_gbp": 0,
+              "reason": "broken"}
+    turns, decisions = [], []
+
+    def turn(graph, text, config):
+        turns.append(text)
+        return {"answer": "", "tools_used": ["request_refund"], "pending": refund, "interrupt_id": "pause-1"}
+
+    def decide(graph, approved, approver, config, interrupt_id=None):
+        decisions.append(interrupt_id)
+        return {"answer": "Done.", "pending": None}
+    monkeypatch.setattr(agent, "ask", turn)
+    monkeypatch.setattr(agent, "resume", decide)
+    body = {"message": "refund 5 pounds", "customer_id": 1, "conversation_id": "def"}
+    assert client.post("/ask", headers=KEY, json=body).json()["needs_approval"]
+    again = client.post("/ask", headers=KEY, json={**body, "message": "refund 500 pounds"}).json()
+    assert again["needs_approval"] and turns == ["refund 5 pounds"]           # the second request never reached the agent
+    waiting = client.get("/approvals", headers=staff).json()
+    assert [w["amount_gbp"] for w in waiting] == [5.0]
+    assert client.post(f"/approvals/{waiting[0]['id']}", headers=staff, json={"approve": True, "approver": "Asha"}).status_code == 200
+    assert decisions == ["pause-1"]                                           # the decision names the pause staff were shown
+    client.post("/ask", headers=KEY, json={**body, "message": "thanks"})
+    assert turns == ["refund 5 pounds", "thanks"]                             # the conversation is free after the decision
 
 
 def test_approvals_are_off_without_a_separate_staff_key(client, monkeypatch):

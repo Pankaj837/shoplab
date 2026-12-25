@@ -60,6 +60,46 @@ def test_judge_layer_blocks_when_the_model_says_unsafe():
     assert ok["answer"] == "Hi."
 
 
+def refund_tool():
+    """A stand-in for request_refund that pauses like the real one, so no database is needed."""
+    from langchain_core.tools import tool
+    from langgraph.types import interrupt
+
+    @tool
+    def request_refund(invoice: str, amount_gbp: float) -> str:
+        """Ask for a refund."""
+        decision = interrupt({"invoice": invoice, "amount_gbp": amount_gbp})
+        return f"{amount_gbp} {'approved' if decision['approved'] else 'refused'}"
+    return request_refund
+
+
+def refund_calls(*amounts):
+    return AIMessage("", tool_calls=[{"name": "request_refund", "args": {"invoice": "489434", "amount_gbp": a},
+                                      "id": f"r{i}", "type": "tool_call"} for i, a in enumerate(amounts)])
+
+
+def test_two_refunds_in_one_reply_are_refused_not_half_done():
+    from src.shoppilot.agent import ONE_REFUND, ask, build_agent, run_config
+    llm = ScriptedChatModel(script=[refund_calls(5.0, 500.0)], calls=[])
+    out = ask(build_agent(llm, "customer", tools=[refund_tool()]), "refund both orders", run_config("customer", 1))
+    assert out["pending"] is None and out["answer"] == ONE_REFUND and out["tool_results"] == []
+
+
+def test_a_decision_only_answers_the_refund_staff_were_shown():
+    from src.shoppilot.agent import ask, build_agent, resume, run_config
+    llm = ScriptedChatModel(script=[refund_calls(5.0), AIMessage("Asked."), refund_calls(500.0), AIMessage("Asked.")], calls=[])
+    graph, cfg = build_agent(llm, "customer", tools=[refund_tool()]), run_config("customer", 1)
+    small = ask(graph, "refund 5 pounds", cfg)
+    assert small["pending"]["amount_gbp"] == 5.0 and small["interrupt_id"]
+    assert resume(graph, True, "Asha", cfg, small["interrupt_id"])["tool_results"] == ["5.0 approved"]
+    big = ask(graph, "now refund 500 pounds", cfg)
+    assert big["pending"]["amount_gbp"] == 500.0 and big["interrupt_id"] != small["interrupt_id"]
+    with pytest.raises(LookupError):                     # approving the 5 pound request cannot pay the 500 pound one
+        resume(graph, True, "Asha", cfg, small["interrupt_id"])
+    assert graph.get_state(cfg).interrupts               # still waiting: nothing was applied
+    assert resume(graph, False, "Asha", cfg, big["interrupt_id"])["tool_results"] == ["500.0 refused"]
+
+
 def test_deep_agent_note_with_invented_numbers_is_marked(tmp_path):
     from langchain_core.messages import ToolMessage
 
