@@ -85,6 +85,13 @@ def rows() -> list:
     answers = load_json("shoppilot", "answer_eval")
     add("agent: answer holds the key fact", answers["key_fact_rate"], share_range(answers["key_fact_rate"], answers["n"]), answers["n"])
 
+    unseen, chat = load_json("shoppilot", "unseen_eval"), load_json("shoppilot", "chat_eval")["with the rule"]
+    for task, share, n in (("unseen questions: right page first", unseen["search"]["vector (Chroma)"]["hit@1"], unseen["answers"]["n"]),
+                           ("unseen questions: right tool", unseen["tools"]["accuracy"], unseen["tools"]["n"]),
+                           ("unseen questions: answer holds the key fact", unseen["answers"]["key_fact_rate"], unseen["answers"]["n"]),
+                           ("unseen casual messages: answer holds the key fact", chat["key_fact_rate"], chat["n"])):
+        add(task, share, share_range(share, n), n)
+
     spend = load_json("storebrain", "clv_probabilistic")["mae_difference"]["test"]["average minus rule"]
     out.append({"task": "spend: average error, ours minus 'same as last 90 days'",
                 "measured": f"GBP {spend['mean_difference_gbp']:+.0f}",
@@ -101,7 +108,7 @@ def main():
             "What to take from it:",
             "- The churn model is clearly better than the one-line rule: the whole range of the difference is above zero.",
             "- The spend model is **not** clearly better than the simple rule: its range includes zero.",
-            "- The agent numbers rest on 32 and 50 questions, so they are only rough: a few points either way mean nothing.", ""]
+            "- The agent numbers rest on 32 to 50 questions, so they are only rough: a few points either way mean nothing.", ""]
     (REPORT_DIRS["shipit"] / "uncertainty.md").write_text("\n".join(text), encoding="utf-8")
     print("\n".join(text))
 

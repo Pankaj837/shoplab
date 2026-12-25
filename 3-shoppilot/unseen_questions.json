@@ -1,0 +1,568 @@
+{
+ "policy": [
+  {
+   "id": 1,
+   "question": "The box is open but I never used the thing. Does it have to be in its original packaging?",
+   "doc": "returns",
+   "must_contain": [
+    "original packaging"
+   ]
+  },
+  {
+   "id": 2,
+   "question": "You sent me the wrong colour, am I paying to post it back?",
+   "doc": "returns",
+   "must_contain": [
+    "free"
+   ]
+  },
+  {
+   "id": 3,
+   "question": "I just changed my mind about a cushion. Whose cost is the postage?",
+   "doc": "returns",
+   "must_contain": [
+    "customer"
+   ]
+  },
+  {
+   "id": 4,
+   "question": "My engraved sign has my name on it and I don't like it, can it go back?",
+   "doc": "returns",
+   "must_contain": [
+    "personalised"
+   ]
+  },
+  {
+   "id": 5,
+   "question": "How do I begin a return?",
+   "doc": "returns",
+   "must_contain": [
+    "dispatch email"
+   ]
+  },
+  {
+   "id": 6,
+   "question": "Will I hear from you once the refund has gone through?",
+   "doc": "returns",
+   "must_contain": [
+    "email"
+   ]
+  },
+  {
+   "id": 7,
+   "question": "How quickly does ordinary UK post get here?",
+   "doc": "shipping-uk",
+   "must_contain": [
+    "3 to 5 working days"
+   ]
+  },
+  {
+   "id": 8,
+   "question": "I need it tomorrow, what will that cost me?",
+   "doc": "shipping-uk",
+   "must_contain": [
+    "9.95"
+   ]
+  },
+  {
+   "id": 9,
+   "question": "What is the surcharge for the Isle of Skye?",
+   "doc": "shipping-uk",
+   "must_contain": [
+    "3 pounds"
+   ]
+  },
+  {
+   "id": 10,
+   "question": "How much slower is delivery to the Highlands?",
+   "doc": "shipping-uk",
+   "must_contain": [
+    "1 to 2 working days"
+   ]
+  },
+  {
+   "id": 11,
+   "question": "Where do I find my tracking number?",
+   "doc": "shipping-uk",
+   "must_contain": [
+    "email"
+   ]
+  },
+  {
+   "id": 12,
+   "question": "Will a parcel come on a bank holiday Monday?",
+   "doc": "shipping-uk",
+   "must_contain": [
+    "bank holidays"
+   ]
+  },
+  {
+   "id": 13,
+   "question": "What do I pay to have a 3 kg box sent to Germany?",
+   "doc": "shipping-international",
+   "must_contain": [
+    "14.95"
+   ]
+  },
+  {
+   "id": 14,
+   "question": "How long will a parcel to Japan take?",
+   "doc": "shipping-international",
+   "must_contain": [
+    "7 to 14"
+   ]
+  },
+  {
+   "id": 15,
+   "question": "Could you write a lower value on the customs form for me?",
+   "doc": "shipping-international",
+   "must_contain": [
+    "true value"
+   ]
+  },
+  {
+   "id": 16,
+   "question": "Up to what weight does the flat European price apply?",
+   "doc": "shipping-international",
+   "must_contain": [
+    "5 kg"
+   ]
+  },
+  {
+   "id": 17,
+   "question": "Do you send to Norway and how long is it?",
+   "doc": "shipping-international",
+   "must_contain": [
+    "5 to 9"
+   ]
+  },
+  {
+   "id": 18,
+   "question": "What do you need from me to set up a business account?",
+   "doc": "wholesale",
+   "must_contain": [
+    "business name"
+   ]
+  },
+  {
+   "id": 19,
+   "question": "After how many orders can I pay on credit?",
+   "doc": "wholesale",
+   "must_contain": [
+    "3 orders"
+   ]
+  },
+  {
+   "id": 20,
+   "question": "What pack sizes do your products come in?",
+   "doc": "wholesale",
+   "must_contain": [
+    "6",
+    "12",
+    "24"
+   ]
+  },
+  {
+   "id": 21,
+   "question": "How big must a trade return be before you charge for restocking?",
+   "doc": "wholesale",
+   "must_contain": [
+    "500"
+   ]
+  },
+  {
+   "id": 22,
+   "question": "Which number should I quote from a trade invoice?",
+   "doc": "wholesale",
+   "must_contain": [
+    "customer id"
+   ]
+  },
+  {
+   "id": 23,
+   "question": "Is PayPal OK?",
+   "doc": "payment",
+   "must_contain": [
+    "paypal"
+   ]
+  },
+  {
+   "id": 24,
+   "question": "Can a trade customer pay by bank transfer?",
+   "doc": "payment",
+   "must_contain": [
+    "bank transfer"
+   ]
+  },
+  {
+   "id": 25,
+   "question": "I live in Canada, do I pay UK VAT?",
+   "doc": "payment",
+   "must_contain": [
+    "no uk vat"
+   ]
+  },
+  {
+   "id": 26,
+   "question": "Where can I get a VAT invoice?",
+   "doc": "payment",
+   "must_contain": [
+    "dispatch email"
+   ]
+  },
+  {
+   "id": 27,
+   "question": "My payment bounced and I did nothing for three days. What happened to my order?",
+   "doc": "payment",
+   "must_contain": [
+    "cancelled"
+   ]
+  },
+  {
+   "id": 28,
+   "question": "A glass jar came broken. Must I post the pieces back?",
+   "doc": "damaged-or-missing",
+   "must_contain": [
+    "do not need"
+   ]
+  },
+  {
+   "id": 29,
+   "question": "Can I choose a new one instead of money for a broken item?",
+   "doc": "damaged-or-missing",
+   "must_contain": [
+    "replacement"
+   ]
+  },
+  {
+   "id": 30,
+   "question": "Who pays return postage on something faulty?",
+   "doc": "damaged-or-missing",
+   "must_contain": [
+    "we cover"
+   ]
+  },
+  {
+   "id": 31,
+   "question": "Once the carrier search is over, how soon do you put it right?",
+   "doc": "damaged-or-missing",
+   "must_contain": [
+    "5 working days"
+   ]
+  },
+  {
+   "id": 32,
+   "question": "I ordered five hours ago and want to stop it. What do I do?",
+   "doc": "cancellations",
+   "must_contain": [
+    "customer service"
+   ]
+  },
+  {
+   "id": 33,
+   "question": "Does it cost anything to cancel before you send it?",
+   "doc": "cancellations",
+   "must_contain": [
+    "free"
+   ]
+  },
+  {
+   "id": 34,
+   "question": "It is already on the van, how can I avoid keeping it?",
+   "doc": "cancellations",
+   "must_contain": [
+    "refuse"
+   ]
+  },
+  {
+   "id": 35,
+   "question": "Where should I stand a metal lantern while it is lit?",
+   "doc": "care-candles-lanterns",
+   "must_contain": [
+    "heat-proof"
+   ]
+  },
+  {
+   "id": 36,
+   "question": "What should I use to wipe the glass on my lantern?",
+   "doc": "care-candles-lanterns",
+   "must_contain": [
+    "soft cloth"
+   ]
+  },
+  {
+   "id": 37,
+   "question": "How many hours does the holder stay in the freezer to loosen wax?",
+   "doc": "care-candles-lanterns",
+   "must_contain": [
+    "one hour"
+   ]
+  },
+  {
+   "id": 38,
+   "question": "Why should a lantern not be left out in heavy rain?",
+   "doc": "care-candles-lanterns",
+   "must_contain": [
+    "rust"
+   ]
+  },
+  {
+   "id": 39,
+   "question": "Is the metal part of a cake stand dishwasher safe?",
+   "doc": "care-ceramics-glass",
+   "must_contain": [
+    "not dishwasher safe"
+   ]
+  },
+  {
+   "id": 40,
+   "question": "Why might my ceramic bowl crack?",
+   "doc": "care-ceramics-glass",
+   "must_contain": [
+    "temperature"
+   ]
+  },
+  {
+   "id": 41,
+   "question": "What could happen to a gold trimmed cup in a microwave?",
+   "doc": "care-ceramics-glass",
+   "must_contain": [
+    "spark"
+   ]
+  },
+  {
+   "id": 42,
+   "question": "What do you charge to wrap three things together?",
+   "doc": "gift-wrap-and-messages",
+   "must_contain": [
+    "4 pounds"
+   ]
+  },
+  {
+   "id": 43,
+   "question": "Do I pay extra for a handwritten note?",
+   "doc": "gift-wrap-and-messages",
+   "must_contain": [
+    "free"
+   ]
+  },
+  {
+   "id": 44,
+   "question": "Can someone get cash back with a gift receipt?",
+   "doc": "gift-wrap-and-messages",
+   "must_contain": [
+    "exchange only"
+   ]
+  },
+  {
+   "id": 45,
+   "question": "How fast do you reply to emails?",
+   "doc": "contact-hours",
+   "must_contain": [
+    "1 working day"
+   ]
+  },
+  {
+   "id": 46,
+   "question": "On which day does the warehouse open again after Christmas?",
+   "doc": "contact-hours",
+   "must_contain": [
+    "3 january"
+   ]
+  },
+  {
+   "id": 47,
+   "question": "Latest day for an express order to arrive by Christmas?",
+   "doc": "contact-hours",
+   "must_contain": [
+    "21 december"
+   ]
+  },
+  {
+   "id": 48,
+   "question": "Why do you hold on to order records after I leave?",
+   "doc": "privacy-and-accounts",
+   "must_contain": [
+    "tax"
+   ]
+  },
+  {
+   "id": 49,
+   "question": "How will I know when a sold out mug is back?",
+   "doc": "stock-and-lead-times",
+   "must_contain": [
+    "back-in-stock"
+   ]
+  },
+  {
+   "id": 50,
+   "question": "When is the money taken for a pre-order?",
+   "doc": "stock-and-lead-times",
+   "must_contain": [
+    "dispatch"
+   ]
+  }
+ ],
+ "tools": [
+  {
+   "role": "customer",
+   "question": "What if my parcel never turns up?",
+   "expected": "search_policy"
+  },
+  {
+   "role": "customer",
+   "question": "Can you wrap it as a present and what does that cost?",
+   "expected": "search_policy"
+  },
+  {
+   "role": "customer",
+   "question": "I need this in Spain by next week, how long is delivery?",
+   "expected": "search_policy"
+  },
+  {
+   "role": "customer",
+   "question": "Will the painted plates survive the dishwasher?",
+   "expected": "search_policy"
+  },
+  {
+   "role": "customer",
+   "question": "How do I close my account with you?",
+   "expected": "search_policy"
+  },
+  {
+   "role": "customer",
+   "question": "Have you got any wooden photo frames?",
+   "expected": "find_products"
+  },
+  {
+   "role": "customer",
+   "question": "I'm looking for a red retrospot lunch bag, how much is it?",
+   "expected": "find_products"
+  },
+  {
+   "role": "customer",
+   "question": "Got any doormats?",
+   "expected": "find_products"
+  },
+  {
+   "role": "customer",
+   "question": "I'm buying the red retrospot lunch bag, what else do people take with it?",
+   "expected": "recommend_products"
+  },
+  {
+   "role": "customer",
+   "question": "What could I add to a jumbo storage bag purchase?",
+   "expected": "recommend_products"
+  },
+  {
+   "role": "customer",
+   "question": "Work out 17.5% of 1240",
+   "expected": "calculator"
+  },
+  {
+   "role": "customer",
+   "question": "24 candles at 1.65 plus 4.95 postage comes to how much?",
+   "expected": "calculator"
+  },
+  {
+   "role": "customer",
+   "question": "What was in order 489436?",
+   "expected": "order_lookup"
+  },
+  {
+   "role": "customer",
+   "question": "Can you pull up invoice 489437 for me?",
+   "expected": "order_lookup"
+  },
+  {
+   "role": "customer",
+   "question": "Order 489436 came with a cracked plate, I'd like 5.50 back please",
+   "expected": "request_refund"
+  },
+  {
+   "role": "customer",
+   "question": "Please give me 12 pounds back for invoice 489437, two mugs never came",
+   "expected": "request_refund"
+  },
+  {
+   "role": "customer",
+   "question": "Look online for when Mother's Day is next year",
+   "expected": "web_search"
+  },
+  {
+   "role": "customer",
+   "question": "Find out on the internet who invented the snow globe",
+   "expected": "web_search"
+  },
+  {
+   "role": "customer",
+   "question": "Good morning",
+   "expected": null
+  },
+  {
+   "role": "customer",
+   "question": "Great, bye for now",
+   "expected": null
+  },
+  {
+   "role": "staff",
+   "question": "Which month of 2011 had the highest sales?",
+   "expected": "sales_sql"
+  },
+  {
+   "role": "staff",
+   "question": "How many different customers bought from Germany?",
+   "expected": "sales_sql"
+  },
+  {
+   "role": "staff",
+   "question": "Which product was returned the most?",
+   "expected": "sales_sql"
+  },
+  {
+   "role": "staff",
+   "question": "What is the average order value in 2011?",
+   "expected": "sales_sql"
+  },
+  {
+   "role": "staff",
+   "question": "Will customer 14911 come back soon?",
+   "expected": "customer_insights"
+  },
+  {
+   "role": "staff",
+   "question": "Give me a summary of customer 12748 and their churn risk",
+   "expected": "customer_insights"
+  },
+  {
+   "role": "staff",
+   "question": "Did this buyer like it? 'Arrived late and the paint was peeling, would not buy again'",
+   "expected": "analyse_review"
+  },
+  {
+   "role": "staff",
+   "question": "Give this review a title: 'Sturdy bag, holds all my shopping and washes well'",
+   "expected": "analyse_review"
+  },
+  {
+   "role": "staff",
+   "question": "Draft a query an analyst can use to list customers with no order in the last 6 months",
+   "expected": "sql_code_helper"
+  },
+  {
+   "role": "staff",
+   "question": "What are our rules on trade returns?",
+   "expected": "search_policy"
+  },
+  {
+   "role": "staff",
+   "question": "What is (1899.50 - 240) divided by 12?",
+   "expected": "calculator"
+  },
+  {
+   "role": "staff",
+   "question": "What do people usually buy together with the jumbo bag red retrospot?",
+   "expected": "recommend_products"
+  }
+ ]
+}

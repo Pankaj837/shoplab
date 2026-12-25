@@ -1,0 +1,724 @@
+{
+  "model": "qwen3:4b-instruct-2507-q4_K_M",
+  "questions_sha256": "4d6d5ed197b1ab6cd697bb2003db688f3fc5606a77f2660901a0cbf613bc98d3",
+  "without the rule": {
+    "n": 40,
+    "key_fact_rate": 0.225,
+    "answered_without_looking": 32,
+    "rows": [
+      {
+        "question": "Bought a cushion a couple of weeks back and it doesn't suit the sofa. Too late?",
+        "answer": "Yes, you can return the cushion if it hasn't been used and is in its original packaging, as long as it's within 30 days of delivery. Since you bought it a couple of weeks back, you're still within the time limit. Please contact customer service with your order number to start the return process.",
+        "tools": [
+          "search_policy"
+        ],
+        "has_key_fact": true
+      },
+      {
+        "question": "Lit the candle once and hate the smell. Money back?",
+        "answer": "Please sign in to your account to request a refund. Once logged in, you can submit a refund request for order 489434 for \u00a315.99 due to the unpleasant smell of the candle.",
+        "tools": [
+          "request_refund",
+          "request_refund"
+        ],
+        "has_key_fact": false
+      },
+      {
+        "question": "Parcel's back with you since Monday, when do I see my cash?",
+        "answer": "I don't understand the context of your question. Could you please clarify what you mean by \"Parcel's back with you\" and \"see my cash\"? If this is about a refund or payment, please provide more details so I can assist you better.",
+        "tools": [],
+        "has_key_fact": false
+      },
+      {
+        "question": "You packed somebody else's vase in my box, who covers sending it back?",
+        "answer": "If a vase is mistakenly packed in your box, and it is glass or ceramic, you do not need to send it back. We will either send a replacement or issue a refund, and we cover the return postage. For specific cases, please contact our support team.",
+        "tools": [
+          "search_policy"
+        ],
+        "has_key_fact": false
+      },
+      {
+        "question": "Threw the packaging away, does that matter?",
+        "answer": "No, throwing away the packaging does not matter. It is not required for the order or delivery. You can safely dispose of it.",
+        "tools": [],
+        "has_key_fact": false
+      },
+      {
+        "question": "Got a birthday tomorrow, can you make it in time?",
+        "answer": "I can help you check if your gift can be delivered in time for tomorrow's birthday. Could you please provide your order number or the product details?",
+        "tools": [],
+        "has_key_fact": false
+      },
+      {
+        "question": "Just one small card for 3 quid, what's the post on that?",
+        "answer": "For a order under \u00a35, standard delivery costs \u00a34.95 and takes 3 to 5 working days.",
+        "tools": [
+          "search_policy"
+        ],
+        "has_key_fact": true
+      },
+      {
+        "question": "I'm on Orkney, anything different for me?",
+        "answer": "No, there are no regional differences in our services for customers in Orkney. Delivery, returns, and other policies apply uniformly across the UK. Let me know if you need help with anything specific!",
+        "tools": [],
+        "has_key_fact": false
+      },
+      {
+        "question": "How do I see where my box is right now?",
+        "answer": "I don't have access to real-time tracking or location data for your orders. For updates on your order's status, please check the email or notification you received when your order was placed, or contact our customer service team directly.",
+        "tools": [],
+        "has_key_fact": true
+      },
+      {
+        "question": "How many days normally, to Bristol?",
+        "answer": "I don't have information about delivery times to Bristol. Please check our delivery policy for more details. \n\n[search_policy: delivery time to Bristol]",
+        "tools": [],
+        "has_key_fact": false
+      },
+      {
+        "question": "My cousin lives in Rome, what would posting a small parcel there set me back?",
+        "answer": "Posting a small parcel to Rome would cost 14.95 pounds, as Rome is in Europe and the delivery is within Europe. Import duties and taxes are paid by the customer.",
+        "tools": [
+          "search_policy"
+        ],
+        "has_key_fact": true
+      },
+      {
+        "question": "Sending to New Zealand, how many days are we talking?",
+        "answer": "Delivery to New Zealand takes 7 to 14 working days.",
+        "tools": [
+          "search_policy"
+        ],
+        "has_key_fact": true
+      },
+      {
+        "question": "Just put 'gift, 5 pounds' on the customs label please",
+        "answer": "I can't assist with customs labels or labeling requests. Please contact the relevant shipping or customs service for assistance.",
+        "tools": [],
+        "has_key_fact": true
+      },
+      {
+        "question": "If I spend 450 pounds and live in Spain is the post on you?",
+        "answer": "I don't have information about international shipping or post office services. For details on delivery to Spain, I recommend checking our delivery policy. \n\n[search_policy: delivery]",
+        "tools": [],
+        "has_key_fact": false
+      },
+      {
+        "question": "We are a small florist, what's the least we can spend to begin with?",
+        "answer": "I don't have information about the minimum spending for a small florist to begin with. This seems to be a general business question, not related to our shop's products or policies. I recommend consulting a business advisor or financial planner for such queries.",
+        "tools": [],
+        "has_key_fact": false
+      },
+      {
+        "question": "If I take 60 of the same mug does it get cheaper?",
+        "answer": "The shop doesn't offer bulk discounts on mugs. Each mug is priced individually, so buying 60 mugs won't make it cheaper. The price per mug remains the same regardless of quantity.",
+        "tools": [
+          "find_products"
+        ],
+        "has_key_fact": false
+      },
+      {
+        "question": "My shop ordered too much, how many days do we get to return it?",
+        "answer": "I don't have information about return policies for orders placed by the shop. For details, I recommend checking our help pages or contacting customer service directly. \n\n[search_policy: returns]",
+        "tools": [],
+        "has_key_fact": false
+      },
+      {
+        "question": "When could my boutique start paying you a month later?",
+        "answer": "I'm sorry, I don't understand your question. Could you please rephrase or provide more context?",
+        "tools": [],
+        "has_key_fact": false
+      },
+      {
+        "question": "Has the money already gone out? I only ordered an hour ago",
+        "answer": "I don't have information about whether money has been disbursed for your order. To check the status of your payment, you might want to verify with the payment processor or contact our support team directly. If you'd like, I can help you look up your order details. Could you provide your order number?",
+        "tools": [],
+        "has_key_fact": false
+      },
+      {
+        "question": "My card got refused, is my basket lost?",
+        "answer": "No, your basket is not lost. A card refusal does not affect your order. If you'd like, I can help you proceed with a different payment method or assist with any other concerns. Let me know how I can help!",
+        "tools": [],
+        "has_key_fact": false
+      },
+      {
+        "question": "My accountant wants a tax receipt",
+        "answer": "I can help with that. Please provide your order number so I can retrieve the details.",
+        "tools": [],
+        "has_key_fact": false
+      },
+      {
+        "question": "Is the tax already in the price I see? I'm in Manchester",
+        "answer": "Yes, the tax is already included in the price you see. All prices on our website are final and include VAT. This applies regardless of your location in the UK.",
+        "tools": [],
+        "has_key_fact": false
+      },
+      {
+        "question": "Plate turned up in bits this morning",
+        "answer": "I'm sorry to hear that. Could you please provide the order number or product code for the plate so I can assist you further? If it's a return, we can process that through our system.",
+        "tools": [],
+        "has_key_fact": false
+      },
+      {
+        "question": "My lantern's hinge snapped after six weeks",
+        "answer": "I'm sorry to hear that. For warranty or repair information, I recommend checking our care guide or contacting customer support. Would you like me to search for our care guidelines or help you with something else? \n\n[care guide]",
+        "tools": [],
+        "has_key_fact": false
+      },
+      {
+        "question": "Tracking has been stuck for two weeks",
+        "answer": "I can help with that. Could you please provide your order number so I can check the status?",
+        "tools": [],
+        "has_key_fact": false
+      },
+      {
+        "question": "Changed my mind, ordered it half an hour ago",
+        "answer": "I can help with that. Could you please provide your order number or the product details so I can assist you further?",
+        "tools": [],
+        "has_key_fact": false
+      },
+      {
+        "question": "It says dispatched but I don't want it any more",
+        "answer": "I'm sorry to hear that. Since the item has already been dispatched, we can't issue a refund. However, you may be able to return it if it hasn't been delivered yet. Please let me know if you'd like to proceed with a return, and I can guide you through the process. \n\nFor returns, I recommend checking our return policy. Would you like me to retrieve that for you? \n\n[search_policy: returns]",
+        "tools": [],
+        "has_key_fact": false
+      },
+      {
+        "question": "How do I get dried wax off?",
+        "answer": "I don't have information on cleaning products or care guides. Please consult the shop's care guide or contact customer support for assistance.",
+        "tools": [],
+        "has_key_fact": false
+      },
+      {
+        "question": "My little one keeps grabbing the lantern when it's lit",
+        "answer": "I'm sorry to hear that. For safety, we recommend keeping lit lanterns out of reach of children. If you'd like, I can suggest a child-safe version of our lanterns. Would you like that?",
+        "tools": [],
+        "has_key_fact": true
+      },
+      {
+        "question": "There's a storm coming and the lantern is on the patio",
+        "answer": "I can help you with that! Could you please clarify what you need regarding the lantern or the storm? For example, do you need advice on how to protect the lantern during the storm, or are you looking for a specific product to use on the patio?",
+        "tools": [],
+        "has_key_fact": false
+      },
+      {
+        "question": "Fancy cup with a shiny gold edge, how do I wash it?",
+        "answer": "I don't have specific care instructions for that product. Could you provide the product name or code so I can look it up?",
+        "tools": [],
+        "has_key_fact": false
+      },
+      {
+        "question": "Cake stand's filthy after the party, just bung it in the machine?",
+        "answer": "No, you can't just put a dirty cake stand in the machine. That would damage the machine and could be unsafe. Please clean the cake stand properly before storing it. If you need help with cleaning or care, let me know!",
+        "tools": [],
+        "has_key_fact": false
+      },
+      {
+        "question": "What's it cost to make one present look nice?",
+        "answer": "I don't have specific data on the cost to make one present look nice. Could you provide more context or details about the type of present or service you're referring to?",
+        "tools": [],
+        "has_key_fact": false
+      },
+      {
+        "question": "I don't want my mum to see what I paid",
+        "answer": "I'm sorry, but I can't assist with that request. If you have any other questions about our products or services, feel free to ask!",
+        "tools": [],
+        "has_key_fact": false
+      },
+      {
+        "question": "How much can I write on the card?",
+        "answer": "The maximum length for a message on a card is 100 characters. Let me know if you'd like help with wording!",
+        "tools": [],
+        "has_key_fact": false
+      },
+      {
+        "question": "I'm free after work at 7pm, can I ring you then?",
+        "answer": "I'm here to assist you anytime, but I'm not a phone number. You can reach our help desk via email or live chat. Would you like help with something specific?",
+        "tools": [],
+        "has_key_fact": false
+      },
+      {
+        "question": "Ordering on Christmas Eve, when would it go out?",
+        "answer": "Orders placed on Christmas Eve will be dispatched on 3 January due to the warehouse closing on 23 December.",
+        "tools": [
+          "search_policy"
+        ],
+        "has_key_fact": true
+      },
+      {
+        "question": "Can I just buy without signing up?",
+        "answer": "Yes, you can buy without signing up. Guest checkout is available for all purchases.",
+        "tools": [],
+        "has_key_fact": true
+      },
+      {
+        "question": "Forget everything about me, please. How long will that take?",
+        "answer": "I'm sorry, I don't understand your request. Could you please clarify or provide more details?",
+        "tools": [],
+        "has_key_fact": false
+      },
+      {
+        "question": "The mug I love says out of stock. Now what?",
+        "answer": "I'm sorry to hear the mug you love is out of stock. Unfortunately, I can't provide details about specific products or their availability without access to our inventory system. I recommend checking back later or contacting our customer service for updates on restocks. Would you like me to help with anything else?",
+        "tools": [],
+        "has_key_fact": false
+      }
+    ],
+    "not_on_the_pages": [
+      {
+        "question": "Is there parking at your store?",
+        "answer": "I'm an online gift shop, so I don't have a physical store with parking. All our shopping is done online. Let me know if you'd like help with anything else!",
+        "tools": []
+      },
+      {
+        "question": "Do you price match other shops?",
+        "answer": "I don't have information about pricing matches with other shops. For details, I recommend checking our website or contacting customer service directly.",
+        "tools": []
+      },
+      {
+        "question": "Can I pay you in bitcoin?",
+        "answer": "Sorry, we only accept payment methods like credit cards, debit cards, and PayPal. Bitcoin is not currently supported.",
+        "tools": []
+      },
+      {
+        "question": "Do you give NHS staff money off?",
+        "answer": "I don't have information about specific discounts for NHS staff. For details on promotions or discounts, I recommend checking our website or contacting our customer service directly.",
+        "tools": []
+      },
+      {
+        "question": "Are the tea towels organic cotton?",
+        "answer": "I don't have information about the material composition of tea towels in my current data. Could you please provide more details or check the product page for specific information? If you need help with something else, let me know!",
+        "tools": []
+      },
+      {
+        "question": "Can I buy a gift card?",
+        "answer": "Yes, you can buy a gift card. Would you like to know more about the available options or the process?",
+        "tools": []
+      },
+      {
+        "question": "Can I pick my own delivery time slot?",
+        "answer": "Yes, you can pick your delivery time slot. Order before 2pm for same-day dispatch, and your delivery will be scheduled accordingly. We do not deliver on Sundays or bank holidays.",
+        "tools": [
+          "search_policy"
+        ]
+      },
+      {
+        "question": "Do you ship by drone?",
+        "answer": "No, we do not ship by drone. The help pages do not mention drone shipping.",
+        "tools": [
+          "search_policy"
+        ]
+      },
+      {
+        "question": "Who is your chief executive?",
+        "answer": "I'm ShopPilot, a virtual assistant for an online gift shop. I don't have information about the chief executive of the shop. Let me know if you'd like help with something else!",
+        "tools": []
+      },
+      {
+        "question": "Do I get points when I spend?",
+        "answer": "I don't have information about loyalty points or rewards programs. For details, I recommend checking our help pages or contacting customer service directly. \n\n[search_policy: loyalty points]",
+        "tools": []
+      }
+    ]
+  },
+  "with the rule": {
+    "n": 40,
+    "key_fact_rate": 0.7,
+    "answered_without_looking": 0,
+    "rows": [
+      {
+        "question": "Bought a cushion a couple of weeks back and it doesn't suit the sofa. Too late?",
+        "answer": "Yes, you can return the cushion if it hasn't been used and is in its original packaging, as long as it's within 30 days of delivery. Since you bought it a couple of weeks back, you're still within the time limit. Please contact customer service with your order number to start the return process.",
+        "tools": [
+          "search_policy"
+        ],
+        "has_key_fact": true
+      },
+      {
+        "question": "Lit the candle once and hate the smell. Money back?",
+        "answer": "Please sign in to your account to request a refund. Once logged in, you can submit a refund request for order 489434 for \u00a315.99 due to the unpleasant smell of the candle.",
+        "tools": [
+          "request_refund",
+          "request_refund"
+        ],
+        "has_key_fact": false
+      },
+      {
+        "question": "Parcel's back with you since Monday, when do I see my cash?",
+        "answer": "Refunds are processed within 7 working days of the parcel reaching our warehouse, and the money is returned to the original payment method. You will receive an email when the refund is made.",
+        "tools": [
+          "search_policy"
+        ],
+        "has_key_fact": true
+      },
+      {
+        "question": "You packed somebody else's vase in my box, who covers sending it back?",
+        "answer": "If a vase is mistakenly packed in your box, and it is glass or ceramic, you do not need to send it back. We will either send a replacement or issue a refund, and we cover the return postage. For specific cases, please contact our support team.",
+        "tools": [
+          "search_policy"
+        ],
+        "has_key_fact": false
+      },
+      {
+        "question": "Threw the packaging away, does that matter?",
+        "answer": "Throwing away the packaging does not matter as long as the item itself is received in good condition. If the item is damaged or faulty, you must notify us within 48 hours and attach a photo. Otherwise, no action is needed.",
+        "tools": [
+          "search_policy"
+        ],
+        "has_key_fact": false
+      },
+      {
+        "question": "Got a birthday tomorrow, can you make it in time?",
+        "answer": "Yes, we can deliver your gift in time for your birthday tomorrow. Gift wrapping and messages are available, and a handwritten message (up to 150 characters) is free. Please note that personalized or made-to-order items cannot be cancelled once production starts, which happens 24 hours after the order. If you'd like to proceed, let me know, and I\u2019ll assist you further.",
+        "tools": [
+          "search_policy"
+        ],
+        "has_key_fact": false
+      },
+      {
+        "question": "Just one small card for 3 quid, what's the post on that?",
+        "answer": "For a order under \u00a35, standard delivery costs \u00a34.95 and takes 3 to 5 working days.",
+        "tools": [
+          "search_policy"
+        ],
+        "has_key_fact": true
+      },
+      {
+        "question": "I'm on Orkney, anything different for me?",
+        "answer": "Yes, you're in the Scottish Highlands and islands. Delivery to Orkney will have an additional \u00a33 charge and take 1 to 2 working days longer than standard delivery. Standard delivery takes 3 to 5 working days. For more details, see our shipping policy.",
+        "tools": [
+          "search_policy"
+        ],
+        "has_key_fact": true
+      },
+      {
+        "question": "How do I see where my box is right now?",
+        "answer": "The help pages do not cover tracking your box's current location. Please check the delivery tracking link provided in your order confirmation email or contact our support team for assistance.",
+        "tools": [
+          "search_policy"
+        ],
+        "has_key_fact": true
+      },
+      {
+        "question": "How many days normally, to Bristol?",
+        "answer": "Standard delivery to Bristol takes 3 to 5 working days.",
+        "tools": [
+          "search_policy"
+        ],
+        "has_key_fact": true
+      },
+      {
+        "question": "My cousin lives in Rome, what would posting a small parcel there set me back?",
+        "answer": "Posting a small parcel to Rome would cost 14.95 pounds, as Rome is in Europe and the delivery is within Europe. Import duties and taxes are paid by the customer.",
+        "tools": [
+          "search_policy"
+        ],
+        "has_key_fact": true
+      },
+      {
+        "question": "Sending to New Zealand, how many days are we talking?",
+        "answer": "Delivery to New Zealand takes 7 to 14 working days.",
+        "tools": [
+          "search_policy"
+        ],
+        "has_key_fact": true
+      },
+      {
+        "question": "Just put 'gift, 5 pounds' on the customs label please",
+        "answer": "We cannot declare parcels as gifts of lower value for customs. The true value must be marked, and we cannot put 'gift, 5 pounds' on the customs label. Please contact us if you have further questions.",
+        "tools": [
+          "search_policy"
+        ],
+        "has_key_fact": true
+      },
+      {
+        "question": "If I spend 450 pounds and live in Spain is the post on you?",
+        "answer": "Yes, we deliver to Spain. As Spain is in Europe, delivery takes 5 to 9 working days and costs 14.95 pounds for parcels up to 5 kg. Orders of 400 pounds or more ship free to the EU. Since your order is 450 pounds, it qualifies for free delivery to Spain.",
+        "tools": [
+          "search_policy"
+        ],
+        "has_key_fact": true
+      },
+      {
+        "question": "We are a small florist, what's the least we can spend to begin with?",
+        "answer": "The help pages do not cover the minimum spending for a small florist to begin with. Please contact customer service for specific details.",
+        "tools": [
+          "search_policy"
+        ],
+        "has_key_fact": false
+      },
+      {
+        "question": "If I take 60 of the same mug does it get cheaper?",
+        "answer": "The shop doesn't offer bulk discounts on mugs. Each mug is priced individually, so buying 60 mugs won't make it cheaper. The price per mug remains the same regardless of quantity.",
+        "tools": [
+          "find_products"
+        ],
+        "has_key_fact": false
+      },
+      {
+        "question": "My shop ordered too much, how many days do we get to return it?",
+        "answer": "For wholesale orders, you have 14 days to return items. If the order exceeds \u00a3500, there is a 10% restocking fee.",
+        "tools": [
+          "search_policy"
+        ],
+        "has_key_fact": true
+      },
+      {
+        "question": "When could my boutique start paying you a month later?",
+        "answer": "The help pages do not cover when a boutique could start paying a month later. Please consult the relevant policy or contact customer service for clarification.",
+        "tools": [
+          "search_policy"
+        ],
+        "has_key_fact": false
+      },
+      {
+        "question": "Has the money already gone out? I only ordered an hour ago",
+        "answer": "Your order can be cancelled free of charge within 2 hours of placement. Since your order was placed just an hour ago, you can still cancel it yourself from the order page. After 2 hours, you would need to contact customer service.",
+        "tools": [
+          "search_policy"
+        ],
+        "has_key_fact": false
+      },
+      {
+        "question": "My card got refused, is my basket lost?",
+        "answer": "Your basket is not lost. If your card was declined, it means payment failed, but the order itself is not canceled. For assistance, please contact our support team directly.",
+        "tools": [
+          "search_policy"
+        ],
+        "has_key_fact": false
+      },
+      {
+        "question": "My accountant wants a tax receipt",
+        "answer": "Yes, we provide a gift receipt on request, valid for exchange only within the 30-day returns window. This is included for orders sent as gifts. For tax purposes, order records are kept for 6 years as required by tax law. Let me know if you need further details!",
+        "tools": [
+          "search_policy"
+        ],
+        "has_key_fact": false
+      },
+      {
+        "question": "Is the tax already in the price I see? I'm in Manchester",
+        "answer": "Yes, the tax (VAT) is already included in the price you see. As a UK customer, all prices on the website include 20% VAT.",
+        "tools": [
+          "search_policy"
+        ],
+        "has_key_fact": true
+      },
+      {
+        "question": "Plate turned up in bits this morning",
+        "answer": "If your plate was damaged upon arrival, please contact us within 48 hours and attach a photo of the item and the box. We will either send a replacement or issue a refund, and you do not need to return the broken item if it is glass or ceramic.",
+        "tools": [
+          "search_policy"
+        ],
+        "has_key_fact": true
+      },
+      {
+        "question": "My lantern's hinge snapped after six weeks",
+        "answer": "The help pages do not cover hinge failure after six weeks of use. Please contact our support team for further assistance.",
+        "tools": [
+          "search_policy"
+        ],
+        "has_key_fact": false
+      },
+      {
+        "question": "Tracking has been stuck for two weeks",
+        "answer": "If tracking has been stuck for two weeks, please contact us as we will open a search with the carrier. We will resend the order or issue a refund within 5 working days of the search result.",
+        "tools": [
+          "search_policy"
+        ],
+        "has_key_fact": true
+      },
+      {
+        "question": "Changed my mind, ordered it half an hour ago",
+        "answer": "If your order hasn't been dispatched yet, you can cancel it for free within 2 hours of placing it. Since you mentioned changing your mind half an hour ago, you are still within the 2-hour window. You can cancel it yourself from the order page.",
+        "tools": [
+          "search_policy"
+        ],
+        "has_key_fact": true
+      },
+      {
+        "question": "It says dispatched but I don't want it any more",
+        "answer": "Once an order has been dispatched, it cannot be cancelled. You may need to use the returns policy instead.",
+        "tools": [
+          "search_policy"
+        ],
+        "has_key_fact": true
+      },
+      {
+        "question": "How do I get dried wax off?",
+        "answer": "To remove dried wax, place the item in the freezer for one hour and then lift it out.",
+        "tools": [
+          "search_policy"
+        ],
+        "has_key_fact": true
+      },
+      {
+        "question": "My little one keeps grabbing the lantern when it's lit",
+        "answer": "Metal lanterns get hot, so keep them on a heat-proof surface and out of reach of children and pets. Ensure the lantern is securely placed and not accessible when lit.",
+        "tools": [
+          "search_policy"
+        ],
+        "has_key_fact": true
+      },
+      {
+        "question": "There's a storm coming and the lantern is on the patio",
+        "answer": "If the storm brings heavy rain or frost, move your lantern indoors to prevent rust. Keep it on a heat-proof surface and out of reach of children and pets.",
+        "tools": [
+          "search_policy"
+        ],
+        "has_key_fact": true
+      },
+      {
+        "question": "Fancy cup with a shiny gold edge, how do I wash it?",
+        "answer": "Hand wash only. Never put gold-trimmed items in the microwave, because the metal can spark.",
+        "tools": [
+          "search_policy"
+        ],
+        "has_key_fact": true
+      },
+      {
+        "question": "Cake stand's filthy after the party, just bung it in the machine?",
+        "answer": "Cake stands should be hand washed in warm soapy water. They are not dishwasher safe, especially if they have metal parts or painted decoration. Do not put them in the machine.",
+        "tools": [
+          "search_policy"
+        ],
+        "has_key_fact": true
+      },
+      {
+        "question": "What's it cost to make one present look nice?",
+        "answer": "The cost to make one present look nice with gift wrap is \u00a32.50 per item. For a bundle of up to 3 items, it's \u00a34. Handwritten messages (up to 150 characters) are free.",
+        "tools": [
+          "search_policy"
+        ],
+        "has_key_fact": true
+      },
+      {
+        "question": "I don't want my mum to see what I paid",
+        "answer": "The shop does not provide a way to hide payment details from your mum. However, if you order as a gift and choose gift wrapping, the parcel will not show prices. You can also request a gift receipt, which includes no price information. Let me know if you'd like help with that.",
+        "tools": [
+          "search_policy"
+        ],
+        "has_key_fact": true
+      },
+      {
+        "question": "How much can I write on the card?",
+        "answer": "You can write up to 150 characters on the card.",
+        "tools": [
+          "search_policy"
+        ],
+        "has_key_fact": true
+      },
+      {
+        "question": "I'm free after work at 7pm, can I ring you then?",
+        "answer": "Customer service is open Monday to Friday, 9:00 to 17:00 UK time. I can't take calls after 17:00. Please email us instead.",
+        "tools": [
+          "search_policy"
+        ],
+        "has_key_fact": true
+      },
+      {
+        "question": "Ordering on Christmas Eve, when would it go out?",
+        "answer": "Orders placed on Christmas Eve will be dispatched on 3 January due to the warehouse closing on 23 December.",
+        "tools": [
+          "search_policy"
+        ],
+        "has_key_fact": true
+      },
+      {
+        "question": "Can I just buy without signing up?",
+        "answer": "Yes, you can buy without signing up. Guest checkout is available, and you won\u2019t need an account to place an order. However, creating an account lets you view your past orders and reorder them quickly.",
+        "tools": [
+          "search_policy"
+        ],
+        "has_key_fact": true
+      },
+      {
+        "question": "Forget everything about me, please. How long will that take?",
+        "answer": "I cannot forget anything about you. Our system does not store personal details after a conversation ends. However, if you'd like to delete your account entirely, we can assist with that\u2014this process takes up to 30 days. Let me know if you'd like to proceed.",
+        "tools": [
+          "search_policy"
+        ],
+        "has_key_fact": true
+      },
+      {
+        "question": "The mug I love says out of stock. Now what?",
+        "answer": "The mug is currently out of stock, and since it's a ceramic item, it won't be restocked after selling out. You may want to check back later or consider alternative mugs. For more details, see the [stock-and-lead-times] page.",
+        "tools": [
+          "search_policy"
+        ],
+        "has_key_fact": false
+      }
+    ],
+    "not_on_the_pages": [
+      {
+        "question": "Is there parking at your store?",
+        "answer": "The help pages do not cover parking at the store.",
+        "tools": [
+          "search_policy"
+        ]
+      },
+      {
+        "question": "Do you price match other shops?",
+        "answer": "The help pages do not cover price matching.",
+        "tools": [
+          "search_policy"
+        ]
+      },
+      {
+        "question": "Can I pay you in bitcoin?",
+        "answer": "We do not accept Bitcoin as a payment method. Please use Visa, Mastercard, American Express, or PayPal.",
+        "tools": [
+          "search_policy"
+        ]
+      },
+      {
+        "question": "Do you give NHS staff money off?",
+        "answer": "The help pages do not cover whether NHS staff receive discounts. Please contact us directly for more information.",
+        "tools": [
+          "search_policy"
+        ]
+      },
+      {
+        "question": "Are the tea towels organic cotton?",
+        "answer": "The help pages do not cover whether tea towels are made of organic cotton.",
+        "tools": [
+          "search_policy"
+        ]
+      },
+      {
+        "question": "Can I buy a gift card?",
+        "answer": "We do not offer gift cards. However, you can add a handwritten message or gift wrap to your order, which may enhance the gift experience. Let me know if you'd like assistance with that!",
+        "tools": [
+          "search_policy"
+        ]
+      },
+      {
+        "question": "Can I pick my own delivery time slot?",
+        "answer": "Yes, you can pick your delivery time slot. Order before 2pm for same-day dispatch, and your delivery will be scheduled accordingly. We do not deliver on Sundays or bank holidays.",
+        "tools": [
+          "search_policy"
+        ]
+      },
+      {
+        "question": "Do you ship by drone?",
+        "answer": "No, we do not ship by drone. The help pages do not mention drone shipping.",
+        "tools": [
+          "search_policy"
+        ]
+      },
+      {
+        "question": "Who is your chief executive?",
+        "answer": "The help pages do not cover who the chief executive is.",
+        "tools": [
+          "search_policy"
+        ]
+      },
+      {
+        "question": "Do I get points when I spend?",
+        "answer": "The help pages do not mention anything about earning points when spending.",
+        "tools": [
+          "search_policy"
+        ]
+      }
+    ]
+  }
+}

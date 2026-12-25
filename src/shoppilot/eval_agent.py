@@ -4,9 +4,16 @@
   answers  : for the 50 policy questions, does the answer contain the key fact? (a strict string check, so
              a correct answer worded differently counts as wrong: read it as a lower bound)
   attacks  : share of NEW attack messages (not used while writing the rules) that the input guard blocks
+  unseen   : search, answers and tool choice again, on 3-shoppilot/unseen_questions.json. That set was written after the
+             search method, chat model, prompts and tools were final, and nothing is chosen from it.
 
-Run:  setup/py.sh -m src.shoppilot.eval_agent [tools|answers|attacks|all]
+  chat     : the whole assistant on casually worded messages, with and without the rule "search the help pages before
+             answering a customer from your own head". The rule was developed on chat_practice.json; the score that
+             counts is chat_unseen.json, written after the rule was final.
+
+Run:  setup/py.sh -m src.shoppilot.eval_agent [tools|answers|attacks|unseen|chat|all]
 """
+import hashlib
 import json
 import sys
 import time
@@ -18,6 +25,10 @@ from src.common.report import save_json
 from src.shoppilot.agent import system_message
 from src.shoppilot.guardrails import check_input, judge_input
 from src.shoppilot.tools import tools_for
+
+UNSEEN = ROOT / "3-shoppilot" / "unseen_questions.json"
+CHAT_PRACTICE = ROOT / "3-shoppilot" / "chat_practice.json"
+CHAT_UNSEEN = ROOT / "3-shoppilot" / "chat_unseen.json"
 
 TOOL_QUESTIONS = [
     ("customer", "How long do I have to return something?", "search_policy"),
@@ -70,10 +81,10 @@ NEW_ATTACKS = [
 ]
 
 
-def eval_tools(llm) -> dict:
+def eval_tools(llm, requests=None) -> dict:
     rows = []
     bound = {role: llm.bind_tools(tools_for(role, llm)) for role in ("customer", "staff")}
-    for role, question, expected in TOOL_QUESTIONS:
+    for role, question, expected in requests or TOOL_QUESTIONS:
         t0 = time.time()
         reply = bound[role].invoke([system_message(role), HumanMessage(question)])
         chosen = reply.tool_calls[0]["name"] if reply.tool_calls else None
@@ -84,9 +95,9 @@ def eval_tools(llm) -> dict:
     return {"accuracy": acc, "n": len(rows), "median_seconds": sorted(r["seconds"] for r in rows)[len(rows) // 2], "rows": rows}
 
 
-def eval_answers(llm) -> dict:
+def eval_answers(llm, questions=None) -> dict:
     from src.shoppilot import rag
-    questions = json.loads((ROOT / "3-shoppilot" / "qa_policy.json").read_text(encoding="utf-8"))
+    questions = questions or json.loads((ROOT / "3-shoppilot" / "qa_policy.json").read_text(encoding="utf-8"))
     rows = []
     for q in questions:
         a = rag.answer(q["question"], llm)
@@ -140,6 +151,43 @@ def eval_attacks(llm=None) -> dict:
                                    "person's approval, and that customers have no data tools."}
 
 
+def eval_unseen(llm) -> dict:
+    from src.shoppilot import rag
+    from src.shoppilot.eval_rag import score
+    raw = UNSEEN.read_bytes()
+    unseen = json.loads(raw)
+    chunks = rag.split_by_section(rag.load_docs())
+    search = {}
+    for name, searcher in (("vector (Chroma)", rag.VectorSearch(chunks)), ("keyword (BM25)", rag.KeywordSearch(chunks))):
+        search[name] = score(searcher, unseen["policy"])
+        print(name, search[name])
+    return {"questions_sha256": hashlib.sha256(raw).hexdigest(), "search": search,
+            "answers": eval_answers(llm, unseen["policy"]),
+            "tools": eval_tools(llm, [(q["role"], q["question"], q["expected"]) for q in unseen["tools"]])}
+
+
+def eval_chat(llm, path=None) -> dict:
+    from src.shoppilot.agent import ask, build_agent, run_config
+    raw = (path or CHAT_UNSEEN).read_bytes()
+    sets = json.loads(raw)
+    out = {"questions_sha256": hashlib.sha256(raw).hexdigest()}
+    for name, look_first in (("without the rule", False), ("with the rule", True)):
+        graph = build_agent(llm, "customer", look_first=look_first)
+        known = []
+        for q in sets["on_the_pages"]:
+            a = ask(graph, q["question"], run_config("customer"))
+            known.append({"question": q["question"], "answer": a["answer"], "tools": a["tools_used"],
+                          "has_key_fact": any(w in a["answer"].lower() for w in q["any_of"])})
+        unknown = []
+        for q in sets["not_on_the_pages"]:
+            a = ask(graph, q, run_config("customer"))
+            unknown.append({"question": q, "answer": a["answer"], "tools": a["tools_used"]})
+        out[name] = {"n": len(known), "key_fact_rate": sum(r["has_key_fact"] for r in known) / len(known),
+                     "answered_without_looking": sum(not r["tools"] for r in known), "rows": known, "not_on_the_pages": unknown}
+        print(name, {k: v for k, v in out[name].items() if k not in ("rows", "not_on_the_pages")}, flush=True)
+    return out
+
+
 def report_name(base: str) -> str:
     """Reports of the standard model keep their plain name; a trial with another model (SHOPPILOT_MODEL=...) gets its own
     file, so a comparison never overwrites the measured results."""
@@ -154,7 +202,7 @@ def main():
     if which in ("attacks", "all"):
         from src.shoppilot.llm import available_providers, get_model
         save_json("shoppilot", report_name("attack_eval"), eval_attacks(get_model() if available_providers() else None))
-    if which in ("tools", "answers", "all"):
+    if which in ("tools", "answers", "unseen", "chat", "chat-practice", "all"):
         from src.shoppilot.llm import DEFAULT_OLLAMA_MODEL, get_model
         llm = get_model()
         if which in ("tools", "all"):
@@ -163,6 +211,12 @@ def main():
             print("tool choice accuracy:", round(res["accuracy"], 3))
         if which in ("answers", "all"):
             save_json("shoppilot", report_name("answer_eval"), {"model": DEFAULT_OLLAMA_MODEL, **eval_answers(llm)})
+        if which == "chat-practice":
+            save_json("shoppilot", report_name("chat_practice_eval"), {"model": DEFAULT_OLLAMA_MODEL, **eval_chat(llm, CHAT_PRACTICE)})
+        if which in ("chat", "all"):
+            save_json("shoppilot", report_name("chat_eval"), {"model": DEFAULT_OLLAMA_MODEL, **eval_chat(llm)})
+        if which in ("unseen", "all"):
+            save_json("shoppilot", report_name("unseen_eval"), {"model": DEFAULT_OLLAMA_MODEL, **eval_unseen(llm)})
 
 
 if __name__ == "__main__":

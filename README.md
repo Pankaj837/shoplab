@@ -24,9 +24,15 @@ flowchart LR
 | Product recommendations (hit rate in top 10) | **19.6%** | 18.2% to 21.0% | 2.7% recommending bestsellers |
 | Review positive or negative | **93.6%** (DistilBERT) | 92.9% to 94.2% | 89.2% TF-IDF, 87.9% best recurrent network |
 | Clothing photos, 10 classes | **93.9%** (ResNet18) | 93.5% to 94.4% | 92.9% own CNN, 83.9% pixels + regression |
-| Finding the right help page (first result) | **96%** vector search | 87% to 99% | 76% keyword search |
-| Agent picks the right tool | **94%** of 32 requests | 80% to 98% | - |
-| Agent answer contains the key fact | **94%** of 50 questions | 84% to 98% | 80% with the smaller 3B model tried before |
+| Finding the right help page (first result), unseen questions | **82%** vector search | 69% to 90% | 66% keyword search |
+| Agent picks the right tool, unseen requests | **88%** of 32 requests | 72% to 95% | 81% with a smaller 3B model |
+| Agent answer contains the key fact, unseen questions | **92%** of 50 questions | 81% to 97% | 88% with the 3B model |
+| The same, for casually worded messages | **70%** of 40 messages | 55% to 82% | 9 of 40 before the fix below |
+
+"Unseen" questions were written after the assistant was final. On the questions used to choose the search method and the
+model the first three agent rows read 96%, 94% and 94%: scores on your own practice questions flatter you. Writing the new ones also
+showed that the model often answered casual messages ("plate turned up in bits this morning") without opening the help pages.
+Now code, not the model, makes sure they are searched first ([details](3-shoppilot/RESULTS.md)).
 
 The range is what luck in the choice of test cases alone could give ([details](4-shipit/reports/uncertainty.md)).
 Not every result is good, and the weak ones are reported too: spend prediction barely beats the simple rule,
@@ -86,9 +92,9 @@ Free. Paid services are refused unless switched on by hand: see [COSTS.md](COSTS
 - Offer clicks and the A/B test are **simulated**. Help pages, test questions and support tickets are **invented**.
 - Reviews and clothing photos are public datasets that do not come from this shop.
 - The shop data is from 2009-2011.
-- The agent tests are small (32 tool requests, 50 questions, 12 + 10 attack messages written by the author), so differences of a few points are noise.
+- The agent tests are small (32 to 50 questions each, 12 + 10 attack messages) and written by the author, so differences of a few points are noise.
 - The number check on model-written notes finds invented numbers, not a real number attached to the wrong name.
-- The chat model and the search method were picked using the same questions they are scored on, so those two scores are likely a little high.
+- About 3 in 10 casually worded messages still get a wrong or incomplete answer from the small local model; the failures are listed in the results.
 - The one-command setup has only been run on the author's own laptop. A rebuild there from a fresh copy gave the same classic
   machine-learning, sentiment and agent scores; the image and headline models, trained on the GPU, moved by under 1 point.
 

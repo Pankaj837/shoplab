@@ -32,13 +32,28 @@ def ledger_rows(path):
 
 def test_tool_call_then_answer_and_memory():
     llm = model(call("calculator", expression="48*2.5"), AIMessage("That is 120 pounds."), AIMessage("You asked about 48 units."))
-    graph = build_agent(llm, "customer")
+    graph = build_agent(llm, "customer", look_first=False)
     cfg = run_config("customer", CUSTOMER)
     out = ask(graph, "What do 48 units at 2.50 cost?", cfg)
     assert out["tools_used"] == ["calculator"] and out["tool_results"][-1] == "120.0" and "120" in out["answer"]
     ask(graph, "What did I just ask?", cfg)
     seen = [m.content for m in llm.calls[-1] if isinstance(m, HumanMessage)]
     assert seen == ["What do 48 units at 2.50 cost?", "What did I just ask?"]      # earlier turn is remembered
+
+
+def test_a_customer_answer_without_a_tool_makes_it_search_the_help_pages_first():
+    """The real model told customers "I don't have information" (or made a policy up) without opening the pages."""
+    llm = model(AIMessage("I don't have information about gift wrap."), AIMessage("2.50 pounds per item [gift-wrap-and-messages]."))
+    graph = build_agent(llm, "customer")
+    out = ask(graph, "What does gift wrap cost?", run_config("customer", CUSTOMER))
+    assert out["tools_used"] == ["search_policy"] and "2.50" in out["tool_results"][-1] and out["answer"].startswith("2.50")
+    assert not any("don't have information" in str(m.content) for m in llm.calls[-1])      # the thrown-away reply is gone
+
+
+@pytest.mark.parametrize("role,text", [("customer", "Hello there!"), ("customer", "Thank you, that is all."), ("staff", "What next?")])
+def test_small_talk_and_staff_are_answered_directly(role, text):
+    assert ask(build_agent(model(AIMessage("Sure.")), role), text, run_config(role)) == {
+        "answer": "Sure.", "tools_used": [], "pending": None, "tool_results": []}
 
 
 def test_injection_is_blocked_before_the_model_and_not_remembered():

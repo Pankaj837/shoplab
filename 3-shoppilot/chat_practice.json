@@ -1,0 +1,268 @@
+{
+ "on_the_pages": [
+  {
+   "id": 1,
+   "question": "Could you put a note inside for my sister?",
+   "doc": "gift-wrap-and-messages",
+   "any_of": [
+    "150",
+    "free"
+   ]
+  },
+  {
+   "id": 2,
+   "question": "It's a surprise, will the prices show?",
+   "doc": "gift-wrap-and-messages",
+   "any_of": [
+    "no prices"
+   ]
+  },
+  {
+   "id": 3,
+   "question": "I forgot to add wrapping paper, is it too late?",
+   "doc": "gift-wrap-and-messages",
+   "any_of": [
+    "dispatched"
+   ]
+  },
+  {
+   "id": 4,
+   "question": "Wax has stuck to my tealight glass, any tips?",
+   "doc": "care-candles-lanterns",
+   "any_of": [
+    "freezer"
+   ]
+  },
+  {
+   "id": 5,
+   "question": "Is it fine to leave my lantern in the garden all winter?",
+   "doc": "care-candles-lanterns",
+   "any_of": [
+    "indoors",
+    "frost"
+   ]
+  },
+  {
+   "id": 6,
+   "question": "Can I scrub the painted lantern with a scouring pad?",
+   "doc": "care-candles-lanterns",
+   "any_of": [
+    "abrasive"
+   ]
+  },
+  {
+   "id": 7,
+   "question": "Will boiling water hurt my cold glass jar?",
+   "doc": "care-ceramics-glass",
+   "any_of": [
+    "crack"
+   ]
+  },
+  {
+   "id": 8,
+   "question": "Can the gold cup go in the microwave for a few seconds?",
+   "doc": "care-ceramics-glass",
+   "any_of": [
+    "never",
+    "spark"
+   ]
+  },
+  {
+   "id": 9,
+   "question": "Is it safe to machine wash the glass bottles?",
+   "doc": "care-ceramics-glass",
+   "any_of": [
+    "gentle"
+   ]
+  },
+  {
+   "id": 10,
+   "question": "Do I have to register before I check out?",
+   "doc": "privacy-and-accounts",
+   "any_of": [
+    "do not need",
+    "don't need",
+    "guest"
+   ]
+  },
+  {
+   "id": 11,
+   "question": "How long until my account is gone once I ask?",
+   "doc": "privacy-and-accounts",
+   "any_of": [
+    "30 days"
+   ]
+  },
+  {
+   "id": 12,
+   "question": "Are you passing my details to advertisers?",
+   "doc": "privacy-and-accounts",
+   "any_of": [
+    "never"
+   ]
+  },
+  {
+   "id": 13,
+   "question": "The Christmas baubles are gone, will more come?",
+   "doc": "stock-and-lead-times",
+   "any_of": [
+    "not restocked",
+    "not be restocked",
+    "once a year"
+   ]
+  },
+  {
+   "id": 14,
+   "question": "How often do you get new mugs in?",
+   "doc": "stock-and-lead-times",
+   "any_of": [
+    "month"
+   ]
+  },
+  {
+   "id": 15,
+   "question": "I pre-ordered a clock, when will it leave you?",
+   "doc": "stock-and-lead-times",
+   "any_of": [
+    "14 days"
+   ]
+  },
+  {
+   "id": 16,
+   "question": "Is anybody there on a Saturday?",
+   "doc": "contact-hours",
+   "any_of": [
+    "monday"
+   ]
+  },
+  {
+   "id": 17,
+   "question": "Do you send things out on 27 December?",
+   "doc": "contact-hours",
+   "any_of": [
+    "3 january"
+   ]
+  },
+  {
+   "id": 18,
+   "question": "When is the final day to order normally for Christmas?",
+   "doc": "contact-hours",
+   "any_of": [
+    "15 december"
+   ]
+  },
+  {
+   "id": 19,
+   "question": "I tapped buy by mistake a minute ago, help!",
+   "doc": "cancellations",
+   "any_of": [
+    "2 hours"
+   ]
+  },
+  {
+   "id": 20,
+   "question": "My mug with a name on it was ordered two days ago, can I stop it?",
+   "doc": "cancellations",
+   "any_of": [
+    "24 hours",
+    "production"
+   ]
+  },
+  {
+   "id": 21,
+   "question": "Do you take Amex?",
+   "doc": "payment",
+   "any_of": [
+    "american express",
+    "amex"
+   ]
+  },
+  {
+   "id": 22,
+   "question": "Why has no money left my bank yet?",
+   "doc": "payment",
+   "any_of": [
+    "dispatch"
+   ]
+  },
+  {
+   "id": 23,
+   "question": "The teapot is in pieces, what now?",
+   "doc": "damaged-or-missing",
+   "any_of": [
+    "48 hours"
+   ]
+  },
+  {
+   "id": 24,
+   "question": "It has been three weeks and still no box, what now?",
+   "doc": "damaged-or-missing",
+   "any_of": [
+    "carrier",
+    "search"
+   ]
+  },
+  {
+   "id": 25,
+   "question": "Does it cost more to send to Belfast?",
+   "doc": "shipping-uk",
+   "any_of": [
+    "3 pounds",
+    "£3"
+   ]
+  },
+  {
+   "id": 26,
+   "question": "I spent 80 pounds, do I still pay for the post?",
+   "doc": "shipping-uk",
+   "any_of": [
+    "free"
+   ]
+  },
+  {
+   "id": 27,
+   "question": "Will I be hit with extra taxes in Brazil?",
+   "doc": "shipping-international",
+   "any_of": [
+    "customer",
+    "you"
+   ]
+  },
+  {
+   "id": 28,
+   "question": "It's day 28 and I haven't opened it, am I still in time?",
+   "doc": "returns",
+   "any_of": [
+    "30 days"
+   ]
+  },
+  {
+   "id": 29,
+   "question": "My name is printed on the bag, can I swap it?",
+   "doc": "returns",
+   "any_of": [
+    "personalised",
+    "cannot"
+   ]
+  },
+  {
+   "id": 30,
+   "question": "I own a cafe, how do I get trade prices?",
+   "doc": "wholesale",
+   "any_of": [
+    "250",
+    "48"
+   ]
+  }
+ ],
+ "not_on_the_pages": [
+  "Do you have a shop I can visit in Leeds?",
+  "Can I pay with cryptocurrency?",
+  "Do you offer a student discount?",
+  "Can I collect my order myself?",
+  "Do you have a loyalty card?",
+  "Are your candles vegan?",
+  "Do you hire people for the Christmas season?",
+  "Can I pay in instalments with Klarna?"
+ ]
+}

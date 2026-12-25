@@ -50,13 +50,22 @@ def test_deep_learning_rows():
 
 
 def test_assistant_rows():
-    search = report("shoppilot", "rag_eval")["results"]
+    unseen, chat = report("shoppilot", "unseen_eval"), report("shoppilot", "chat_eval")
+    search = unseen["search"]
     text = row("Finding the right help page")
     assert f"**{search['vector (Chroma)']['hit@1']:.0%}**" in text and f"{search['keyword (BM25)']['hit@1']:.0%} keyword" in text
-    tools = report("shoppilot", "tool_eval")
+    tools = unseen["tools"]
     assert f"**{tools['accuracy']:.0%}** of {tools['n']} requests" in row("Agent picks")
-    answers = report("shoppilot", "answer_eval")
+    answers = unseen["answers"]
     assert f"**{answers['key_fact_rate']:.0%}** of {answers['n']} questions" in row("Agent answer")
+    small = report("shoppilot", "unseen_eval__qwen2.5_3b")
+    assert f"{small['tools']['accuracy']:.0%} with" in row("Agent picks") and f"{small['answers']['key_fact_rate']:.0%} with" in row("Agent answer")
+    now, before = chat["with the rule"], chat["without the rule"]
+    assert f"**{now['key_fact_rate']:.0%}** of {now['n']} messages" in row("The same, for casually")
+    assert f"{sum(r['has_key_fact'] for r in before['rows'])} of {before['n']} before" in row("The same, for casually")
+    practised = [report("shoppilot", "rag_eval")["results"]["vector (Chroma)"]["hit@1"], report("shoppilot", "tool_eval")["accuracy"],
+                 report("shoppilot", "answer_eval")["key_fact_rate"]]
+    assert "read {:.0%}, {:.0%} and {:.0%}".format(*practised) in README
 
 
 @pytest.mark.parametrize("task,start", [

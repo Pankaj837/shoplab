@@ -14,6 +14,7 @@ Run a chat:   setup/py.sh -m src.shoppilot.agent --role customer --customer 1308
 import argparse
 import logging
 import os
+import re
 import uuid
 
 from langchain_core.messages import AIMessage, HumanMessage, RemoveMessage, SystemMessage, ToolMessage, trim_messages
@@ -41,6 +42,19 @@ Rules:
 - If you don't know, say so. Keep answers short."""
 
 
+SMALL_TALK = re.compile(r"\W*(?:(?:hi|hello|hey|good (?:morning|afternoon|evening|night)|thanks?(?: you)?|thank you|cheers|great|ok(?:ay)?|"
+                        r"bye|goodbye|there|for now|so much|very much|a lot|that is all|that's all)\W*)+", re.I)
+
+
+def look_it_up(question: str) -> AIMessage:
+    """A call to search_policy with the customer's own words, made for the model.
+
+    The small model often answers a customer from its own head, or says "I don't have information about that", while the
+    help pages do have the answer. So for customers a first reply that used no tool is thrown away and the pages are
+    searched; the model then answers with them in front of it."""
+    return AIMessage("", tool_calls=[{"name": "search_policy", "args": {"question": question}, "id": f"look_{uuid.uuid4().hex[:8]}"}])
+
+
 class State(MessagesState):
     blocked: bool
 
@@ -55,10 +69,12 @@ def default_judge(llm):
     return llm if os.environ.get("SHOPPILOT_JUDGE") == "1" else None
 
 
-def build_agent(llm, role: str = "customer", checkpointer=None, tools=None, judge=None):
-    """judge: optional model for the second guard layer (see guardrails.judge_input)."""
+def build_agent(llm, role: str = "customer", checkpointer=None, tools=None, judge=None, look_first=True):
+    """judge: optional model for the second guard layer (see guardrails.judge_input).
+    look_first: search the help pages before a customer gets a reply that used no tool (off only to measure what it adds)."""
     tools = tools if tools is not None else tools_for(role, llm)
     model = llm.bind_tools(tools)
+    look_first = look_first and role == "customer" and any(t.name == "search_policy" for t in tools)
 
     def guard_input(state: State):
         last = state["messages"][-1]
@@ -86,7 +102,12 @@ def build_agent(llm, role: str = "customer", checkpointer=None, tools=None, judg
                 break
             rounds += isinstance(m, AIMessage) and bool(m.tool_calls)
         chosen = llm if rounds >= MAX_TOOL_ROUNDS else model          # force a final answer after too many tool calls
-        return {"messages": [chosen.invoke([system_message(role), *history])]}
+        reply = chosen.invoke([system_message(role), *history])
+        if look_first and rounds == 0 and not reply.tool_calls:
+            question = next(m.content for m in reversed(state["messages"]) if isinstance(m, HumanMessage))
+            if not SMALL_TALK.fullmatch(question):
+                reply = look_it_up(question)
+        return {"messages": [reply]}
 
     def guard_output(state: State):
         last = state["messages"][-1]

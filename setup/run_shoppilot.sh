@@ -8,6 +8,8 @@ run() { name=$1; shift; [ -n "$ONLY" ] && [[ " $ONLY " != *" $name "* ]] && retu
 run gateway   -m src.shoppilot.gateway
 run tools     -m src.shoppilot.eval_agent tools
 run answers   -m src.shoppilot.eval_agent answers
+run unseen    -m src.shoppilot.eval_agent unseen
+run chat      -m src.shoppilot.eval_agent chat
 run attacks   -m src.shoppilot.eval_agent attacks
 run judge     -m src.shoppilot.tune_judge
 run team      -m src.shoppilot.team

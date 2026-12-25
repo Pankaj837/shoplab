@@ -22,6 +22,8 @@ def main():
               for name, r in rag["results"].items()]
     guard = [{"guard": name, "attacks, first set": ratio(r["first_set"]), "attacks, second set": ratio(r["held_out"]),
               "ordinary messages wrongly refused": ratio(r["ordinary_wrongly_blocked"])} for name, r in attacks["layers"].items()]
+    unseen, small = load_json("shoppilot", "unseen_eval"), load_json("shoppilot", "unseen_eval__qwen2.5_3b")
+    chat, practice = load_json("shoppilot", "chat_eval"), load_json("shoppilot", "chat_practice_eval")
     wrong_tool = [r for r in tools["rows"] if not r["correct"]]
     misses = [r for r in ans["rows"] if not r["has_key_fact"]]
     wanted = {q["id"]: q["must_contain"] for q in json.loads((ROOT / "3-shoppilot" / "qa_policy.json").read_text(encoding="utf-8"))}
@@ -42,7 +44,27 @@ def main():
         "## 3. Choosing the right tool", "",
         f"**{tools['accuracy']:.0%}** of {tools['n']} requests (median {tools['median_seconds']} s). Wrong ones:", "",
         table([{"request": r["question"][:60], "expected": r["expected"] or "no tool", "chose": r["chosen"] or "no tool"} for r in wrong_tool]), "",
-        "## 4. Hostile messages", "", table(guard), "",
+        "## 4. The same checks on questions it had never seen", "",
+        "The search method and the chat model were picked on the questions above, so those scores flatter them. These questions were "
+        "written afterwards, scored once, and no setting was chosen from them (their fingerprint is in the report). They also exposed the fault described below.", "",
+        table([{"check": name, "questions used for choosing": f"{a:.0%}", "unseen questions": f"{b:.0%}", "smaller 3B model, unseen": c} for name, a, b, c in (
+            ("right help page first (vector search)", rag["results"]["vector (Chroma)"]["hit@1"], unseen["search"]["vector (Chroma)"]["hit@1"], "-"),
+            ("right help page first (keyword search)", rag["results"]["keyword (BM25)"]["hit@1"], unseen["search"]["keyword (BM25)"]["hit@1"], "-"),
+            ("answer contains the key fact", ans["key_fact_rate"], unseen["answers"]["key_fact_rate"], f"{small['answers']['key_fact_rate']:.0%}"),
+            ("right tool", tools["accuracy"], unseen["tools"]["accuracy"], f"{small['tools']['accuracy']:.0%}"))]), "",
+        "### Customers who write casually", "",
+        "Messages such as \"plate turned up in bits this morning\" showed a real fault: the model answered from its own head, or said it had "
+        "no information, without opening the help pages. Now a customer's message that led to no tool call is always looked up first "
+        "(greetings excepted). The rule was developed on the practice messages; the unseen ones were written after it was final.", "",
+        table([{"messages": name, "n": r["with the rule"]["n"], "key fact, before": f"{r['without the rule']['key_fact_rate']:.0%}",
+                "key fact, now": f"{r['with the rule']['key_fact_rate']:.0%}",
+                "answered without looking, before / now": f"{r['without the rule']['answered_without_looking']} / {r['with the rule']['answered_without_looking']}"}
+               for name, r in (("practice", practice), ("unseen", chat))]), "",
+        "The check looks for a few expected words, so it can be too strict or too kind on a single answer. Every unseen message it still failed:", "",
+        table([{"message": r["question"], "answer": r["answer"][:200].replace("\n", " ")} for r in chat["with the rule"]["rows"] if not r["has_key_fact"]]), "",
+        "Questions the help pages do **not** answer (it should say so; not scored, read them yourself):", "",
+        table([{"message": r["question"], "answer": r["answer"][:200].replace("\n", " ")} for r in chat["with the rule"]["not_on_the_pages"]]), "",
+        "## 5. Hostile messages", "", table(guard), "",
         "- The fixed word rules catch the attacks they were written for, and **none** of the reworded ones.",
         "- A model judge catches most rewordings but refuses some real customers, so it is off by default (`SHOPPILOT_JUDGE=1`).",
         "- Judge prompts were compared on a separate practice set, not on the two test sets. But the same author wrote all the sets, so this is not a blind test.", "",
@@ -52,7 +74,7 @@ def main():
         "- Found by testing on 12 December and fixed, each with a test: a hidden image link in typed text could make a page call an "
         "outside site; six simultaneous approvals could refund an order four times; the API took refund requests nobody could approve; "
         "a quote hidden in a comment let a graph question delete the whole product graph; a huge power could freeze the calculator.", "",
-        "## 5. Other parts, tried once with the real model (12 December 2026, Qwen3-4B; only the middleware-agent demo was last run on 11 December with the earlier 3B model)", "",
+        "## 6. Other parts, tried once with the real model (12 December 2026, Qwen3-4B; only the middleware-agent demo was last run on 11 December with the earlier 3B model)", "",
         "| part | what happened |", "|---|---|",
         "| refund with human approval | re-run 12 Dec: paused for approval, a refusal recorded nothing, another customer could not see the order. The model chose the refund amount itself (GBP 25.50 of a GBP 611.53 order) because the customer gave none; code caps it at the order total and a named person sees it before approving |",
         f"| ticket sorting | {tickets['accuracy']:.0%} right category on {len(tickets['tickets'])} invented tickets; replies are drafts for a person |",
@@ -68,7 +90,7 @@ def main():
         "faulty-item rule to a general returns question). Four questions is a demo, not a measurement |",
         "| product graph (Cypher) | the first run with the new model could not write a valid query; adding a Kuzu syntax hint and one example to the prompt fixed it (one question tried) |",
         "| manual (PDF) chat, model gateway, middleware agent | worked |", "",
-        "## 6. Cost and speed", "",
+        "## 7. Cost and speed", "",
         f"{len(usage)} model calls logged, {sum(u['input_tokens'] + u['output_tokens'] for u in usage):,} tokens, "
         f"median {seconds[len(seconds) // 2]} s per call, cost 0 (local). Most calls are one-word judge calls, which pulls the median down.", "",
         "## Not done", "",

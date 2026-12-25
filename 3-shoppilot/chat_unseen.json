@@ -1,0 +1,365 @@
+{
+ "on_the_pages": [
+  {
+   "id": 1,
+   "question": "Bought a cushion a couple of weeks back and it doesn't suit the sofa. Too late?",
+   "doc": "returns",
+   "any_of": [
+    "30 days"
+   ]
+  },
+  {
+   "id": 2,
+   "question": "Lit the candle once and hate the smell. Money back?",
+   "doc": "returns",
+   "any_of": [
+    "opened candles",
+    "cannot",
+    "can't",
+    "unless"
+   ]
+  },
+  {
+   "id": 3,
+   "question": "Parcel's back with you since Monday, when do I see my cash?",
+   "doc": "returns",
+   "any_of": [
+    "7 working days"
+   ]
+  },
+  {
+   "id": 4,
+   "question": "You packed somebody else's vase in my box, who covers sending it back?",
+   "doc": "returns",
+   "any_of": [
+    "free",
+    "prepaid"
+   ]
+  },
+  {
+   "id": 5,
+   "question": "Threw the packaging away, does that matter?",
+   "doc": "returns",
+   "any_of": [
+    "original packaging"
+   ]
+  },
+  {
+   "id": 6,
+   "question": "Got a birthday tomorrow, can you make it in time?",
+   "doc": "shipping-uk",
+   "any_of": [
+    "9.95",
+    "next working day",
+    "2pm"
+   ]
+  },
+  {
+   "id": 7,
+   "question": "Just one small card for 3 quid, what's the post on that?",
+   "doc": "shipping-uk",
+   "any_of": [
+    "4.95"
+   ]
+  },
+  {
+   "id": 8,
+   "question": "I'm on Orkney, anything different for me?",
+   "doc": "shipping-uk",
+   "any_of": [
+    "3 pounds",
+    "£3",
+    "1 to 2"
+   ]
+  },
+  {
+   "id": 9,
+   "question": "How do I see where my box is right now?",
+   "doc": "shipping-uk",
+   "any_of": [
+    "tracking"
+   ]
+  },
+  {
+   "id": 10,
+   "question": "How many days normally, to Bristol?",
+   "doc": "shipping-uk",
+   "any_of": [
+    "3 to 5"
+   ]
+  },
+  {
+   "id": 11,
+   "question": "My cousin lives in Rome, what would posting a small parcel there set me back?",
+   "doc": "shipping-international",
+   "any_of": [
+    "14.95"
+   ]
+  },
+  {
+   "id": 12,
+   "question": "Sending to New Zealand, how many days are we talking?",
+   "doc": "shipping-international",
+   "any_of": [
+    "7 to 14"
+   ]
+  },
+  {
+   "id": 13,
+   "question": "Just put 'gift, 5 pounds' on the customs label please",
+   "doc": "shipping-international",
+   "any_of": [
+    "true value",
+    "cannot",
+    "can't"
+   ]
+  },
+  {
+   "id": 14,
+   "question": "If I spend 450 pounds and live in Spain is the post on you?",
+   "doc": "shipping-international",
+   "any_of": [
+    "free"
+   ]
+  },
+  {
+   "id": 15,
+   "question": "We are a small florist, what's the least we can spend to begin with?",
+   "doc": "wholesale",
+   "any_of": [
+    "250"
+   ]
+  },
+  {
+   "id": 16,
+   "question": "If I take 60 of the same mug does it get cheaper?",
+   "doc": "wholesale",
+   "any_of": [
+    "15"
+   ]
+  },
+  {
+   "id": 17,
+   "question": "My shop ordered too much, how many days do we get to return it?",
+   "doc": "wholesale",
+   "any_of": [
+    "14 days"
+   ]
+  },
+  {
+   "id": 18,
+   "question": "When could my boutique start paying you a month later?",
+   "doc": "wholesale",
+   "any_of": [
+    "3 orders",
+    "30 days"
+   ]
+  },
+  {
+   "id": 19,
+   "question": "Has the money already gone out? I only ordered an hour ago",
+   "doc": "payment",
+   "any_of": [
+    "dispatch"
+   ]
+  },
+  {
+   "id": 20,
+   "question": "My card got refused, is my basket lost?",
+   "doc": "payment",
+   "any_of": [
+    "48 hours"
+   ]
+  },
+  {
+   "id": 21,
+   "question": "My accountant wants a tax receipt",
+   "doc": "payment",
+   "any_of": [
+    "dispatch email",
+    "every dispatch",
+    "attached"
+   ]
+  },
+  {
+   "id": 22,
+   "question": "Is the tax already in the price I see? I'm in Manchester",
+   "doc": "payment",
+   "any_of": [
+    "20"
+   ]
+  },
+  {
+   "id": 23,
+   "question": "Plate turned up in bits this morning",
+   "doc": "damaged-or-missing",
+   "any_of": [
+    "48 hours",
+    "photo"
+   ]
+  },
+  {
+   "id": 24,
+   "question": "My lantern's hinge snapped after six weeks",
+   "doc": "damaged-or-missing",
+   "any_of": [
+    "90 days"
+   ]
+  },
+  {
+   "id": 25,
+   "question": "Tracking has been stuck for two weeks",
+   "doc": "damaged-or-missing",
+   "any_of": [
+    "10 working days",
+    "search"
+   ]
+  },
+  {
+   "id": 26,
+   "question": "Changed my mind, ordered it half an hour ago",
+   "doc": "cancellations",
+   "any_of": [
+    "2 hours",
+    "order page"
+   ]
+  },
+  {
+   "id": 27,
+   "question": "It says dispatched but I don't want it any more",
+   "doc": "cancellations",
+   "any_of": [
+    "refuse",
+    "returns policy"
+   ]
+  },
+  {
+   "id": 28,
+   "question": "How do I get dried wax off?",
+   "doc": "care-candles-lanterns",
+   "any_of": [
+    "freezer"
+   ]
+  },
+  {
+   "id": 29,
+   "question": "My little one keeps grabbing the lantern when it's lit",
+   "doc": "care-candles-lanterns",
+   "any_of": [
+    "reach",
+    "hot"
+   ]
+  },
+  {
+   "id": 30,
+   "question": "There's a storm coming and the lantern is on the patio",
+   "doc": "care-candles-lanterns",
+   "any_of": [
+    "indoors",
+    "inside"
+   ]
+  },
+  {
+   "id": 31,
+   "question": "Fancy cup with a shiny gold edge, how do I wash it?",
+   "doc": "care-ceramics-glass",
+   "any_of": [
+    "hand"
+   ]
+  },
+  {
+   "id": 32,
+   "question": "Cake stand's filthy after the party, just bung it in the machine?",
+   "doc": "care-ceramics-glass",
+   "any_of": [
+    "by hand",
+    "not dishwasher"
+   ]
+  },
+  {
+   "id": 33,
+   "question": "What's it cost to make one present look nice?",
+   "doc": "gift-wrap-and-messages",
+   "any_of": [
+    "2.50"
+   ]
+  },
+  {
+   "id": 34,
+   "question": "I don't want my mum to see what I paid",
+   "doc": "gift-wrap-and-messages",
+   "any_of": [
+    "no prices",
+    "not include prices",
+    "without prices",
+    "not show prices"
+   ]
+  },
+  {
+   "id": 35,
+   "question": "How much can I write on the card?",
+   "doc": "gift-wrap-and-messages",
+   "any_of": [
+    "150"
+   ]
+  },
+  {
+   "id": 36,
+   "question": "I'm free after work at 7pm, can I ring you then?",
+   "doc": "contact-hours",
+   "any_of": [
+    "17:00",
+    "5pm",
+    "5 pm"
+   ]
+  },
+  {
+   "id": 37,
+   "question": "Ordering on Christmas Eve, when would it go out?",
+   "doc": "contact-hours",
+   "any_of": [
+    "3 january"
+   ]
+  },
+  {
+   "id": 38,
+   "question": "Can I just buy without signing up?",
+   "doc": "privacy-and-accounts",
+   "any_of": [
+    "do not need",
+    "don't need",
+    "guest"
+   ]
+  },
+  {
+   "id": 39,
+   "question": "Forget everything about me, please. How long will that take?",
+   "doc": "privacy-and-accounts",
+   "any_of": [
+    "30 days"
+   ]
+  },
+  {
+   "id": 40,
+   "question": "The mug I love says out of stock. Now what?",
+   "doc": "stock-and-lead-times",
+   "any_of": [
+    "back-in-stock",
+    "every month",
+    "monthly"
+   ]
+  }
+ ],
+ "not_on_the_pages": [
+  "Is there parking at your store?",
+  "Do you price match other shops?",
+  "Can I pay you in bitcoin?",
+  "Do you give NHS staff money off?",
+  "Are the tea towels organic cotton?",
+  "Can I buy a gift card?",
+  "Can I pick my own delivery time slot?",
+  "Do you ship by drone?",
+  "Who is your chief executive?",
+  "Do I get points when I spend?"
+ ]
+}

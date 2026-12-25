@@ -62,7 +62,7 @@ def test_ask_keeps_customers_conversations_apart(client, monkeypatch):
     from src.shoppilot.agent import build_agent
     from src.shoppilot.llm import ScriptedChatModel
     llm = ScriptedChatModel(script=[AIMessage("one"), AIMessage("two")], calls=[])
-    monkeypatch.setattr(api, "_agent", build_agent(llm, "customer"))
+    monkeypatch.setattr(api, "_agent", build_agent(llm, "customer", look_first=False))
     first = client.post("/ask", headers=KEY, json={"message": "my favourite colour is blue", "customer_id": 1}).json()
     other = client.post("/ask", headers=KEY, json={"message": "what did I say?", "customer_id": 2,
                                                    "conversation_id": first["conversation_id"]}).json()

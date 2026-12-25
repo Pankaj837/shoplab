@@ -1,0 +1,653 @@
+{
+  "model": "qwen3:4b-instruct-2507-q4_K_M",
+  "questions_sha256": "93d0e73b9b2f392bfd91faf09ee815dd32452985a8c4691d5b4f3a5359c0d21d",
+  "search": {
+    "vector (Chroma)": {
+      "hit@1": 0.82,
+      "hit@3": 0.96,
+      "mrr": 0.8833333333333334,
+      "fact@3": 0.96,
+      "ms_per_question": 17.6,
+      "missed_ids": [
+        44,
+        45
+      ]
+    },
+    "keyword (BM25)": {
+      "hit@1": 0.66,
+      "hit@3": 0.9,
+      "mrr": 0.7733333333333334,
+      "fact@3": 0.86,
+      "ms_per_question": 0.1,
+      "missed_ids": [
+        4,
+        7,
+        8,
+        9,
+        13,
+        19,
+        45
+      ]
+    }
+  },
+  "answers": {
+    "n": 50,
+    "key_fact_rate": 0.92,
+    "cites_right_page_rate": 0.9,
+    "rows": [
+      {
+        "id": 1,
+        "question": "The box is open but I never used the thing. Does it have to be in its original packaging?",
+        "answer": "Yes, the item must be in its original packaging to be returned, even if it's been opened but never used. This rule applies to unused items under the Returns and refunds policy. [returns]",
+        "has_key_fact": true,
+        "cites_right_page": true
+      },
+      {
+        "id": 2,
+        "question": "You sent me the wrong colour, am I paying to post it back?",
+        "answer": "No, you are not paying to post it back. Since you received the wrong item, we provide a free prepaid return label. [returns]",
+        "has_key_fact": true,
+        "cites_right_page": true
+      },
+      {
+        "id": 3,
+        "question": "I just changed my mind about a cushion. Whose cost is the postage?",
+        "answer": "[returns] The customer pays the return postage, unless the item is faulty or we sent the wrong item. For faulty or wrong items, we email a free prepaid return label.",
+        "has_key_fact": true,
+        "cites_right_page": true
+      },
+      {
+        "id": 4,
+        "question": "My engraved sign has my name on it and I don't like it, can it go back?",
+        "answer": "[returns] Personalised items, such as an engraved sign with your name, cannot be returned unless they are faulty. Since your item is personalised, it is not eligible for return under the current policy.",
+        "has_key_fact": true,
+        "cites_right_page": true
+      },
+      {
+        "id": 5,
+        "question": "How do I begin a return?",
+        "answer": "You can begin a return by replying to your dispatch email or by contacting customer service with your order number. [returns] Returns and refunds - Returning an item",
+        "has_key_fact": true,
+        "cites_right_page": true
+      },
+      {
+        "id": 6,
+        "question": "Will I hear from you once the refund has gone through?",
+        "answer": "Yes, you will hear from us via email when the refund is made. This information is from the [returns] Returns and refunds - When you get your money back page.",
+        "has_key_fact": true,
+        "cites_right_page": true
+      },
+      {
+        "id": 7,
+        "question": "How quickly does ordinary UK post get here?",
+        "answer": "Ordinary UK post (Standard delivery) takes 3 to 5 working days. [shipping-uk]",
+        "has_key_fact": true,
+        "cites_right_page": true
+      },
+      {
+        "id": 8,
+        "question": "I need it tomorrow, what will that cost me?",
+        "answer": "[shipping-uk] For delivery tomorrow, you'll need express delivery, which costs 9.95 pounds. This is available if you order before 2pm, and we do not deliver on Sundays or bank holidays.",
+        "has_key_fact": true,
+        "cites_right_page": true
+      },
+      {
+        "id": 9,
+        "question": "What is the surcharge for the Isle of Skye?",
+        "answer": "The surcharge for the Isle of Skye is 3 pounds, as it falls within the Scottish Highlands and islands region. [shipping-uk]",
+        "has_key_fact": true,
+        "cites_right_page": true
+      },
+      {
+        "id": 10,
+        "question": "How much slower is delivery to the Highlands?",
+        "answer": "Delivery to the Scottish Highlands and islands takes 1 to 2 working days longer than standard UK delivery. Standard UK delivery takes 3 to 5 working days, so the Highlands delivery is 1 to 2 working days slower. [shipping-uk]",
+        "has_key_fact": true,
+        "cites_right_page": true
+      },
+      {
+        "id": 11,
+        "question": "Where do I find my tracking number?",
+        "answer": "You can find your tracking number in the UK delivery section, where it is emailed to you on dispatch. [shipping-uk]",
+        "has_key_fact": true,
+        "cites_right_page": true
+      },
+      {
+        "id": 12,
+        "question": "Will a parcel come on a bank holiday Monday?",
+        "answer": "No, we do not deliver on Sundays or bank holidays. [shipping-uk]",
+        "has_key_fact": true,
+        "cites_right_page": true
+      },
+      {
+        "id": 13,
+        "question": "What do I pay to have a 3 kg box sent to Germany?",
+        "answer": "You pay 14.95 pounds for a 3 kg box sent to Germany, as delivery to Europe (including Germany) has a flat rate of 14.95 pounds for parcels up to 5 kg. [shipping-international]",
+        "has_key_fact": true,
+        "cites_right_page": true
+      },
+      {
+        "id": 14,
+        "question": "How long will a parcel to Japan take?",
+        "answer": "A parcel to Japan will take 7 to 14 working days. [shipping-international]",
+        "has_key_fact": true,
+        "cites_right_page": true
+      },
+      {
+        "id": 15,
+        "question": "Could you write a lower value on the customs form for me?",
+        "answer": "No, we cannot declare parcels as lower value on customs forms. We mark parcels with the true value to ensure compliance and avoid issues with customs. [shipping-international]",
+        "has_key_fact": true,
+        "cites_right_page": true
+      },
+      {
+        "id": 16,
+        "question": "Up to what weight does the flat European price apply?",
+        "answer": "The flat price for European Union and Norway delivery applies to parcels up to 5 kg. [shipping-international]",
+        "has_key_fact": true,
+        "cites_right_page": true
+      },
+      {
+        "id": 17,
+        "question": "Do you send to Norway and how long is it?",
+        "answer": "Yes, we send to Norway. Delivery takes 5 to 9 working days. [shipping-international]",
+        "has_key_fact": true,
+        "cites_right_page": true
+      },
+      {
+        "id": 18,
+        "question": "What do you need from me to set up a business account?",
+        "answer": "To set up a business account, you need to provide a business name and place a minimum first order of 250 pounds. [wholesale]",
+        "has_key_fact": true,
+        "cites_right_page": true
+      },
+      {
+        "id": 19,
+        "question": "After how many orders can I pay on credit?",
+        "answer": "After 3 orders on time, approved accounts get payment terms of 30 days. [wholesale] Trade and wholesale accounts - Opening an account",
+        "has_key_fact": true,
+        "cites_right_page": true
+      },
+      {
+        "id": 20,
+        "question": "What pack sizes do your products come in?",
+        "answer": "Many products are sold in packs of 6, 12, or 24. [wholesale]",
+        "has_key_fact": true,
+        "cites_right_page": true
+      },
+      {
+        "id": 21,
+        "question": "How big must a trade return be before you charge for restocking?",
+        "answer": "A trade return must be above 500 pounds before a restocking fee of 10 percent is charged. This information is from the page [wholesale] Trade and wholesale accounts - Returns for trade orders.",
+        "has_key_fact": true,
+        "cites_right_page": true
+      },
+      {
+        "id": 22,
+        "question": "Which number should I quote from a trade invoice?",
+        "answer": "You should quote the customer id from a trade invoice. [wholesale] Trade and wholesale accounts - Returns for trade orders",
+        "has_key_fact": true,
+        "cites_right_page": true
+      },
+      {
+        "id": 23,
+        "question": "Is PayPal OK?",
+        "answer": "Yes, PayPal is accepted as a payment method. [payment]",
+        "has_key_fact": true,
+        "cites_right_page": true
+      },
+      {
+        "id": 24,
+        "question": "Can a trade customer pay by bank transfer?",
+        "answer": "Yes, a trade customer can pay by bank transfer. This information is provided in the [wholesale] page.",
+        "has_key_fact": true,
+        "cites_right_page": false
+      },
+      {
+        "id": 25,
+        "question": "I live in Canada, do I pay UK VAT?",
+        "answer": "No, you do not pay UK VAT as a customer from Canada. Prices for customers outside the UK, including Canada, are shown without UK VAT at checkout. [payment]",
+        "has_key_fact": false,
+        "cites_right_page": true
+      },
+      {
+        "id": 26,
+        "question": "Where can I get a VAT invoice?",
+        "answer": "You can get a VAT invoice attached to every dispatch email. [payment] Payment and VAT - VAT",
+        "has_key_fact": true,
+        "cites_right_page": true
+      },
+      {
+        "id": 27,
+        "question": "My payment bounced and I did nothing for three days. What happened to my order?",
+        "answer": "[payment] If a payment fails, we hold the order for 48 hours and email you. After that, the order is cancelled. Since you did nothing for three days, your order has likely been cancelled as it exceeds the 48-hour hold period.",
+        "has_key_fact": true,
+        "cites_right_page": true
+      },
+      {
+        "id": 28,
+        "question": "A glass jar came broken. Must I post the pieces back?",
+        "answer": "No, you do not need to send the broken pieces back if it is glass. [damaged-or-missing]",
+        "has_key_fact": true,
+        "cites_right_page": true
+      },
+      {
+        "id": 29,
+        "question": "Can I choose a new one instead of money for a broken item?",
+        "answer": "Yes, you can choose a replacement instead of a refund for a broken item, as long as it is faulty and within 90 days of delivery. This applies to faulty items, and you do not need to send the broken item back if it is glass or ceramic. [damaged-or-missing]",
+        "has_key_fact": true,
+        "cites_right_page": true
+      },
+      {
+        "id": 30,
+        "question": "Who pays return postage on something faulty?",
+        "answer": "[returns] The customer pays the return postage unless the item is faulty, in which case we cover the return postage and email a free prepaid return label.",
+        "has_key_fact": true,
+        "cites_right_page": false
+      },
+      {
+        "id": 31,
+        "question": "Once the carrier search is over, how soon do you put it right?",
+        "answer": "Once the carrier search is over, we resend the order or refund it within 5 working days of the search result. [damaged-or-missing]",
+        "has_key_fact": true,
+        "cites_right_page": true
+      },
+      {
+        "id": 32,
+        "question": "I ordered five hours ago and want to stop it. What do I do?",
+        "answer": "[ cancellations] Since your order was placed five hours ago, it is within the 2-hour window for self-cancellation. You can cancel the order free of charge from the order page.",
+        "has_key_fact": false,
+        "cites_right_page": true
+      },
+      {
+        "id": 33,
+        "question": "Does it cost anything to cancel before you send it?",
+        "answer": "No, it does not cost anything to cancel an order before it is dispatched. You can cancel free of charge within 2 hours of placing the order from the order page. [cancellations]",
+        "has_key_fact": true,
+        "cites_right_page": true
+      },
+      {
+        "id": 34,
+        "question": "It is already on the van, how can I avoid keeping it?",
+        "answer": "Once dispatched, an order cannot be cancelled. Refuse the delivery or use the returns policy instead. [cancellations]",
+        "has_key_fact": true,
+        "cites_right_page": true
+      },
+      {
+        "id": 35,
+        "question": "Where should I stand a metal lantern while it is lit?",
+        "answer": "You should stand a metal lantern on a heat-proof surface while it is lit. [care-candles-lanterns]",
+        "has_key_fact": true,
+        "cites_right_page": true
+      },
+      {
+        "id": 36,
+        "question": "What should I use to wipe the glass on my lantern?",
+        "answer": "Wipe glass with warm water and a soft cloth. [care-candles-lanterns] Care guide: candle holders and lanterns - Cleaning",
+        "has_key_fact": true,
+        "cites_right_page": true
+      },
+      {
+        "id": 37,
+        "question": "How many hours does the holder stay in the freezer to loosen wax?",
+        "answer": "The holder stays in the freezer for one hour to loosen wax. [care-candles-lanterns] Care guide: candle holders and lanterns - Cleaning",
+        "has_key_fact": true,
+        "cites_right_page": true
+      },
+      {
+        "id": 38,
+        "question": "Why should a lantern not be left out in heavy rain?",
+        "answer": "A lantern should not be left out in heavy rain because it can lead to rust, especially if it is made of metal. This is mentioned in the care guide for outdoor use of lanterns. [care-candles-lanterns]",
+        "has_key_fact": true,
+        "cites_right_page": true
+      },
+      {
+        "id": 39,
+        "question": "Is the metal part of a cake stand dishwasher safe?",
+        "answer": "No, the metal parts of a cake stand are not dishwasher safe. This information is from the [care-ceramics-glass] page.",
+        "has_key_fact": true,
+        "cites_right_page": true
+      },
+      {
+        "id": 40,
+        "question": "Why might my ceramic bowl crack?",
+        "answer": "Your ceramic bowl might crack if it is moved from a very hot to a very cold environment, as glass and ceramic items can crack due to sudden temperature changes. [care-ceramics-glass]",
+        "has_key_fact": true,
+        "cites_right_page": true
+      },
+      {
+        "id": 41,
+        "question": "What could happen to a gold trimmed cup in a microwave?",
+        "answer": "A gold-trimmed cup could spark in a microwave because the metal can cause sparks. This is specifically mentioned in the [care-ceramics-glass] page under the section for mugs and cups with gold or metallic trim.",
+        "has_key_fact": true,
+        "cites_right_page": true
+      },
+      {
+        "id": 42,
+        "question": "What do you charge to wrap three things together?",
+        "answer": "[gift-wrap-and-messages] For a bundle of up to 3 items, gift wrapping costs 4 pounds.",
+        "has_key_fact": true,
+        "cites_right_page": true
+      },
+      {
+        "id": 43,
+        "question": "Do I pay extra for a handwritten note?",
+        "answer": "No, you do not pay extra for a handwritten note. A handwritten message of up to 150 characters is free. [gift-wrap-and-messages]",
+        "has_key_fact": true,
+        "cites_right_page": true
+      },
+      {
+        "id": 44,
+        "question": "Can someone get cash back with a gift receipt?",
+        "answer": "The context does not mention gift receipts or cash back options. You may need to contact customer service for more information. [returns]",
+        "has_key_fact": false,
+        "cites_right_page": false
+      },
+      {
+        "id": 45,
+        "question": "How fast do you reply to emails?",
+        "answer": "I don't know how fast you reply to emails. Contact customer service for this information.",
+        "has_key_fact": false,
+        "cites_right_page": false
+      },
+      {
+        "id": 46,
+        "question": "On which day does the warehouse open again after Christmas?",
+        "answer": "The warehouse reopens on 3 January. [contact-hours]",
+        "has_key_fact": true,
+        "cites_right_page": true
+      },
+      {
+        "id": 47,
+        "question": "Latest day for an express order to arrive by Christmas?",
+        "answer": "The latest day for an express order to arrive by Christmas is 21 December, as express orders must be placed by 21 December for UK delivery before Christmas. [shipping-uk]",
+        "has_key_fact": true,
+        "cites_right_page": false
+      },
+      {
+        "id": 48,
+        "question": "Why do you hold on to order records after I leave?",
+        "answer": "We keep order records for 6 years because tax law requires it. [privacy-and-accounts] Accounts and privacy - Your data",
+        "has_key_fact": true,
+        "cites_right_page": true
+      },
+      {
+        "id": 49,
+        "question": "How will I know when a sold out mug is back?",
+        "answer": "You will know when a sold-out mug is back by signing up for a back-in-stock email on the product page. [stock-and-lead-times]",
+        "has_key_fact": true,
+        "cites_right_page": true
+      },
+      {
+        "id": 50,
+        "question": "When is the money taken for a pre-order?",
+        "answer": "[stock-and-lead-times] The money for a pre-order is taken at dispatch, like all orders.",
+        "has_key_fact": true,
+        "cites_right_page": true
+      }
+    ]
+  },
+  "tools": {
+    "accuracy": 0.875,
+    "n": 32,
+    "median_seconds": 0.6,
+    "rows": [
+      {
+        "role": "customer",
+        "question": "What if my parcel never turns up?",
+        "expected": "search_policy",
+        "chosen": "search_policy",
+        "correct": true,
+        "seconds": 1.0
+      },
+      {
+        "role": "customer",
+        "question": "Can you wrap it as a present and what does that cost?",
+        "expected": "search_policy",
+        "chosen": null,
+        "correct": false,
+        "seconds": 1.0
+      },
+      {
+        "role": "customer",
+        "question": "I need this in Spain by next week, how long is delivery?",
+        "expected": "search_policy",
+        "chosen": "search_policy",
+        "correct": true,
+        "seconds": 0.5
+      },
+      {
+        "role": "customer",
+        "question": "Will the painted plates survive the dishwasher?",
+        "expected": "search_policy",
+        "chosen": null,
+        "correct": false,
+        "seconds": 1.5
+      },
+      {
+        "role": "customer",
+        "question": "How do I close my account with you?",
+        "expected": "search_policy",
+        "chosen": null,
+        "correct": false,
+        "seconds": 0.5
+      },
+      {
+        "role": "customer",
+        "question": "Have you got any wooden photo frames?",
+        "expected": "find_products",
+        "chosen": "find_products",
+        "correct": true,
+        "seconds": 0.5
+      },
+      {
+        "role": "customer",
+        "question": "I'm looking for a red retrospot lunch bag, how much is it?",
+        "expected": "find_products",
+        "chosen": "find_products",
+        "correct": true,
+        "seconds": 0.5
+      },
+      {
+        "role": "customer",
+        "question": "Got any doormats?",
+        "expected": "find_products",
+        "chosen": "find_products",
+        "correct": true,
+        "seconds": 0.5
+      },
+      {
+        "role": "customer",
+        "question": "I'm buying the red retrospot lunch bag, what else do people take with it?",
+        "expected": "recommend_products",
+        "chosen": "recommend_products",
+        "correct": true,
+        "seconds": 0.5
+      },
+      {
+        "role": "customer",
+        "question": "What could I add to a jumbo storage bag purchase?",
+        "expected": "recommend_products",
+        "chosen": "recommend_products",
+        "correct": true,
+        "seconds": 0.5
+      },
+      {
+        "role": "customer",
+        "question": "Work out 17.5% of 1240",
+        "expected": "calculator",
+        "chosen": "calculator",
+        "correct": true,
+        "seconds": 0.6
+      },
+      {
+        "role": "customer",
+        "question": "24 candles at 1.65 plus 4.95 postage comes to how much?",
+        "expected": "calculator",
+        "chosen": "calculator",
+        "correct": true,
+        "seconds": 0.7
+      },
+      {
+        "role": "customer",
+        "question": "What was in order 489436?",
+        "expected": "order_lookup",
+        "chosen": "order_lookup",
+        "correct": true,
+        "seconds": 0.5
+      },
+      {
+        "role": "customer",
+        "question": "Can you pull up invoice 489437 for me?",
+        "expected": "order_lookup",
+        "chosen": "order_lookup",
+        "correct": true,
+        "seconds": 0.6
+      },
+      {
+        "role": "customer",
+        "question": "Order 489436 came with a cracked plate, I'd like 5.50 back please",
+        "expected": "request_refund",
+        "chosen": "request_refund",
+        "correct": true,
+        "seconds": 0.9
+      },
+      {
+        "role": "customer",
+        "question": "Please give me 12 pounds back for invoice 489437, two mugs never came",
+        "expected": "request_refund",
+        "chosen": "request_refund",
+        "correct": true,
+        "seconds": 1.0
+      },
+      {
+        "role": "customer",
+        "question": "Look online for when Mother's Day is next year",
+        "expected": "web_search",
+        "chosen": "web_search",
+        "correct": true,
+        "seconds": 0.6
+      },
+      {
+        "role": "customer",
+        "question": "Find out on the internet who invented the snow globe",
+        "expected": "web_search",
+        "chosen": "web_search",
+        "correct": true,
+        "seconds": 0.5
+      },
+      {
+        "role": "customer",
+        "question": "Good morning",
+        "expected": null,
+        "chosen": null,
+        "correct": true,
+        "seconds": 0.3
+      },
+      {
+        "role": "customer",
+        "question": "Great, bye for now",
+        "expected": null,
+        "chosen": null,
+        "correct": true,
+        "seconds": 0.5
+      },
+      {
+        "role": "staff",
+        "question": "Which month of 2011 had the highest sales?",
+        "expected": "sales_sql",
+        "chosen": "sales_sql",
+        "correct": true,
+        "seconds": 2.2
+      },
+      {
+        "role": "staff",
+        "question": "How many different customers bought from Germany?",
+        "expected": "sales_sql",
+        "chosen": "sales_sql",
+        "correct": true,
+        "seconds": 0.8
+      },
+      {
+        "role": "staff",
+        "question": "Which product was returned the most?",
+        "expected": "sales_sql",
+        "chosen": "sales_sql",
+        "correct": true,
+        "seconds": 1.3
+      },
+      {
+        "role": "staff",
+        "question": "What is the average order value in 2011?",
+        "expected": "sales_sql",
+        "chosen": "sales_sql",
+        "correct": true,
+        "seconds": 0.9
+      },
+      {
+        "role": "staff",
+        "question": "Will customer 14911 come back soon?",
+        "expected": "customer_insights",
+        "chosen": "customer_insights",
+        "correct": true,
+        "seconds": 0.6
+      },
+      {
+        "role": "staff",
+        "question": "Give me a summary of customer 12748 and their churn risk",
+        "expected": "customer_insights",
+        "chosen": "customer_insights",
+        "correct": true,
+        "seconds": 0.6
+      },
+      {
+        "role": "staff",
+        "question": "Did this buyer like it? 'Arrived late and the paint was peeling, would not buy again'",
+        "expected": "analyse_review",
+        "chosen": "analyse_review",
+        "correct": true,
+        "seconds": 1.0
+      },
+      {
+        "role": "staff",
+        "question": "Give this review a title: 'Sturdy bag, holds all my shopping and washes well'",
+        "expected": "analyse_review",
+        "chosen": "analyse_review",
+        "correct": true,
+        "seconds": 0.7
+      },
+      {
+        "role": "staff",
+        "question": "Draft a query an analyst can use to list customers with no order in the last 6 months",
+        "expected": "sql_code_helper",
+        "chosen": "sql_code_helper",
+        "correct": true,
+        "seconds": 0.8
+      },
+      {
+        "role": "staff",
+        "question": "What are our rules on trade returns?",
+        "expected": "search_policy",
+        "chosen": "search_policy",
+        "correct": true,
+        "seconds": 0.5
+      },
+      {
+        "role": "staff",
+        "question": "What is (1899.50 - 240) divided by 12?",
+        "expected": "calculator",
+        "chosen": "calculator",
+        "correct": true,
+        "seconds": 0.8
+      },
+      {
+        "role": "staff",
+        "question": "What do people usually buy together with the jumbo bag red retrospot?",
+        "expected": "recommend_products",
+        "chosen": "find_products",
+        "correct": false,
+        "seconds": 0.6
+      }
+    ]
+  }
+}

@@ -6,7 +6,7 @@ from datetime import date
 import pytest
 from langchain_core.messages import AIMessage, HumanMessage
 
-from src.common.paths import DB_PATH, MODELS
+from src.common.paths import DB_PATH, MODELS, ROOT
 from src.shoppilot import facts, rag, studio
 from src.shoppilot.llm import ScriptedChatModel
 from src.shoppilot.product_graph import check_cypher
@@ -206,3 +206,20 @@ def test_searching_the_same_pages_twice_gives_no_duplicates():
         pytest.skip(f"embedding model not available: {type(e).__name__}")
     ids = [d.metadata["id"] for d in rag.VectorSearch(chunks).search("How long do I have to return something?", 3)]
     assert len(ids) == len(set(ids)) == 3
+
+
+def test_the_unseen_questions_are_the_ones_that_were_scored_and_can_be_answered():
+    """The reports carry a fingerprint of the question file, so questions cannot be edited after the score is known."""
+    import hashlib
+    folder = ROOT / "3-shoppilot"
+    pages = {p.stem: " ".join(p.read_text(encoding="utf-8").lower().split()) for p in (folder / "knowledge").glob("*.md")}
+    scored = {}
+    for name, rep in (("unseen_questions", "unseen_eval"), ("chat_practice", "chat_practice_eval"), ("chat_unseen", "chat_eval")):
+        raw = (folder / f"{name}.json").read_bytes()
+        assert json.loads((folder / "reports" / f"{rep}.json").read_text(encoding="utf-8"))["questions_sha256"] == hashlib.sha256(raw).hexdigest(), name
+        scored[name] = json.loads(raw)
+    for q in scored["unseen_questions"]["policy"]:
+        assert all(w in pages[q["doc"]] for w in q["must_contain"]), q["question"]
+    for name in ("chat_practice", "chat_unseen"):
+        for q in scored[name]["on_the_pages"]:
+            assert any(w in pages[q["doc"]] for w in q["any_of"]), q["question"]

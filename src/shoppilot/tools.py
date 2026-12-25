@@ -44,7 +44,8 @@ def search_policy(question: str) -> str:
     """Search the shop's help pages (returns, delivery, payment, wholesale, care guides, privacy)."""
     from src.shoppilot.rag import default_searcher
     docs = default_searcher().search(question, 3)
-    return "\n\n".join(f"[{d.metadata['doc']}] {d.page_content}" for d in docs)
+    pages = "\n\n".join(f"[{d.metadata['doc']}] {d.page_content}" for d in docs)
+    return f"{pages}\n\n(Answer only from these pages. If they do not say, tell the customer the help pages do not cover it. Never guess.)"
 
 
 class ProductQuery(BaseModel):

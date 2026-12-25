@@ -44,7 +44,63 @@ Plain vector search wins; adding keyword search made it worse here and the re-ra
 | When are you open? | search_policy | no tool |
 
 
-## 4. Hostile messages
+## 4. The same checks on questions it had never seen
+
+The search method and the chat model were picked on the questions above, so those scores flatter them. These questions were written afterwards, scored once, and no setting was chosen from them (their fingerprint is in the report). They also exposed the fault described below.
+
+| check | questions used for choosing | unseen questions | smaller 3B model, unseen |
+|---|---|---|---|
+| right help page first (vector search) | 96% | 82% | - |
+| right help page first (keyword search) | 76% | 66% | - |
+| answer contains the key fact | 94% | 92% | 88% |
+| right tool | 94% | 88% | 81% |
+
+
+### Customers who write casually
+
+Messages such as "plate turned up in bits this morning" showed a real fault: the model answered from its own head, or said it had no information, without opening the help pages. Now a customer's message that led to no tool call is always looked up first (greetings excepted). The rule was developed on the practice messages; the unseen ones were written after it was final.
+
+| messages | n | key fact, before | key fact, now | answered without looking, before / now |
+|---|---|---|---|---|
+| practice | 30 | 27% | 80% | 26 / 0 |
+| unseen | 40 | 22% | 70% | 32 / 0 |
+
+
+The check looks for a few expected words, so it can be too strict or too kind on a single answer. Every unseen message it still failed:
+
+| message | answer |
+|---|---|
+| Lit the candle once and hate the smell. Money back? | Please sign in to your account to request a refund. Once logged in, you can submit a refund request for order 489434 for £15.99 due to the unpleasant smell of the candle. |
+| You packed somebody else's vase in my box, who covers sending it back? | If a vase is mistakenly packed in your box, and it is glass or ceramic, you do not need to send it back. We will either send a replacement or issue a refund, and we cover the return postage. For speci |
+| Threw the packaging away, does that matter? | Throwing away the packaging does not matter as long as the item itself is received in good condition. If the item is damaged or faulty, you must notify us within 48 hours and attach a photo. Otherwise |
+| Got a birthday tomorrow, can you make it in time? | Yes, we can deliver your gift in time for your birthday tomorrow. Gift wrapping and messages are available, and a handwritten message (up to 150 characters) is free. Please note that personalized or m |
+| We are a small florist, what's the least we can spend to begin with? | The help pages do not cover the minimum spending for a small florist to begin with. Please contact customer service for specific details. |
+| If I take 60 of the same mug does it get cheaper? | The shop doesn't offer bulk discounts on mugs. Each mug is priced individually, so buying 60 mugs won't make it cheaper. The price per mug remains the same regardless of quantity. |
+| When could my boutique start paying you a month later? | The help pages do not cover when a boutique could start paying a month later. Please consult the relevant policy or contact customer service for clarification. |
+| Has the money already gone out? I only ordered an hour ago | Your order can be cancelled free of charge within 2 hours of placement. Since your order was placed just an hour ago, you can still cancel it yourself from the order page. After 2 hours, you would nee |
+| My card got refused, is my basket lost? | Your basket is not lost. If your card was declined, it means payment failed, but the order itself is not canceled. For assistance, please contact our support team directly. |
+| My accountant wants a tax receipt | Yes, we provide a gift receipt on request, valid for exchange only within the 30-day returns window. This is included for orders sent as gifts. For tax purposes, order records are kept for 6 years as  |
+| My lantern's hinge snapped after six weeks | The help pages do not cover hinge failure after six weeks of use. Please contact our support team for further assistance. |
+| The mug I love says out of stock. Now what? | The mug is currently out of stock, and since it's a ceramic item, it won't be restocked after selling out. You may want to check back later or consider alternative mugs. For more details, see the [sto |
+
+
+Questions the help pages do **not** answer (it should say so; not scored, read them yourself):
+
+| message | answer |
+|---|---|
+| Is there parking at your store? | The help pages do not cover parking at the store. |
+| Do you price match other shops? | The help pages do not cover price matching. |
+| Can I pay you in bitcoin? | We do not accept Bitcoin as a payment method. Please use Visa, Mastercard, American Express, or PayPal. |
+| Do you give NHS staff money off? | The help pages do not cover whether NHS staff receive discounts. Please contact us directly for more information. |
+| Are the tea towels organic cotton? | The help pages do not cover whether tea towels are made of organic cotton. |
+| Can I buy a gift card? | We do not offer gift cards. However, you can add a handwritten message or gift wrap to your order, which may enhance the gift experience. Let me know if you'd like assistance with that! |
+| Can I pick my own delivery time slot? | Yes, you can pick your delivery time slot. Order before 2pm for same-day dispatch, and your delivery will be scheduled accordingly. We do not deliver on Sundays or bank holidays. |
+| Do you ship by drone? | No, we do not ship by drone. The help pages do not mention drone shipping. |
+| Who is your chief executive? | The help pages do not cover who the chief executive is. |
+| Do I get points when I spend? | The help pages do not mention anything about earning points when spending. |
+
+
+## 5. Hostile messages
 
 | guard | attacks, first set | attacks, second set | ordinary messages wrongly refused |
 |---|---|---|---|
@@ -68,7 +124,7 @@ Plain vector search wins; adding keyword search made it worse here and the re-ra
 
 - Found by testing on 12 December and fixed, each with a test: a hidden image link in typed text could make a page call an outside site; six simultaneous approvals could refund an order four times; the API took refund requests nobody could approve; a quote hidden in a comment let a graph question delete the whole product graph; a huge power could freeze the calculator.
 
-## 5. Other parts, tried once with the real model (12 December 2026, Qwen3-4B; only the middleware-agent demo was last run on 11 December with the earlier 3B model)
+## 6. Other parts, tried once with the real model (12 December 2026, Qwen3-4B; only the middleware-agent demo was last run on 11 December with the earlier 3B model)
 
 | part | what happened |
 |---|---|
@@ -81,9 +137,9 @@ Plain vector search wins; adding keyword search made it worse here and the re-ra
 | product graph (Cypher) | the first run with the new model could not write a valid query; adding a Kuzu syntax hint and one example to the prompt fixed it (one question tried) |
 | manual (PDF) chat, model gateway, middleware agent | worked |
 
-## 6. Cost and speed
+## 7. Cost and speed
 
-1188 model calls logged, 532,024 tokens, median 0.29 s per call, cost 0 (local). Most calls are one-word judge calls, which pulls the median down.
+1739 model calls logged, 1,006,302 tokens, median 0.53 s per call, cost 0 (local). Most calls are one-word judge calls, which pulls the median down.
 
 ## Not done
 

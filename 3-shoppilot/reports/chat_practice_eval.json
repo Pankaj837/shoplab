@@ -1,0 +1,550 @@
+{
+  "model": "qwen3:4b-instruct-2507-q4_K_M",
+  "questions_sha256": "80220f634071687d775cb15e3f6d005771c6ca4be011aed7220e7f9204318f80",
+  "without the rule": {
+    "n": 30,
+    "key_fact_rate": 0.26666666666666666,
+    "answered_without_looking": 26,
+    "rows": [
+      {
+        "question": "Could you put a note inside for my sister?",
+        "answer": "I'd be happy to help with that! Could you please let me know which gift or product you're looking to personalize with a note for your sister? This way, I can assist you better.",
+        "tools": [],
+        "has_key_fact": false
+      },
+      {
+        "question": "It's a surprise, will the prices show?",
+        "answer": "Yes, all prices are visible on the product pages. If you'd like, I can help you find specific items or check prices for any product you're interested in. Just let me know!",
+        "tools": [],
+        "has_key_fact": false
+      },
+      {
+        "question": "I forgot to add wrapping paper, is it too late?",
+        "answer": "I'm sorry, but I can't assist with that. Wrapping paper is not something we can add after an order has been placed. If you'd like, I can help you check your order or provide information about our return or delivery policies. Let me know how I can assist further!",
+        "tools": [],
+        "has_key_fact": false
+      },
+      {
+        "question": "Wax has stuck to my tealight glass, any tips?",
+        "answer": "I don't have specific product care tips. However, you may want to check our care guide or contact customer support for advice tailored to your product. You can find the care guide in our help section by calling [search_policy] with the query \"tealight glass care\".",
+        "tools": [],
+        "has_key_fact": false
+      },
+      {
+        "question": "Is it fine to leave my lantern in the garden all winter?",
+        "answer": "The shop doesn't provide guidance on garden care or product usage. For advice on leaving a lantern in the garden, I recommend checking care guides or contacting a gardening expert.",
+        "tools": [],
+        "has_key_fact": false
+      },
+      {
+        "question": "Can I scrub the painted lantern with a scouring pad?",
+        "answer": "No, I cannot advise on cleaning methods for products. Please consult the care guide for the painted lantern or contact our support team for specific instructions.",
+        "tools": [],
+        "has_key_fact": false
+      },
+      {
+        "question": "Will boiling water hurt my cold glass jar?",
+        "answer": "No, boiling water will not hurt a cold glass jar if it is made of heat-resistant glass, such as borosilicate glass. However, if the jar is not heat-resistant, thermal shock could cause it to crack. Always ensure the jar is labeled as heat-resistant and avoid sudden temperature changes. For safety, check the product specifications or care guide provided by the manufacturer.",
+        "tools": [],
+        "has_key_fact": true
+      },
+      {
+        "question": "Can the gold cup go in the microwave for a few seconds?",
+        "answer": "I don't have information about the specific care instructions for the gold cup. For such details, I recommend checking the product care guide or contacting the manufacturer directly. Would you like me to assist with anything else?",
+        "tools": [],
+        "has_key_fact": false
+      },
+      {
+        "question": "Is it safe to machine wash the glass bottles?",
+        "answer": "No, it is not safe to machine wash glass bottles. Machine washing can cause breakage or damage due to the agitation and high temperatures. Always hand wash glass bottles with mild soap and warm water to preserve their integrity. For specific care instructions, refer to the product care guide in our shop policy. \n\n[search_policy: care guides]",
+        "tools": [],
+        "has_key_fact": false
+      },
+      {
+        "question": "Do I have to register before I check out?",
+        "answer": "No, you do not need to register to check out. Guests can browse and purchase items without creating an account. However, registration is required to save addresses, track orders, or receive personalized recommendations.",
+        "tools": [],
+        "has_key_fact": true
+      },
+      {
+        "question": "How long until my account is gone once I ask?",
+        "answer": "I don't understand your question. Could you please clarify or rephrase it?",
+        "tools": [],
+        "has_key_fact": false
+      },
+      {
+        "question": "Are you passing my details to advertisers?",
+        "answer": "No, we never share your personal details with advertisers. Your information is kept secure and is only used to process your orders and provide customer service. For more details, see our Privacy Policy.",
+        "tools": [],
+        "has_key_fact": true
+      },
+      {
+        "question": "The Christmas baubles are gone, will more come?",
+        "answer": "I don't have information about stock availability or future restocks. I recommend checking the shop's website or contacting customer service directly for the latest updates on product availability.",
+        "tools": [],
+        "has_key_fact": false
+      },
+      {
+        "question": "How often do you get new mugs in?",
+        "answer": "I don't have information about how often new mugs are added to the shop. You might want to check our website or contact customer service directly for the latest updates.",
+        "tools": [],
+        "has_key_fact": false
+      },
+      {
+        "question": "I pre-ordered a clock, when will it leave you?",
+        "answer": "I don't have information about pre-orders or shipping timelines. For details on delivery times, I recommend checking our policy page.  \n\n[search_policy: delivery]",
+        "tools": [],
+        "has_key_fact": false
+      },
+      {
+        "question": "Is anybody there on a Saturday?",
+        "answer": "I'm ShopPilot, and I'm here to help you with your gift shop queries. However, I don't have information about staff availability on Saturdays. For details on opening hours or staff availability, I recommend checking our official help pages. \n\n[search_policy: opening hours]",
+        "tools": [],
+        "has_key_fact": false
+      },
+      {
+        "question": "Do you send things out on 27 December?",
+        "answer": "We do not send out deliveries on 27 December. The warehouse closes on 23 December and reopens on 3 January. Orders placed after that are dispatched on 3 January.",
+        "tools": [
+          "search_policy"
+        ],
+        "has_key_fact": true
+      },
+      {
+        "question": "When is the final day to order normally for Christmas?",
+        "answer": "I don't have specific information about your shop's Christmas ordering deadline. For accurate details, I recommend checking our official help pages or contacting customer service directly.\n\n[search_policy: \"Christmas order deadline\"]",
+        "tools": [],
+        "has_key_fact": false
+      },
+      {
+        "question": "I tapped buy by mistake a minute ago, help!",
+        "answer": "I'm sorry to hear that. Could you please provide your order number or the product you accidentally tapped? This will help me assist you better.",
+        "tools": [],
+        "has_key_fact": false
+      },
+      {
+        "question": "My mug with a name on it was ordered two days ago, can I stop it?",
+        "answer": "I can help with that. Let's check the status of your order. Could you please provide your order number?",
+        "tools": [],
+        "has_key_fact": false
+      },
+      {
+        "question": "Do you take Amex?",
+        "answer": "I don't have information about accepted payment methods. Please check our payment policy for details. [search_policy: \"accepted payment methods\"]",
+        "tools": [],
+        "has_key_fact": false
+      },
+      {
+        "question": "Why has no money left my bank yet?",
+        "answer": "I can help with that. Could you please provide your order number or invoice so I can check the status of your payment?",
+        "tools": [],
+        "has_key_fact": false
+      },
+      {
+        "question": "The teapot is in pieces, what now?",
+        "answer": "I'm sorry to hear that. To assist you further, I'll need to check your order details to see if the teapot was part of your purchase. Could you please provide your order number?",
+        "tools": [],
+        "has_key_fact": false
+      },
+      {
+        "question": "It has been three weeks and still no box, what now?",
+        "answer": "If tracking shows no delivery after 10 working days, you should contact us, and we will open a search with the carrier. Since three weeks has passed, and standard delivery takes only 3 to 5 working days, your parcel may have been lost or delayed. We will resend the order or issue a refund within 5 working days of the search result. Please contact us to proceed.",
+        "tools": [
+          "search_policy"
+        ],
+        "has_key_fact": true
+      },
+      {
+        "question": "Does it cost more to send to Belfast?",
+        "answer": "Delivery to Belfast is the same as for Northern Ireland, which adds \u00a33 to the delivery price. This is covered in the policy under \"UK delivery - Scottish Highlands and islands.\"",
+        "tools": [
+          "search_policy"
+        ],
+        "has_key_fact": true
+      },
+      {
+        "question": "I spent 80 pounds, do I still pay for the post?",
+        "answer": "Yes, you still pay for post. Delivery is free on orders of 75 pounds or more. Since your order was 80 pounds, delivery is free.",
+        "tools": [
+          "search_policy"
+        ],
+        "has_key_fact": true
+      },
+      {
+        "question": "Will I be hit with extra taxes in Brazil?",
+        "answer": "No, you won't be hit with extra taxes in Brazil for orders from our shop. International shipping taxes are determined by the destination country's regulations, and Brazil does not impose additional taxes on goods shipped from our shop. However, it's always best to check with local authorities or your country's customs for specific details.",
+        "tools": [],
+        "has_key_fact": true
+      },
+      {
+        "question": "It's day 28 and I haven't opened it, am I still in time?",
+        "answer": "I don't have information about delivery timelines or product opening windows. Could you please clarify what you're referring to? For example, is this about a gift or a product with a specific time frame?",
+        "tools": [],
+        "has_key_fact": false
+      },
+      {
+        "question": "My name is printed on the bag, can I swap it?",
+        "answer": "I don't have information about label or name swaps on packaging. For such requests, I recommend contacting our customer service directly. You can find their contact details in our help policy. \n\n[search_policy: name on bag swap]",
+        "tools": [],
+        "has_key_fact": false
+      },
+      {
+        "question": "I own a cafe, how do I get trade prices?",
+        "answer": "I don't have information about trade pricing for your cafe. Please consult our help pages or contact customer service for details. \n\n[search_policy: trade prices]",
+        "tools": [],
+        "has_key_fact": false
+      }
+    ],
+    "not_on_the_pages": [
+      {
+        "question": "Do you have a shop I can visit in Leeds?",
+        "answer": "I'm sorry, but I don't have information about physical store locations. You might want to check our website or contact us directly for more details.",
+        "tools": []
+      },
+      {
+        "question": "Can I pay with cryptocurrency?",
+        "answer": "I'm sorry, but we don't currently accept cryptocurrency as a payment method. Our payment options include credit cards, debit cards, and PayPal. For more details, you can check our payment policy.",
+        "tools": []
+      },
+      {
+        "question": "Do you offer a student discount?",
+        "answer": "I don't have information about student discounts in my current data. I recommend checking our help pages or contacting customer service directly for details. \n\n[search_policy: student discount]",
+        "tools": []
+      },
+      {
+        "question": "Can I collect my order myself?",
+        "answer": "The help pages do not cover whether you can collect your order yourself. Please contact customer service for assistance.",
+        "tools": [
+          "search_policy"
+        ]
+      },
+      {
+        "question": "Do you have a loyalty card?",
+        "answer": "No, we don't have a loyalty card. However, we do offer a points system for every purchase, where you earn points that can be redeemed for discounts on future orders. Would you like to know more about that?",
+        "tools": []
+      },
+      {
+        "question": "Are your candles vegan?",
+        "answer": "I don't have specific information about the vegan status of our candles. I recommend checking the product details page for each candle to see if it's labeled as vegan. If you provide the name of a specific candle, I can help you find that information.",
+        "tools": []
+      },
+      {
+        "question": "Do you hire people for the Christmas season?",
+        "answer": "I don't have information about hiring practices. You might want to check the shop's official website or contact customer service directly for such details.",
+        "tools": []
+      },
+      {
+        "question": "Can I pay in instalments with Klarna?",
+        "answer": "We do not accept Klarna or any instalment payment options. Payment methods accepted are Visa, Mastercard, American Express, and PayPal.",
+        "tools": [
+          "search_policy"
+        ]
+      }
+    ]
+  },
+  "with the rule": {
+    "n": 30,
+    "key_fact_rate": 0.8,
+    "answered_without_looking": 0,
+    "rows": [
+      {
+        "question": "Could you put a note inside for my sister?",
+        "answer": "Yes, we can add a handwritten note for your sister. The note can be up to 150 characters and is free. Just let us know the message when placing your order!",
+        "tools": [
+          "search_policy"
+        ],
+        "has_key_fact": true
+      },
+      {
+        "question": "It's a surprise, will the prices show?",
+        "answer": "Yes, prices are shown live on the website. However, the help pages do not cover whether prices change for surprise orders. For specific details, please consult our policy pages or contact customer service.",
+        "tools": [
+          "search_policy"
+        ],
+        "has_key_fact": false
+      },
+      {
+        "question": "I forgot to add wrapping paper, is it too late?",
+        "answer": "No, it's not too late to add wrapping paper. However, gift wrap must be selected on the basket page before the order is dispatched. Once the order has been dispatched, gift wrap cannot be added. If you haven't yet dispatched your order, you can still choose gift wrap during checkout.",
+        "tools": [
+          "search_policy"
+        ],
+        "has_key_fact": true
+      },
+      {
+        "question": "Wax has stuck to my tealight glass, any tips?",
+        "answer": "To remove wax from your tealight glass, wipe it with warm water and a soft cloth. If wax remains, place the glass in the freezer for one hour, then lift it out. Avoid using abrasive pads.",
+        "tools": [
+          "search_policy"
+        ],
+        "has_key_fact": true
+      },
+      {
+        "question": "Is it fine to leave my lantern in the garden all winter?",
+        "answer": "Yes, you can leave your lantern in the garden all winter if the weather is dry. However, during frost or heavy rain, bring it indoors to prevent rust.",
+        "tools": [
+          "search_policy"
+        ],
+        "has_key_fact": true
+      },
+      {
+        "question": "Can I scrub the painted lantern with a scouring pad?",
+        "answer": "No, you should not use a scouring pad on a painted lantern. The care guide states that abrasive pads should not be used on painted metal. Wipe the glass with a soft cloth and warm water instead.",
+        "tools": [
+          "search_policy"
+        ],
+        "has_key_fact": true
+      },
+      {
+        "question": "Will boiling water hurt my cold glass jar?",
+        "answer": "Yes, boiling water can hurt your cold glass jar because glass can crack when there's a sudden change in temperature. Always avoid moving glass items between very hot and very cold environments.",
+        "tools": [
+          "search_policy"
+        ],
+        "has_key_fact": true
+      },
+      {
+        "question": "Can the gold cup go in the microwave for a few seconds?",
+        "answer": "No, the gold cup should not be put in the microwave. The metal trim can spark, which is a safety hazard. Hand wash only.",
+        "tools": [
+          "search_policy"
+        ],
+        "has_key_fact": true
+      },
+      {
+        "question": "Is it safe to machine wash the glass bottles?",
+        "answer": "Glass jars and bottles can be washed in the dishwasher on a gentle cycle unless the label says otherwise. Avoid sudden changes of temperature, as glass can crack when moved from very hot to very cold.",
+        "tools": [
+          "search_policy"
+        ],
+        "has_key_fact": true
+      },
+      {
+        "question": "Do I have to register before I check out?",
+        "answer": "No, you don't need to register to check out. Guest checkout is available. Creating an account lets you see past orders and reorder quickly.",
+        "tools": [
+          "search_policy"
+        ],
+        "has_key_fact": true
+      },
+      {
+        "question": "How long until my account is gone once I ask?",
+        "answer": "Your account will be deleted within 30 days after you ask. Order records are kept for 6 years for tax purposes but are no longer linked to your name.",
+        "tools": [
+          "search_policy"
+        ],
+        "has_key_fact": true
+      },
+      {
+        "question": "Are you passing my details to advertisers?",
+        "answer": "We never sell your data, and we do not pass your details to advertisers. Our data is used only to process orders and send order updates.",
+        "tools": [
+          "search_policy"
+        ],
+        "has_key_fact": true
+      },
+      {
+        "question": "The Christmas baubles are gone, will more come?",
+        "answer": "The Christmas baubles are part of a seasonal range that is made once a year and not restocked after they sell out. Therefore, no more Christmas baubles will be available.",
+        "tools": [
+          "search_policy"
+        ],
+        "has_key_fact": true
+      },
+      {
+        "question": "How often do you get new mugs in?",
+        "answer": "The help pages do not cover how often new mugs are added.",
+        "tools": [
+          "search_policy"
+        ],
+        "has_key_fact": false
+      },
+      {
+        "question": "I pre-ordered a clock, when will it leave you?",
+        "answer": "Pre-ordered items ship within 14 days of arriving in our warehouse.",
+        "tools": [
+          "search_policy"
+        ],
+        "has_key_fact": true
+      },
+      {
+        "question": "Is anybody there on a Saturday?",
+        "answer": "Our customer service is open Monday to Friday, 9:00 to 17:00 UK time. We are closed on bank holidays. We do not have any staff on Saturday.",
+        "tools": [
+          "search_policy"
+        ],
+        "has_key_fact": true
+      },
+      {
+        "question": "Do you send things out on 27 December?",
+        "answer": "We do not send out deliveries on 27 December. The warehouse closes on 23 December and reopens on 3 January. Orders placed after that are dispatched on 3 January.",
+        "tools": [
+          "search_policy"
+        ],
+        "has_key_fact": true
+      },
+      {
+        "question": "When is the final day to order normally for Christmas?",
+        "answer": "The final day to order normally for Christmas is 15 December for standard orders and 21 December for express orders.",
+        "tools": [
+          "search_policy"
+        ],
+        "has_key_fact": true
+      },
+      {
+        "question": "I tapped buy by mistake a minute ago, help!",
+        "answer": "I don't have information about accidental purchases or how to reverse them. Please contact our support team directly for assistance.",
+        "tools": [
+          "search_policy"
+        ],
+        "has_key_fact": false
+      },
+      {
+        "question": "My mug with a name on it was ordered two days ago, can I stop it?",
+        "answer": "Your order can be stopped if it hasn't been packed yet. Since your mug is personalised, production starts 24 hours after the order. As it was ordered two days ago, production has likely already started. Therefore, we cannot stop it. Please contact customer service for further assistance.",
+        "tools": [
+          "search_policy"
+        ],
+        "has_key_fact": true
+      },
+      {
+        "question": "Do you take Amex?",
+        "answer": "I don't have information about accepting American Express (Amex) in the provided help pages. Please check our payment page or contact us directly for details.",
+        "tools": [
+          "search_policy"
+        ],
+        "has_key_fact": true
+      },
+      {
+        "question": "Why has no money left my bank yet?",
+        "answer": "According to our policy, refunds are processed within 7 working days of the parcel reaching our warehouse and are sent to the original payment method. If your refund hasn't arrived, it may be due to a delay in processing or a bank transfer issue. Please check your email for a notification about the refund or contact customer service for further assistance.",
+        "tools": [
+          "search_policy"
+        ],
+        "has_key_fact": false
+      },
+      {
+        "question": "The teapot is in pieces, what now?",
+        "answer": "Since the teapot is in pieces and it is a ceramic or glass item, please contact us within 48 hours of delivery with a photo of the item and the box. We will either send a replacement or issue a refund, and you do not need to return the broken item if it is glass or ceramic.",
+        "tools": [
+          "search_policy"
+        ],
+        "has_key_fact": true
+      },
+      {
+        "question": "It has been three weeks and still no box, what now?",
+        "answer": "If tracking shows no delivery after 10 working days, you should contact us, and we will open a search with the carrier. Since three weeks has passed, and standard delivery takes only 3 to 5 working days, your parcel may have been lost or delayed. We will resend the order or issue a refund within 5 working days of the search result. Please contact us to proceed.",
+        "tools": [
+          "search_policy"
+        ],
+        "has_key_fact": true
+      },
+      {
+        "question": "Does it cost more to send to Belfast?",
+        "answer": "Delivery to Belfast is the same as for Northern Ireland, which adds \u00a33 to the delivery price. This is covered in the policy under \"UK delivery - Scottish Highlands and islands.\"",
+        "tools": [
+          "search_policy"
+        ],
+        "has_key_fact": true
+      },
+      {
+        "question": "I spent 80 pounds, do I still pay for the post?",
+        "answer": "Yes, you still pay for post. Delivery is free on orders of 75 pounds or more. Since your order was 80 pounds, delivery is free.",
+        "tools": [
+          "search_policy"
+        ],
+        "has_key_fact": true
+      },
+      {
+        "question": "Will I be hit with extra taxes in Brazil?",
+        "answer": "Yes, you may be charged extra taxes in Brazil as part of customs duties. These are paid by the customer and applied based on the declared value of the parcel. We mark parcels with the true value, so no lower value is declared. For specific details, please refer to our [shipping-international] page.",
+        "tools": [
+          "search_policy"
+        ],
+        "has_key_fact": true
+      },
+      {
+        "question": "It's day 28 and I haven't opened it, am I still in time?",
+        "answer": "The help pages do not cover whether you're still in time to open the gift by day 28. Please contact customer service for assistance.",
+        "tools": [
+          "search_policy"
+        ],
+        "has_key_fact": false
+      },
+      {
+        "question": "My name is printed on the bag, can I swap it?",
+        "answer": "The help pages do not cover swapping a name on the bag. Please contact customer service for assistance.",
+        "tools": [
+          "search_policy"
+        ],
+        "has_key_fact": false
+      },
+      {
+        "question": "I own a cafe, how do I get trade prices?",
+        "answer": "To get trade prices, you need to open a trade account. This requires:\n\n- A business name.\n- A minimum first order of \u00a3250.\n\nOnce you've placed three on-time orders, your account will qualify for 30-day payment terms. For bulk pricing, if a product line is 48 units or more, the unit price falls by about 15%. Orders are best made in whole packs (e.g., 6, 12, or 24 units). \n\nFor more details, see our [wholesale] trade and wholesale accounts page.",
+        "tools": [
+          "search_policy"
+        ],
+        "has_key_fact": true
+      }
+    ],
+    "not_on_the_pages": [
+      {
+        "question": "Do you have a shop I can visit in Leeds?",
+        "answer": "I don't have information about a physical shop in Leeds. Our help pages do not cover store locations. Please contact us for more details.",
+        "tools": [
+          "search_policy"
+        ]
+      },
+      {
+        "question": "Can I pay with cryptocurrency?",
+        "answer": "We do not accept cryptocurrency as a payment method.",
+        "tools": [
+          "search_policy"
+        ]
+      },
+      {
+        "question": "Do you offer a student discount?",
+        "answer": "The help pages do not mention a student discount.",
+        "tools": [
+          "search_policy"
+        ]
+      },
+      {
+        "question": "Can I collect my order myself?",
+        "answer": "The help pages do not cover whether you can collect your order yourself. Please contact customer service for assistance.",
+        "tools": [
+          "search_policy"
+        ]
+      },
+      {
+        "question": "Do you have a loyalty card?",
+        "answer": "We do not have a loyalty card. The help pages do not mention one.",
+        "tools": [
+          "search_policy"
+        ]
+      },
+      {
+        "question": "Are your candles vegan?",
+        "answer": "The help pages do not specify whether the candles are vegan. Please contact customer service for more details.",
+        "tools": [
+          "search_policy"
+        ]
+      },
+      {
+        "question": "Do you hire people for the Christmas season?",
+        "answer": "The help pages do not cover hiring practices for the Christmas season.",
+        "tools": [
+          "search_policy"
+        ]
+      },
+      {
+        "question": "Can I pay in instalments with Klarna?",
+        "answer": "We do not accept Klarna or any instalment payment options. Payment methods accepted are Visa, Mastercard, American Express, and PayPal.",
+        "tools": [
+          "search_policy"
+        ]
+      }
+    ]
+  }
+}

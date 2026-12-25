@@ -55,6 +55,30 @@
       "test cases": 50
     },
     {
+      "task": "unseen questions: right page first",
+      "measured": "82.0%",
+      "95% range": "69.2% to 90.2%",
+      "test cases": 50
+    },
+    {
+      "task": "unseen questions: right tool",
+      "measured": "87.5%",
+      "95% range": "71.9% to 95.0%",
+      "test cases": 32
+    },
+    {
+      "task": "unseen questions: answer holds the key fact",
+      "measured": "92.0%",
+      "95% range": "81.2% to 96.8%",
+      "test cases": 50
+    },
+    {
+      "task": "unseen casual messages: answer holds the key fact",
+      "measured": "70.0%",
+      "95% range": "54.6% to 81.9%",
+      "test cases": 40
+    },
+    {
       "task": "spend: average error, ours minus 'same as last 90 days'",
       "measured": "GBP -39",
       "95% range": "GBP -90 to +8",
