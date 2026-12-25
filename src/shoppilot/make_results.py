@@ -36,6 +36,8 @@ def main():
         "## 1. Finding the right help page", "", f"{rag['questions']} questions, {rag['chunks']} chunks.", "", table(search), "",
         "Plain vector search wins; adding keyword search made it worse here and the re-ranker only costs time. The agent uses vector search.", "",
         "## 2. Answers", "",
+        "- Answered by the fixed search-then-answer chain (`rag.answer`: vector search, then the model), not the agent. "
+        "The agent's own answers are scored on casual messages in section 4.",
         f"- Contains the key fact: **{ans['key_fact_rate']:.0%}** of {ans['n']} questions. Cites the right page: {ans['cites_right_page_rate']:.0%}.",
         "- The check is strict: the answer must use the expected words, so a right answer worded differently counts as a miss. "
         "All the misses, so you can judge them:", "",
@@ -50,7 +52,7 @@ def main():
         table([{"check": name, "questions used for choosing": f"{a:.0%}", "unseen questions": f"{b:.0%}", "smaller 3B model, unseen": c} for name, a, b, c in (
             ("right help page first (vector search)", rag["results"]["vector (Chroma)"]["hit@1"], unseen["search"]["vector (Chroma)"]["hit@1"], "-"),
             ("right help page first (keyword search)", rag["results"]["keyword (BM25)"]["hit@1"], unseen["search"]["keyword (BM25)"]["hit@1"], "-"),
-            ("answer contains the key fact", ans["key_fact_rate"], unseen["answers"]["key_fact_rate"], f"{small['answers']['key_fact_rate']:.0%}"),
+            ("answer contains the key fact (search-then-answer chain)", ans["key_fact_rate"], unseen["answers"]["key_fact_rate"], f"{small['answers']['key_fact_rate']:.0%}"),
             ("right tool", tools["accuracy"], unseen["tools"]["accuracy"], f"{small['tools']['accuracy']:.0%}"))]), "",
         "### Customers who write casually", "",
         "Messages such as \"plate turned up in bits this morning\" showed a real fault: the model answered from its own head, or said it had "

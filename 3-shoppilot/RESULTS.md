@@ -24,6 +24,7 @@ Plain vector search wins; adding keyword search made it worse here and the re-ra
 
 ## 2. Answers
 
+- Answered by the fixed search-then-answer chain (`rag.answer`: vector search, then the model), not the agent. The agent's own answers are scored on casual messages in section 4.
 - Contains the key fact: **94%** of 50 questions. Cites the right page: 96%.
 - The check is strict: the answer must use the expected words, so a right answer worded differently counts as a miss. All the misses, so you can judge them:
 
@@ -52,7 +53,7 @@ The search method and the chat model were picked on the questions above, so thos
 |---|---|---|---|
 | right help page first (vector search) | 96% | 82% | - |
 | right help page first (keyword search) | 76% | 66% | - |
-| answer contains the key fact | 94% | 92% | 88% |
+| answer contains the key fact (search-then-answer chain) | 94% | 92% | 88% |
 | right tool | 94% | 88% | 81% |
 
 
