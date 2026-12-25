@@ -153,6 +153,12 @@ def pause_id(pause) -> str | None:
     return getattr(pause, "id", None) or getattr(pause, "interrupt_id", None)
 
 
+def open_pause(graph, config) -> dict | None:
+    """The refund pause open on a thread, in the shape ask() reports it ({'pending', 'interrupt_id'}), or None."""
+    pauses = graph.get_state(config).interrupts
+    return {"pending": pauses[0].value, "interrupt_id": pause_id(pauses[0])} if pauses else None
+
+
 def resume(graph, approved: bool, approver: str, config, interrupt_id: str | None = None) -> dict:
     """Hands the staff member's decision to the paused graph.
 

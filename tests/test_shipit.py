@@ -194,6 +194,39 @@ def test_a_waiting_refund_holds_the_conversation_and_staff_answer_the_one_they_s
     assert turns == ["refund 5 pounds", "thanks"]                             # the conversation is free after the decision
 
 
+def test_an_open_refund_missing_from_the_list_is_listed_again(client, monkeypatch, fresh_queue):
+    """A pause the staff list does not hold must be listed, not left waiting where nobody can answer it."""
+    from src.shoppilot import agent
+    monkeypatch.setenv("SHIPIT_STAFF_KEY", "staff-key-456")
+    staff = {"X-Staff-Key": "staff-key-456"}
+    refund = {"invoice": "489434", "customer_id": 1, "amount_gbp": 5.0, "order_total_gbp": 50.0, "returned_since_gbp": 0,
+              "reason": "broken"}
+    graph = SimpleNamespace(pause=SimpleNamespace(id="pause-1", value=refund))
+    graph.get_state = lambda config: SimpleNamespace(interrupts=(graph.pause,), values={})
+    monkeypatch.setattr(api, "_agent", graph)
+    turns, decisions = [], []
+    monkeypatch.setattr(agent, "ask", lambda g, text, config: turns.append(text))
+
+    def decide(g, approved, approver, config, interrupt_id=None):
+        decisions.append(interrupt_id)
+        if interrupt_id != graph.pause.id:
+            raise LookupError("not this pause")
+        return {"answer": "Done.", "pending": None}
+    monkeypatch.setattr(agent, "resume", decide)
+    body = {"message": "refund 5 pounds", "customer_id": 1, "conversation_id": "beef"}
+    assert client.post("/ask", headers=KEY, json=body).json()["needs_approval"] and turns == []
+    first = client.get("/approvals", headers=staff).json()
+    assert [w["amount_gbp"] for w in first] == [5.0]
+    graph.pause = SimpleNamespace(id="pause-2", value={**refund, "amount_gbp": 7.0})   # the open pause changed meanwhile
+    stale = client.post(f"/approvals/{first[0]['id']}", headers=staff, json={"approve": True, "approver": "Asha"})
+    assert stale.status_code == 409
+    now = client.get("/approvals", headers=staff).json()
+    assert [w["amount_gbp"] for w in now] == [7.0]                            # the pause that is open is listed instead
+    assert client.post("/ask", headers=KEY, json=body).json()["needs_approval"] and turns == []
+    assert client.post(f"/approvals/{now[0]['id']}", headers=staff, json={"approve": True, "approver": "Asha"}).status_code == 200
+    assert decisions == ["pause-1", "pause-2"]
+
+
 def test_approvals_are_off_without_a_separate_staff_key(client, monkeypatch):
     monkeypatch.delenv("SHIPIT_STAFF_KEY", raising=False)
     assert client.get("/approvals").status_code == 503
