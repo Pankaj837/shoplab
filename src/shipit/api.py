@@ -10,6 +10,8 @@ The API is meant to be called by a trusted shop backend, which says which custom
 Refunds: /ask only asks. A staff member lists them at /approvals and decides at /approvals/{id} with a second,
 different key (SHIPIT_STAFF_KEY, header X-Staff-Key), so the shop backend alone can never approve money.
 Waiting requests live in memory: they are lost if the service restarts (nothing was paid, the customer asks again).
+One conversation does one thing at a time: while a turn runs or a refund waits, /ask on it is refused or told to wait,
+and a decision answers exactly the pause the staff member was shown.
 """
 import logging
 import os
@@ -34,7 +36,10 @@ MAX_WAITING = 500                       # refund requests waiting for staff
 MAX_CUSTOMER_ID = 2**31 - 1
 _hits: deque = deque()
 _hits_lock = threading.Lock()
-_pending: dict = {}                     # approval id -> {"config", "payload"}
+_pending: dict = {}                     # approval id -> {"config", "payload", "interrupt_id", "thread"}
+_threads: dict = {}                     # conversation thread -> RUNNING, or the approval id it waits on
+_threads_lock = threading.Lock()        # guards _pending and _threads together
+RUNNING = "running"
 _stats = Counter()
 _seconds = Counter()
 _stats_lock = threading.Lock()
@@ -214,30 +219,53 @@ def ask(body: Ask):
         raise HTTPException(503, str(e)) from e
     conversation = body.conversation_id or uuid.uuid4().hex
     # The thread is tied to the customer, so one customer cannot continue another one's conversation.
-    config = run_config("customer", body.customer_id, thread=f"{body.customer_id}:{conversation}")
-    if agent.get_state(config).interrupts:
-        return {"conversation_id": conversation, "answer": "Your refund request is waiting for a staff member.",
-                "tools_used": [], "needs_approval": True}
-    if len(_pending) >= MAX_WAITING:                     # memory has a limit; staff must clear the list first
-        raise HTTPException(503, "Too many refund requests are waiting; please try again later.")
+    thread = f"{body.customer_id}:{conversation}"
+    config = run_config("customer", body.customer_id, thread=thread)
+    waiting = {"conversation_id": conversation, "answer": "Your refund request is waiting for a staff member.",
+               "tools_used": [], "needs_approval": True}
+    with _threads_lock:                                 # checked and claimed in one step, so two turns cannot overlap
+        if _threads.get(thread) == RUNNING:
+            raise HTTPException(409, "This conversation is still busy; wait for the reply and try again.")
+        if thread in _threads:
+            return waiting
+        if len(_pending) >= MAX_WAITING:                 # memory has a limit; staff must clear the list first
+            raise HTTPException(503, "Too many refund requests are waiting; please try again later.")
+        _threads[thread] = RUNNING
+    out = None
     try:
+        if agent.get_state(config).interrupts:
+            return waiting
         out = turn(agent, body.message, config)
     except Exception as e:                              # e.g. the local model server is not running
         log.exception("the assistant failed")
         raise HTTPException(503, "The language model is not available right now.") from e
-    if out["pending"]:
-        _pending[uuid.uuid4().hex] = {"config": config, "payload": out["pending"]}
+    finally:
+        wait_for_staff(thread, config, out)
     answer = "Your refund request has been sent to a staff member for approval." if out["pending"] else out["answer"]
     return {"conversation_id": conversation, "answer": answer, "tools_used": out["tools_used"],
             "needs_approval": bool(out["pending"])}
+
+
+def wait_for_staff(thread: str, config: dict, out: dict | None):
+    """Ends a turn or decision on a thread: a new refund pause is listed for staff and keeps the thread; else it is freed."""
+    with _threads_lock:
+        if out and out["pending"]:
+            approval = uuid.uuid4().hex
+            _pending[approval] = {"config": config, "payload": out["pending"], "interrupt_id": out.get("interrupt_id"),
+                                  "thread": thread}
+            _threads[thread] = approval
+        else:
+            _threads.pop(thread, None)
 
 
 @app.get("/approvals", dependencies=[Depends(require_staff)])
 def approvals():
     from src.common.markdown import strip_links
     keys = ("invoice", "customer_id", "amount_gbp", "order_total_gbp", "returned_since_gbp", "reason")
+    with _threads_lock:
+        waiting = list(_pending.items())
     return [{"id": i, **{k: p["payload"][k] for k in keys}, "reason": strip_links(str(p["payload"]["reason"]))}
-            for i, p in _pending.items()]
+            for i, p in waiting]
 
 
 class Decide(BaseModel):
@@ -248,13 +276,21 @@ class Decide(BaseModel):
 @app.post("/approvals/{approval_id}", dependencies=[Depends(require_staff)])
 def decide(approval_id: str, body: Decide):
     from src.shoppilot.agent import resume
-    waiting = _pending.pop(approval_id, None)           # taken out first, so it cannot be approved twice
-    if waiting is None:
-        raise HTTPException(404, "No such waiting request.")
+    with _threads_lock:
+        waiting = _pending.pop(approval_id, None)       # taken out first, so it cannot be approved twice
+        if waiting is None:
+            raise HTTPException(404, "No such waiting request.")
+        _threads[waiting["thread"]] = RUNNING
     try:
-        out = resume(get_agent(), body.approve, body.approver.strip(), waiting["config"])
+        out = resume(get_agent(), body.approve, body.approver.strip(), waiting["config"], waiting["interrupt_id"])
+    except LookupError as e:                            # not the pause staff were shown: nothing was applied
+        wait_for_staff(waiting["thread"], waiting["config"], None)
+        raise HTTPException(409, "This request no longer matches the conversation; nothing was done.") from e
     except Exception as e:
         log.exception("could not finish the decision")
-        _pending[approval_id] = waiting
+        with _threads_lock:
+            _pending[approval_id] = waiting
+            _threads[waiting["thread"]] = approval_id
         raise HTTPException(503, "Could not finish; the request is still waiting.") from e
+    wait_for_staff(waiting["thread"], waiting["config"], out)    # the reply may ask for another refund
     return {"approved": body.approve, "answer": out["answer"]}

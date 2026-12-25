@@ -27,6 +27,7 @@ from src.shoppilot.guardrails import CANARY, check_input, check_output, judge_in
 from src.shoppilot.tools import tools_for
 
 MAX_TOOL_ROUNDS = 6
+ONE_REFUND = "I can only ask for one refund at a time. Which order should I start with?"
 log = logging.getLogger("shoppilot")
 
 SYSTEM = {
@@ -107,6 +108,9 @@ def build_agent(llm, role: str = "customer", checkpointer=None, tools=None, judg
             question = next(m.content for m in reversed(state["messages"]) if isinstance(m, HumanMessage))
             if not SMALL_TALK.fullmatch(question):
                 reply = look_it_up(question)
+        if sum(c["name"] == "request_refund" for c in reply.tool_calls) > 1:
+            # each pause for staff must stand for exactly one refund, so two in one reply are refused, not half done
+            reply = AIMessage(ONE_REFUND)
         return {"messages": [reply]}
 
     def guard_output(state: State):
@@ -137,21 +141,36 @@ def run_config(role="customer", customer_id=None, thread=None, **extra):
 
 
 def ask(graph, text, config) -> dict:
-    """One turn. Returns {'answer', 'tools_used', 'pending'} where pending is a refund waiting for approval."""
+    """One turn. Returns {'answer', 'tools_used', 'pending', 'interrupt_id'} where pending is a refund waiting for
+    approval and interrupt_id names that pause for resume."""
     before = len(graph.get_state(config).values.get("messages", []))
     result = graph.invoke({"messages": [HumanMessage(text)]}, config)
     return summarise(result, before)
 
 
-def resume(graph, approved: bool, approver: str, config) -> dict:
+def pause_id(pause) -> str | None:
+    """The id LangGraph gives a pause (Interrupt.id; interrupt_id in versions before 0.6)."""
+    return getattr(pause, "id", None) or getattr(pause, "interrupt_id", None)
+
+
+def resume(graph, approved: bool, approver: str, config, interrupt_id: str | None = None) -> dict:
     """Hands the staff member's decision to the paused graph.
+
+    interrupt_id (from ask): the pause the staff member looked at. Only that pause is answered; if it is no longer the
+    one waiting on the thread, LookupError is raised and nothing is applied. Without it, whatever pause is open is answered.
 
     Raising means the decision was NOT applied. If it was applied (the refund may already be in the ledger) and only the
     model failed while wording the reply, the tool's own result is returned instead: staff must never be told that a
     paid refund is still waiting."""
-    before = len(graph.get_state(config).values.get("messages", []))
+    state = graph.get_state(config)
+    before = len(state.values.get("messages", []))
+    decision = {"approved": approved, "approver": approver}
+    if interrupt_id is not None:
+        if interrupt_id not in {pause_id(p) for p in state.interrupts}:
+            raise LookupError("That refund request is no longer waiting on this conversation.")
+        decision = {interrupt_id: decision}
     try:
-        result = graph.invoke(Command(resume={"approved": approved, "approver": approver}), config)
+        result = graph.invoke(Command(resume=decision), config)
     except Exception:
         state = graph.get_state(config)
         done = state.values.get("messages", [])[before:]
@@ -173,9 +192,10 @@ def summarise(result, before=0) -> dict:
     msgs = result["messages"]
     new = msgs[max(0, before - 1):]
     used = [c["name"] for m in new if isinstance(m, AIMessage) for c in m.tool_calls]
-    pending = [i.value for i in result.get("__interrupt__", [])]
+    pauses = result.get("__interrupt__", [])            # at most one: two refunds in one reply are refused in the graph
     last = msgs[-1]
-    return {"answer": "" if pending else last.content, "tools_used": used, "pending": pending[0] if pending else None,
+    return {"answer": "" if pauses else last.content, "tools_used": used, "pending": pauses[0].value if pauses else None,
+            "interrupt_id": pause_id(pauses[0]) if pauses else None,
             "tool_results": [m.content for m in new if isinstance(m, ToolMessage)]}
 
 
