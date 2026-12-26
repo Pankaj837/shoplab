@@ -1,0 +1,30 @@
+{
+  "churn": {
+    "simple_model": "logistic regression on recency_days, orders_total, revenue_total",
+    "simple_auc": 0.7402414523987031,
+    "deployed_auc": 0.7675682030965549,
+    "deployed_minus_simple_95": [
+      0.01787890605942966,
+      0.03666731285763463
+    ],
+    "share_who_left_in_riskiest_fifth": 0.7014388489208633,
+    "share_who_left_overall": 0.3942446043165468
+  },
+  "recommend_from_one_product": {
+    "most popular items": {
+      "hit_rate_top_10": 0.023,
+      "hit_rate_top_5": 0.013333333333333334,
+      "baskets_tested": 3000
+    },
+    "item-item cosine": {
+      "hit_rate_top_10": 0.084,
+      "hit_rate_top_5": 0.066,
+      "baskets_tested": 3000
+    },
+    "SVD latent factors (64)": {
+      "hit_rate_top_10": 0.06866666666666667,
+      "hit_rate_top_5": 0.05433333333333333,
+      "baskets_tested": 3000
+    }
+  }
+}

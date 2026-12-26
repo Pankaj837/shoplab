@@ -11,13 +11,23 @@ def test_customer_profile_and_unknown_customer():
     p = customer_profile(12347)
     assert p["orders"] > 0 and p["revenue_gbp"] > 0 and 0 <= p["churn_score"] <= 1 and p["segment"] != "not assigned"
     assert p["predicted_spend_next_90_days_gbp"] >= 0 and len(p["churn_drivers"]) == 3
+    assert not any(d["feature"].startswith("season_") for d in p["churn_drivers"])          # the calendar is no personal reason
     assert "error" in customer_profile(1)
+
+
+def test_high_risk_means_the_riskiest_fifth():
+    from src.storebrain.serving import _state, customer_profile
+    rank = _state()["churn_rank"].sort_values()
+    assert 0.19 < (rank > 0.8).mean() < 0.21
+    assert customer_profile(int(rank.index[-1]))["churn_risk_band"] == "high"
+    assert customer_profile(int(rank.index[len(rank) // 2]))["churn_risk_band"] == "normal"
 
 
 def test_product_search_and_recommendations():
     from src.storebrain.serving import find_product, recommend, top_churn_risk
     hits = find_product("regency teacup")
     assert hits and "TEACUP" in hits[0]["description"]
+    assert find_product("regency teacups") == hits and find_product("cake cases") and find_product("glass")
     recs = recommend(hits[0]["stock_code"], 5)
     assert len(recs) == 5 and hits[0]["stock_code"] not in [r["stock_code"] for r in recs]
     assert recommend("NOPE") == []

@@ -48,7 +48,7 @@ def main():
         table([{"request": r["question"][:60], "expected": r["expected"] or "no tool", "chose": r["chosen"] or "no tool"} for r in wrong_tool]), "",
         "## 4. The same checks on questions it had never seen", "",
         "The search method and the chat model were picked on the questions above, so those scores flatter them. These questions were "
-        "written afterwards, scored once, and no setting was chosen from them (their fingerprint is in the report). They also exposed the fault described below.", "",
+        "written afterwards, and no setting was chosen from them (their fingerprint is in the report). They also exposed the fault described below. They were scored twice: on 26 December 2026 a safety fix (a refund needs an order number the customer wrote; before, the model once took one from a tool description) changed that description, so everything was run again. First run: right tool 88%, casual messages 70%.", "",
         table([{"check": name, "questions used for choosing": f"{a:.0%}", "unseen questions": f"{b:.0%}", "smaller 3B model, unseen": c} for name, a, b, c in (
             ("right help page first (vector search)", rag["results"]["vector (Chroma)"]["hit@1"], unseen["search"]["vector (Chroma)"]["hit@1"], "-"),
             ("right help page first (keyword search)", rag["results"]["keyword (BM25)"]["hit@1"], unseen["search"]["keyword (BM25)"]["hit@1"], "-"),

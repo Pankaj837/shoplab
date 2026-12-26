@@ -61,6 +61,24 @@ def test_sql_reads_real_data_with_cap():
 
 
 @needs_db
+def test_sql_adds_up_a_whole_year():
+    out = run_readonly_sql("SELECT ROUND(SUM(revenue), 2) FROM sales WHERE strftime('%Y', invoice_date) = '2010'")
+    assert out["rows"][0][0] == pytest.approx(9315660.72)
+
+
+@needs_db
+def test_sql_counts_its_own_with_parts_but_not_hidden_tables():
+    n = run_readonly_sql("select count(*) from customers")["rows"][0][0]
+    assert run_readonly_sql("WITH t AS (SELECT * FROM customers) SELECT COUNT(*) FROM t")["rows"][0][0] == n
+    assert run_readonly_sql("WITH a AS (SELECT 1 x), b(y) AS (SELECT 2) SELECT COUNT(*) FROM a, b")["rows"][0][0] == 1
+    for sql in ("select count(*) from sqlite_master", "with sqlite_master as (select 1) select count(*) from main.sqlite_master",
+                "with t as (select count(*) c from sqlite_schema) select count(*) from t", "select count(*) from pragma_table_info('sales')",
+                "with pragma_database_list as (select 1) select (select count(*) from main.pragma_database_list)"):
+        with pytest.raises(Exception):
+            run_readonly_sql(sql)
+
+
+@needs_db
 def test_sql_string_literal_with_keyword_is_fine():
     out = run_readonly_sql("select count(*) from products where description like '%DROP%'")
     assert out["rows"][0][0] >= 0

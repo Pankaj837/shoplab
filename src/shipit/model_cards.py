@@ -16,6 +16,8 @@ def card(name, use, data, score, limits, not_for):
 
 def main():
     cls = load_json("storebrain", "classification")
+    fair = load_json("storebrain", "fair_checks")
+    one = fair["recommend_from_one_product"]
     basket, bert = load_json("storebrain", "basket"), load_json("reviewlens", "transformer_sentiment")
     auto = load_json("reviewlens", "autocomplete")
 
@@ -35,8 +37,8 @@ def main():
     text += card("Churn score", "rank customers who may not order in the next 90 days", store,
                  f"test ROC-AUC {deployed_auc('churned'):.3f} for the deployed model, which is refit on train + validation; the train-only "
                  f"ensemble chosen on validation scores {cls['churned']['test_metrics_winner']['roc_auc']:.3f} on the same test month "
-                 f"(recency alone: {cls['churned']['test_auc_of_one_feature_baseline']:.3f})",
-                 "the base rate changes with the season, so use the ranking, not a fixed cut-off; weaker for small spenders, and one "
+                 f"(recency alone: {cls['churned']['test_auc_of_one_feature_baseline']:.3f}; simple three-number model: {fair['churn']['simple_auc']:.3f})",
+                 "the base rate changes with the season, so use the ranking, not a fixed cut-off (\"high\" in the dashboard means the riskiest fifth); weaker for small spenders, and one "
                  "shared list misses most big spenders who leave (see reports/fairness.md)", "refusing service or pricing")
     text += card("Return score", "rank customers likely to send goods back", store,
                  f"test ROC-AUC {deployed_auc('will_return'):.3f} (past return lines alone: {cls['will_return']['test_auc_of_one_feature_baseline']:.3f})",
@@ -50,7 +52,8 @@ def main():
                  "budgets or credit limits")
     text += card("Bought-together recommender", "suggest products on a product page", "the shop's invoices before September 2011",
                  f"hit-rate@10 {basket['recommender_hit_rate_at_10']['item-item cosine']['hit_rate']:.3f} against "
-                 f"{basket['recommender_hit_rate_at_10']['most popular items']['hit_rate']:.3f} for most popular",
+                 f"{basket['recommender_hit_rate_at_10']['most popular items']['hit_rate']:.3f} for most popular when the rest of the basket is known; from a single product, "
+                 f"as on a product page, {one['item-item cosine']['hit_rate_top_10']:.3f} against {one['most popular items']['hit_rate_top_10']:.3f}",
                  "new products have no history, so no suggestions", "anything beyond suggestions")
     text += card("Review sentiment (DistilBERT)", "positive or negative", f"{bert['train_reviews']:,} Amazon product reviews (English)",
                  f"accuracy {bert['accuracy']:.1%} on 6,000 held-out reviews", "no neutral class; sarcasm and other languages are weak",

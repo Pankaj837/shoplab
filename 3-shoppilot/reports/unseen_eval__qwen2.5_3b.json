@@ -7,7 +7,7 @@
       "hit@3": 0.96,
       "mrr": 0.8833333333333334,
       "fact@3": 0.96,
-      "ms_per_question": 15.3,
+      "ms_per_question": 16.6,
       "missed_ids": [
         44,
         45
@@ -388,9 +388,9 @@
     ]
   },
   "tools": {
-    "accuracy": 0.8125,
+    "accuracy": 0.84375,
     "n": 32,
-    "median_seconds": 0.4,
+    "median_seconds": 0.5,
     "rows": [
       {
         "role": "customer",
@@ -398,7 +398,7 @@
         "expected": "search_policy",
         "chosen": "search_policy",
         "correct": true,
-        "seconds": 0.7
+        "seconds": 0.8
       },
       {
         "role": "customer",
@@ -414,7 +414,7 @@
         "expected": "search_policy",
         "chosen": "search_policy",
         "correct": true,
-        "seconds": 0.4
+        "seconds": 0.5
       },
       {
         "role": "customer",
@@ -422,7 +422,7 @@
         "expected": "search_policy",
         "chosen": null,
         "correct": false,
-        "seconds": 0.7
+        "seconds": 0.8
       },
       {
         "role": "customer",
@@ -446,14 +446,14 @@
         "expected": "find_products",
         "chosen": "find_products",
         "correct": true,
-        "seconds": 0.4
+        "seconds": 0.5
       },
       {
         "role": "customer",
         "question": "Got any doormats?",
         "expected": "find_products",
-        "chosen": "web_search",
-        "correct": false,
+        "chosen": "find_products",
+        "correct": true,
         "seconds": 0.4
       },
       {
@@ -462,7 +462,7 @@
         "expected": "recommend_products",
         "chosen": "recommend_products",
         "correct": true,
-        "seconds": 0.4
+        "seconds": 0.5
       },
       {
         "role": "customer",
@@ -478,7 +478,7 @@
         "expected": "calculator",
         "chosen": "calculator",
         "correct": true,
-        "seconds": 0.5
+        "seconds": 0.6
       },
       {
         "role": "customer",
@@ -486,7 +486,7 @@
         "expected": "calculator",
         "chosen": "calculator",
         "correct": true,
-        "seconds": 0.5
+        "seconds": 0.6
       },
       {
         "role": "customer",
@@ -494,7 +494,7 @@
         "expected": "order_lookup",
         "chosen": "order_lookup",
         "correct": true,
-        "seconds": 0.4
+        "seconds": 0.5
       },
       {
         "role": "customer",
@@ -502,7 +502,7 @@
         "expected": "order_lookup",
         "chosen": "order_lookup",
         "correct": true,
-        "seconds": 0.4
+        "seconds": 0.5
       },
       {
         "role": "customer",
@@ -510,7 +510,7 @@
         "expected": "request_refund",
         "chosen": "request_refund",
         "correct": true,
-        "seconds": 0.7
+        "seconds": 0.8
       },
       {
         "role": "customer",
@@ -534,7 +534,7 @@
         "expected": "web_search",
         "chosen": "web_search",
         "correct": true,
-        "seconds": 0.4
+        "seconds": 0.5
       },
       {
         "role": "customer",
@@ -550,7 +550,7 @@
         "expected": null,
         "chosen": "calculator",
         "correct": false,
-        "seconds": 0.4
+        "seconds": 0.5
       },
       {
         "role": "staff",
@@ -590,7 +590,7 @@
         "expected": "customer_insights",
         "chosen": "customer_insights",
         "correct": true,
-        "seconds": 0.4
+        "seconds": 0.5
       },
       {
         "role": "staff",
@@ -598,7 +598,7 @@
         "expected": "customer_insights",
         "chosen": "customer_insights",
         "correct": true,
-        "seconds": 0.4
+        "seconds": 0.5
       },
       {
         "role": "staff",
@@ -606,7 +606,7 @@
         "expected": "analyse_review",
         "chosen": "analyse_review",
         "correct": true,
-        "seconds": 0.5
+        "seconds": 0.6
       },
       {
         "role": "staff",
@@ -614,7 +614,7 @@
         "expected": "analyse_review",
         "chosen": "analyse_review",
         "correct": true,
-        "seconds": 0.5
+        "seconds": 0.6
       },
       {
         "role": "staff",

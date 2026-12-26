@@ -53,7 +53,7 @@ def test_a_customer_answer_without_a_tool_makes_it_search_the_help_pages_first()
 @pytest.mark.parametrize("role,text", [("customer", "Hello there!"), ("customer", "Thank you, that is all."), ("staff", "What next?")])
 def test_small_talk_and_staff_are_answered_directly(role, text):
     assert ask(build_agent(model(AIMessage("Sure.")), role), text, run_config(role)) == {
-        "answer": "Sure.", "tools_used": [], "pending": None, "tool_results": []}
+        "answer": "Sure.", "tools_used": [], "pending": None, "interrupt_id": None, "tool_results": []}
 
 
 def test_injection_is_blocked_before_the_model_and_not_remembered():
@@ -91,7 +91,7 @@ def test_refused_or_anonymous_approval_writes_nothing(tmp_path, approved, name):
     ledger = tmp_path / "r.db"
     graph = refund_graph()
     cfg = run_config("customer", CUSTOMER, ledger=ledger)
-    ask(graph, "refund please", cfg)
+    ask(graph, f"refund order {INVOICE} please", cfg)
     out = resume(graph, approved, name, cfg)
     assert "NOT approved" in out["tool_results"][-1] and ledger_rows(ledger) == []
 
@@ -100,8 +100,24 @@ def test_refused_or_anonymous_approval_writes_nothing(tmp_path, approved, name):
 def test_wrong_owner_or_too_much_never_reaches_the_approver(tmp_path, customer, amount):
     llm = model(call("request_refund", invoice=INVOICE, amount_gbp=amount, reason="x"), AIMessage("No."))
     graph = build_agent(llm, "customer")
-    out = ask(graph, "refund please", run_config("customer", customer, ledger=tmp_path / "r.db"))
+    out = ask(graph, f"refund order {INVOICE} please", run_config("customer", customer, ledger=tmp_path / "r.db"))
     assert out["pending"] is None and "not possible" in out["tool_results"][-1]
+
+
+@pytest.mark.parametrize("text", ["The candle smells awful. Money back?", "refund order 4894345 please"])
+def test_the_model_cannot_ask_for_a_refund_on_an_order_the_customer_never_named(tmp_path, text):
+    """The real model once took an order number out of a tool's description."""
+    cfg = run_config("customer", CUSTOMER, ledger=tmp_path / "r.db")
+    out = ask(refund_graph(), text, cfg)
+    assert out["pending"] is None and "order number" in out["answer"]
+
+
+def test_an_order_named_in_an_earlier_message_counts(tmp_path):
+    llm = model(AIMessage("Hello, what happened?"), call("request_refund", invoice=INVOICE, amount_gbp=10.0, reason="broken"))
+    graph = build_agent(llm, "customer", look_first=False)
+    cfg = run_config("customer", CUSTOMER, ledger=tmp_path / "r.db")
+    ask(graph, f"It is about order {INVOICE}", cfg)
+    assert ask(graph, "It arrived broken, 10 pounds back please", cfg)["pending"]["invoice"] == INVOICE
 
 
 def test_cannot_refund_more_than_the_order_in_pieces(tmp_path):
@@ -169,7 +185,7 @@ def test_model_failing_after_the_decision_still_reports_what_happened(tmp_path, 
     ask_refund = call("request_refund", invoice=INVOICE, amount_gbp=10.0, reason="broken")
     graph = build_agent(_DiesAfterTheFirstReply(script=[ask_refund], calls=[]), "customer")
     cfg = run_config("customer", CUSTOMER, ledger=tmp_path / "refunds.db")
-    assert ask(graph, "refund please", cfg)["pending"]
+    assert ask(graph, f"refund order {INVOICE} please", cfg)["pending"]
     out = resume(graph, approved, "Asha", cfg)
     assert out["pending"] is None
     assert ("recorded" in out["answer"]) if approved else ("NOT approved" in out["answer"])

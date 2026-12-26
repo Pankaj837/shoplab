@@ -171,6 +171,8 @@ Positive rate: train 52%, validation 50%, test 39%.
 
 Top SHAP features: season_cos (0.4022), orders_total (0.3107), orders_180 (0.2864), season_sin (0.224), revenue_total (0.1197), units_total (0.0976), distinct_products (0.0953), avg_gap_days (0.0926)
 
+**A fairer comparison.** One feature is an easy opponent. A logistic regression on recency_days, orders_total, revenue_total scores 0.740 on the same test month, so the deployed model's real lead is 0.027 (95% range 0.018 to 0.037): clear, but small. The dashboard calls the riskiest fifth of active customers "high": in the test month 70% of that fifth left, against 39% of everyone.
+
 ### will return goods in the next 90 days
 
 Positive rate: train 15%, validation 15%, test 17%.
@@ -236,6 +238,14 @@ Recommender test: hide one item of 3,000 later baskets and look for it in the to
 | most popular items | 0.027 | 0.010 |
 | item-item cosine | 0.196 | 0.100 |
 | SVD latent factors (64) | 0.118 | 0.053 |
+
+That test shows the recommender the whole rest of the basket. A product page knows only one product, which is harder (same baskets, one random other product given):
+
+| method | hit rate, top 10 | hit rate, top 5 |
+|---|---|---|
+| most popular items | 0.023 | 0.013 |
+| item-item cosine | 0.084 | 0.066 |
+| SVD latent factors (64) | 0.069 | 0.054 |
 
 
 ## 8. Offer picker (reinforcement learning, simulated clicks)

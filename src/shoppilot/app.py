@@ -20,7 +20,8 @@ st.sidebar.caption("Demo only: a real system would use a login. To try a refund,
 
 chats = st.session_state.setdefault("chats", {})
 key = (role, customer_id)
-if st.sidebar.button("New conversation"):
+waiting_here = bool(chats.get(key, {}).get("pending"))
+if st.sidebar.button("New conversation", disabled=waiting_here, help="A refund request is still waiting for staff." if waiting_here else None):
     chats.pop(key, None)
 if key not in chats:
     try:

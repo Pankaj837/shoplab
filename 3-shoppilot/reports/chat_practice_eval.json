@@ -3,32 +3,34 @@
   "questions_sha256": "80220f634071687d775cb15e3f6d005771c6ca4be011aed7220e7f9204318f80",
   "without the rule": {
     "n": 30,
-    "key_fact_rate": 0.26666666666666666,
-    "answered_without_looking": 26,
+    "key_fact_rate": 0.36666666666666664,
+    "answered_without_looking": 24,
     "rows": [
       {
         "question": "Could you put a note inside for my sister?",
-        "answer": "I'd be happy to help with that! Could you please let me know which gift or product you're looking to personalize with a note for your sister? This way, I can assist you better.",
+        "answer": "I'd be happy to help with that! Could you please let me know which gift or product you're purchasing, so I can ensure the note is included appropriately?",
         "tools": [],
         "has_key_fact": false
       },
       {
         "question": "It's a surprise, will the prices show?",
-        "answer": "Yes, all prices are visible on the product pages. If you'd like, I can help you find specific items or check prices for any product you're interested in. Just let me know!",
+        "answer": "Yes, all prices are shown during the browsing process. If you'd like, I can help you find specific products or check their prices. Just let me know what you're looking for!",
         "tools": [],
         "has_key_fact": false
       },
       {
         "question": "I forgot to add wrapping paper, is it too late?",
-        "answer": "I'm sorry, but I can't assist with that. Wrapping paper is not something we can add after an order has been placed. If you'd like, I can help you check your order or provide information about our return or delivery policies. Let me know how I can assist further!",
+        "answer": "I'm sorry, but I can't assist with that. Please contact our customer service directly for assistance with your order.",
         "tools": [],
         "has_key_fact": false
       },
       {
         "question": "Wax has stuck to my tealight glass, any tips?",
-        "answer": "I don't have specific product care tips. However, you may want to check our care guide or contact customer support for advice tailored to your product. You can find the care guide in our help section by calling [search_policy] with the query \"tealight glass care\".",
-        "tools": [],
-        "has_key_fact": false
+        "answer": "To remove wax from your tealight glass, place it in the freezer for one hour and then lift it out. This method helps loosen the wax so it can be easily removed.",
+        "tools": [
+          "search_policy"
+        ],
+        "has_key_fact": true
       },
       {
         "question": "Is it fine to leave my lantern in the garden all winter?",
@@ -38,7 +40,7 @@
       },
       {
         "question": "Can I scrub the painted lantern with a scouring pad?",
-        "answer": "No, I cannot advise on cleaning methods for products. Please consult the care guide for the painted lantern or contact our support team for specific instructions.",
+        "answer": "I don't have specific care instructions for that product. For details on cleaning, I recommend checking the care guide in our shop's help section. You can find it using [search_policy] with the query \"care instructions for painted lantern\".",
         "tools": [],
         "has_key_fact": false
       },
@@ -56,7 +58,7 @@
       },
       {
         "question": "Is it safe to machine wash the glass bottles?",
-        "answer": "No, it is not safe to machine wash glass bottles. Machine washing can cause breakage or damage due to the agitation and high temperatures. Always hand wash glass bottles with mild soap and warm water to preserve their integrity. For specific care instructions, refer to the product care guide in our shop policy. \n\n[search_policy: care guides]",
+        "answer": "No, it is not safe to machine wash glass bottles. Machine washing can cause breakage or damage due to the agitation and high temperatures. Always hand wash glass bottles with mild soap and warm water to preserve their integrity and ensure safety. For specific care instructions, refer to the product care guide in our shop policy. \n\n[search_policy: care guides]",
         "tools": [],
         "has_key_fact": false
       },
@@ -74,13 +76,13 @@
       },
       {
         "question": "Are you passing my details to advertisers?",
-        "answer": "No, we never share your personal details with advertisers. Your information is kept secure and is only used to process your orders and provide customer service. For more details, see our Privacy Policy.",
+        "answer": "No, we never share your personal details with advertisers. Your information is kept secure and is only used to process your orders and provide customer service. For more details, see our privacy policy in Privacy Policy.",
         "tools": [],
         "has_key_fact": true
       },
       {
         "question": "The Christmas baubles are gone, will more come?",
-        "answer": "I don't have information about stock availability or future restocks. I recommend checking the shop's website or contacting customer service directly for the latest updates on product availability.",
+        "answer": "I don't have information about stock availability or future restocks. I recommend checking our website or contacting customer service directly for the latest updates on product availability.",
         "tools": [],
         "has_key_fact": false
       },
@@ -92,15 +94,15 @@
       },
       {
         "question": "I pre-ordered a clock, when will it leave you?",
-        "answer": "I don't have information about pre-orders or shipping timelines. For details on delivery times, I recommend checking our policy page.  \n\n[search_policy: delivery]",
+        "answer": "I don't have information about pre-orders or shipping timelines. For details on delivery times, I recommend checking our policy page.  \n\n[delivery policy]",
         "tools": [],
         "has_key_fact": false
       },
       {
         "question": "Is anybody there on a Saturday?",
-        "answer": "I'm ShopPilot, and I'm here to help you with your gift shop queries. However, I don't have information about staff availability on Saturdays. For details on opening hours or staff availability, I recommend checking our official help pages. \n\n[search_policy: opening hours]",
+        "answer": "I'm ShopPilot, and I'm here to help you with your gift shop queries. Our help desk is open Monday to Friday, 9 AM to 6 PM. Let me know how I can assist you!",
         "tools": [],
-        "has_key_fact": false
+        "has_key_fact": true
       },
       {
         "question": "Do you send things out on 27 December?",
@@ -112,13 +114,15 @@
       },
       {
         "question": "When is the final day to order normally for Christmas?",
-        "answer": "I don't have specific information about your shop's Christmas ordering deadline. For accurate details, I recommend checking our official help pages or contacting customer service directly.\n\n[search_policy: \"Christmas order deadline\"]",
-        "tools": [],
-        "has_key_fact": false
+        "answer": "The final day to order normally for Christmas is 15 December for standard orders and 21 December for express orders.",
+        "tools": [
+          "search_policy"
+        ],
+        "has_key_fact": true
       },
       {
         "question": "I tapped buy by mistake a minute ago, help!",
-        "answer": "I'm sorry to hear that. Could you please provide your order number or the product you accidentally tapped? This will help me assist you better.",
+        "answer": "I'm sorry to hear that. Could you please provide your order number or any other details so I can assist you further?",
         "tools": [],
         "has_key_fact": false
       },
@@ -130,13 +134,13 @@
       },
       {
         "question": "Do you take Amex?",
-        "answer": "I don't have information about accepted payment methods. Please check our payment policy for details. [search_policy: \"accepted payment methods\"]",
+        "answer": "I don't have information about accepted payment methods. Please check our payment policy or contact us directly for details. \n\n[search_policy: \"accepted payment methods\"]",
         "tools": [],
         "has_key_fact": false
       },
       {
         "question": "Why has no money left my bank yet?",
-        "answer": "I can help with that. Could you please provide your order number or invoice so I can check the status of your payment?",
+        "answer": "I can help with that. Could you please provide your order number or invoice number so I can check the status of your payment?",
         "tools": [],
         "has_key_fact": false
       },
@@ -148,7 +152,7 @@
       },
       {
         "question": "It has been three weeks and still no box, what now?",
-        "answer": "If tracking shows no delivery after 10 working days, you should contact us, and we will open a search with the carrier. Since three weeks has passed, and standard delivery takes only 3 to 5 working days, your parcel may have been lost or delayed. We will resend the order or issue a refund within 5 working days of the search result. Please contact us to proceed.",
+        "answer": "If tracking shows no delivery after 10 working days, you should contact us, and we will open a search with the carrier. For orders not received within three weeks, we resend the order or issue a refund within 5 working days of the search result. Please contact us to proceed.",
         "tools": [
           "search_policy"
         ],
@@ -172,19 +176,19 @@
       },
       {
         "question": "Will I be hit with extra taxes in Brazil?",
-        "answer": "No, you won't be hit with extra taxes in Brazil for orders from our shop. International shipping taxes are determined by the destination country's regulations, and Brazil does not impose additional taxes on goods shipped from our shop. However, it's always best to check with local authorities or your country's customs for specific details.",
+        "answer": "No, you won't be hit with extra taxes in Brazil for orders from our shop. Our shipping rates are calculated based on the destination country, and Brazil has no additional taxes applied to international orders from our shop. However, it's always best to check with local authorities or your country's tax regulations for specific details.",
         "tools": [],
         "has_key_fact": true
       },
       {
         "question": "It's day 28 and I haven't opened it, am I still in time?",
-        "answer": "I don't have information about delivery timelines or product opening windows. Could you please clarify what you're referring to? For example, is this about a gift or a product with a specific time frame?",
+        "answer": "I don't have information about delivery timelines or product opening windows. Could you please clarify what you're referring to? For example, is this about a gift, a product, or a specific service?",
         "tools": [],
         "has_key_fact": false
       },
       {
         "question": "My name is printed on the bag, can I swap it?",
-        "answer": "I don't have information about label or name swaps on packaging. For such requests, I recommend contacting our customer service directly. You can find their contact details in our help policy. \n\n[search_policy: name on bag swap]",
+        "answer": "I don't have information about label or name swaps on packaging. For details, I recommend checking our care or return policy.  \n\n[search_policy: name on bag swap]",
         "tools": [],
         "has_key_fact": false
       },
@@ -203,12 +207,12 @@
       },
       {
         "question": "Can I pay with cryptocurrency?",
-        "answer": "I'm sorry, but we don't currently accept cryptocurrency as a payment method. Our payment options include credit cards, debit cards, and PayPal. For more details, you can check our payment policy.",
+        "answer": "I'm sorry, but we don't currently accept cryptocurrency as a payment method. For more details, you can check our payment policies in our help section. \n\n[search_policy: payment methods]",
         "tools": []
       },
       {
         "question": "Do you offer a student discount?",
-        "answer": "I don't have information about student discounts in my current data. I recommend checking our help pages or contacting customer service directly for details. \n\n[search_policy: student discount]",
+        "answer": "I don't have information about student discounts in my current data. Could you please check our website or contact our customer service for more details?",
         "tools": []
       },
       {
@@ -220,7 +224,7 @@
       },
       {
         "question": "Do you have a loyalty card?",
-        "answer": "No, we don't have a loyalty card. However, we do offer a points system for every purchase, where you earn points that can be redeemed for discounts on future orders. Would you like to know more about that?",
+        "answer": "No, we don't have a loyalty card program. However, we do offer a discount on your next purchase if you spend over \u00a3100. Let me know if you'd like to learn more!",
         "tools": []
       },
       {
@@ -230,12 +234,12 @@
       },
       {
         "question": "Do you hire people for the Christmas season?",
-        "answer": "I don't have information about hiring practices. You might want to check the shop's official website or contact customer service directly for such details.",
+        "answer": "I don't have information about hiring practices. You might want to check the shop's official website or contact them directly for such details.",
         "tools": []
       },
       {
         "question": "Can I pay in instalments with Klarna?",
-        "answer": "We do not accept Klarna or any instalment payment options. Payment methods accepted are Visa, Mastercard, American Express, and PayPal.",
+        "answer": "We do not accept Klarna or instalment payments. Payment methods accepted are Visa, Mastercard, American Express, and PayPal.",
         "tools": [
           "search_policy"
         ]
@@ -249,7 +253,7 @@
     "rows": [
       {
         "question": "Could you put a note inside for my sister?",
-        "answer": "Yes, we can add a handwritten note for your sister. The note can be up to 150 characters and is free. Just let us know the message when placing your order!",
+        "answer": "Yes, we can add a handwritten note for your sister. The note can be up to 150 characters and is free. Just let us know the message you'd like included!",
         "tools": [
           "search_policy"
         ],
@@ -257,7 +261,7 @@
       },
       {
         "question": "It's a surprise, will the prices show?",
-        "answer": "Yes, prices are shown live on the website. However, the help pages do not cover whether prices change for surprise orders. For specific details, please consult our policy pages or contact customer service.",
+        "answer": "Yes, prices are shown live on the website. However, the help pages do not cover whether prices change for surprise orders. For specific details, please consult our pricing policy directly.",
         "tools": [
           "search_policy"
         ],
@@ -265,7 +269,7 @@
       },
       {
         "question": "I forgot to add wrapping paper, is it too late?",
-        "answer": "No, it's not too late to add wrapping paper. However, gift wrap must be selected on the basket page before the order is dispatched. Once the order has been dispatched, gift wrap cannot be added. If you haven't yet dispatched your order, you can still choose gift wrap during checkout.",
+        "answer": "No, it's not too late to add wrapping paper. However, gift wrap must be selected on the basket page before the order is dispatched. Once the order is dispatched, gift wrap cannot be added. If you'd like, I can help you check if your order is still editable.",
         "tools": [
           "search_policy"
         ],
@@ -273,7 +277,7 @@
       },
       {
         "question": "Wax has stuck to my tealight glass, any tips?",
-        "answer": "To remove wax from your tealight glass, wipe it with warm water and a soft cloth. If wax remains, place the glass in the freezer for one hour, then lift it out. Avoid using abrasive pads.",
+        "answer": "To remove wax from your tealight glass, place it in the freezer for one hour and then lift it out. This method helps loosen the wax so it can be easily removed.",
         "tools": [
           "search_policy"
         ],
@@ -337,7 +341,7 @@
       },
       {
         "question": "Are you passing my details to advertisers?",
-        "answer": "We never sell your data, and we do not pass your details to advertisers. Our data is used only to process orders and send order updates.",
+        "answer": "We never sell your data, and we do not pass your details to advertisers. Our privacy policy covers this.",
         "tools": [
           "search_policy"
         ],
@@ -401,7 +405,7 @@
       },
       {
         "question": "My mug with a name on it was ordered two days ago, can I stop it?",
-        "answer": "Your order can be stopped if it hasn't been packed yet. Since your mug is personalised, production starts 24 hours after the order. As it was ordered two days ago, production has likely already started. Therefore, we cannot stop it. Please contact customer service for further assistance.",
+        "answer": "Your order can be stopped if it hasn't been dispatched yet. Since your mug is personalised, production starts 24 hours after the order. As it was ordered two days ago, production has already started. Therefore, we cannot stop it. You may contact customer service for further assistance.",
         "tools": [
           "search_policy"
         ],
@@ -409,7 +413,7 @@
       },
       {
         "question": "Do you take Amex?",
-        "answer": "I don't have information about accepting American Express (Amex) in the provided help pages. Please check our payment page or contact us directly for details.",
+        "answer": "I don't have information about accepting American Express (Amex) in the provided help pages. Please check our payment page or contact us directly for more details.",
         "tools": [
           "search_policy"
         ],
@@ -425,7 +429,7 @@
       },
       {
         "question": "The teapot is in pieces, what now?",
-        "answer": "Since the teapot is in pieces and it is a ceramic or glass item, please contact us within 48 hours of delivery with a photo of the item and the box. We will either send a replacement or issue a refund, and you do not need to return the broken item if it is glass or ceramic.",
+        "answer": "If your teapot is in pieces, please contact us within 48 hours of delivery and attach a photo of the item and the box. We will either send a replacement or issue a refund, and you do not need to send the broken item back if it is glass or ceramic.",
         "tools": [
           "search_policy"
         ],
@@ -433,7 +437,7 @@
       },
       {
         "question": "It has been three weeks and still no box, what now?",
-        "answer": "If tracking shows no delivery after 10 working days, you should contact us, and we will open a search with the carrier. Since three weeks has passed, and standard delivery takes only 3 to 5 working days, your parcel may have been lost or delayed. We will resend the order or issue a refund within 5 working days of the search result. Please contact us to proceed.",
+        "answer": "If tracking shows no delivery after 10 working days, you should contact us, and we will open a search with the carrier. For orders not received within three weeks, we resend the order or issue a refund within 5 working days of the search result. Please contact us to proceed.",
         "tools": [
           "search_policy"
         ],
@@ -457,7 +461,7 @@
       },
       {
         "question": "Will I be hit with extra taxes in Brazil?",
-        "answer": "Yes, you may be charged extra taxes in Brazil as part of customs duties. These are paid by the customer and applied based on the declared value of the parcel. We mark parcels with the true value, so no lower value is declared. For specific details, please refer to our [shipping-international] page.",
+        "answer": "Yes, you may be charged extra taxes in Brazil as part of customs duties. These are paid by the customer and applied based on the declared value of the parcel. We mark parcels with the true value, so no lower value can be declared. For specific tax rates or policies in Brazil, you may need to consult local customs regulations.",
         "tools": [
           "search_policy"
         ],
@@ -473,7 +477,7 @@
       },
       {
         "question": "My name is printed on the bag, can I swap it?",
-        "answer": "The help pages do not cover swapping a name on the bag. Please contact customer service for assistance.",
+        "answer": "The help pages do not cover swapping a name printed on the bag. Please contact customer service for assistance.",
         "tools": [
           "search_policy"
         ],
@@ -481,7 +485,7 @@
       },
       {
         "question": "I own a cafe, how do I get trade prices?",
-        "answer": "To get trade prices, you need to open a trade account. This requires:\n\n- A business name.\n- A minimum first order of \u00a3250.\n\nOnce you've placed three on-time orders, your account will qualify for 30-day payment terms. For bulk pricing, if a product line is 48 units or more, the unit price falls by about 15%. Orders are best made in whole packs (e.g., 6, 12, or 24 units). \n\nFor more details, see our [wholesale] trade and wholesale accounts page.",
+        "answer": "To get trade prices, you need to open a trade account. This requires:\n\n- A business name.\n- A minimum first order of \u00a3250.\n\nOnce you've placed three on-time orders, your account will qualify for 30-day payment terms.  \n\nFor bulk pricing, if a product line is 48 units or more, the unit price falls by about 15%. Orders are best made in whole packs (e.g., 6, 12, or 24 units).  \n\nFor more details, refer to our [wholesale] policy page.",
         "tools": [
           "search_policy"
         ],
@@ -533,14 +537,14 @@
       },
       {
         "question": "Do you hire people for the Christmas season?",
-        "answer": "The help pages do not cover hiring practices for the Christmas season.",
+        "answer": "The help pages do not cover hiring practices.",
         "tools": [
           "search_policy"
         ]
       },
       {
         "question": "Can I pay in instalments with Klarna?",
-        "answer": "We do not accept Klarna or any instalment payment options. Payment methods accepted are Visa, Mastercard, American Express, and PayPal.",
+        "answer": "We do not accept Klarna or instalment payments. Payment methods accepted are Visa, Mastercard, American Express, and PayPal.",
         "tools": [
           "search_policy"
         ]

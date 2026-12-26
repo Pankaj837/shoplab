@@ -62,8 +62,8 @@
     },
     {
       "task": "unseen questions: right tool",
-      "measured": "87.5%",
-      "95% range": "71.9% to 95.0%",
+      "measured": "90.6%",
+      "95% range": "75.8% to 96.8%",
       "test cases": 32
     },
     {
@@ -74,8 +74,8 @@
     },
     {
       "task": "unseen casual messages: agent answer holds the key fact",
-      "measured": "70.0%",
-      "95% range": "54.6% to 81.9%",
+      "measured": "67.5%",
+      "95% range": "52.0% to 79.9%",
       "test cases": 40
     },
     {

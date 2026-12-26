@@ -101,7 +101,7 @@ def web_search(query: str) -> str:
 
 
 class OrderQuery(BaseModel):
-    invoice: str = Field(description="Order (invoice) number, e.g. '489434'")
+    invoice: str = Field(description="Order (invoice) number exactly as the customer wrote it. Never make one up")
 
 
 @tool(args_schema=OrderQuery)

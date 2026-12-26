@@ -89,7 +89,7 @@ def test_a_decision_only_answers_the_refund_staff_were_shown():
     from src.shoppilot.agent import ask, build_agent, resume, run_config
     llm = ScriptedChatModel(script=[refund_calls(5.0), AIMessage("Asked."), refund_calls(500.0), AIMessage("Asked.")], calls=[])
     graph, cfg = build_agent(llm, "customer", tools=[refund_tool()]), run_config("customer", 1)
-    small = ask(graph, "refund 5 pounds", cfg)
+    small = ask(graph, "refund 5 pounds on order 489434", cfg)
     assert small["pending"]["amount_gbp"] == 5.0 and small["interrupt_id"]
     assert resume(graph, True, "Asha", cfg, small["interrupt_id"])["tool_results"] == ["5.0 approved"]
     big = ask(graph, "now refund 500 pounds", cfg)

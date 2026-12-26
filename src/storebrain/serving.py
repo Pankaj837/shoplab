@@ -13,6 +13,8 @@ from src.common.paths import MODELS
 from src.storebrain.clv_probabilistic import predict_table, purchase_days
 from src.storebrain.data import FEATURES, connect, latest_features, load_tables
 
+HIGH_RISK_TOP = 0.20           # "high" = the riskiest 20% of active customers. The score is for ranking, not a probability.
+
 
 @lru_cache(maxsize=1)
 def _state():
@@ -56,7 +58,7 @@ def customer_profile(customer_id: int) -> dict:
         out["active_last_180_days"] = True
         out["churn_score"] = round(score, 3)
         out["churn_risk_percentile"] = round(float(st["churn_rank"].loc[cid]), 3)
-        out["churn_risk_band"] = "high" if score >= st["churn"]["threshold"] else "normal"
+        out["churn_risk_band"] = "high" if st["churn_rank"].loc[cid] > 1 - HIGH_RISK_TOP else "normal"
         raw = float(st["spend"]["model"].predict(row[FEATURES])[0])
         boosted = max(0.0, raw if st["spend"]["scale"] == "gbp" else float(np.expm1(raw)))
         bg = st["bg"]
@@ -72,7 +74,8 @@ def customer_profile(customer_id: int) -> dict:
         out["will_return_score"] = round(float(st["ret"]["model"].predict_proba(row[FEATURES])[:, 1][0]), 3)
         sv = st["explainer"].shap_values(row[FEATURES])
         sv = sv[1] if isinstance(sv, list) else sv
-        order = np.argsort(-np.abs(sv[0]))[:3]
+        # the season is the same for everybody today, so it says nothing about this customer
+        order = [i for i in np.argsort(-np.abs(sv[0])) if not FEATURES[i].startswith("season_")][:3]
         out["churn_drivers"] = [{"feature": FEATURES[i], "value": float(row[FEATURES].iloc[0, i]),
                                  "pushes": "towards leaving" if sv[0][i] > 0 else "towards staying"} for i in order]
     else:
@@ -94,12 +97,13 @@ def recommend(stock_code: str, n: int = 5) -> list:
 
 
 def find_product(text: str, n: int = 5) -> list:
-    """Look a product up by words in its description."""
+    """Look a product up by words in its description; "teacups" also finds "teacup", "boxes" also "box"."""
     products = _state()["products"]
     words = text.upper().split()
     mask = np.ones(len(products), dtype=bool)
     for w in words:
-        mask &= products["description"].str.contains(w, regex=False).values
+        forms = {w} | {w[:-len(end)] for end in ("S", "ES") if w.endswith(end) and not w.endswith("SS") and len(w) - len(end) >= 3}
+        mask &= np.any([products["description"].str.contains(f, regex=False).values for f in forms], axis=0)
     hits = products[mask].sort_values("units_sold", ascending=False).head(n)
     return [{"stock_code": r.stock_code, "description": r.description, "median_price_gbp": round(r.median_price, 2)}
             for r in hits.itertuples()]

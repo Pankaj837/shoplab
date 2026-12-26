@@ -7,7 +7,7 @@
       "hit@3": 0.96,
       "mrr": 0.8833333333333334,
       "fact@3": 0.96,
-      "ms_per_question": 17.6,
+      "ms_per_question": 14.2,
       "missed_ids": [
         44,
         45
@@ -59,7 +59,7 @@
       {
         "id": 4,
         "question": "My engraved sign has my name on it and I don't like it, can it go back?",
-        "answer": "[returns] Personalised items, such as an engraved sign with your name, cannot be returned unless they are faulty. Since your item is personalised, it is not eligible for return under the current policy.",
+        "answer": "Yes, your engraved sign cannot be returned because it is a personalised item. Personalised items, like your engraved sign, are not returnable unless they are faulty. [returns]",
         "has_key_fact": true,
         "cites_right_page": true
       },
@@ -122,7 +122,7 @@
       {
         "id": 13,
         "question": "What do I pay to have a 3 kg box sent to Germany?",
-        "answer": "You pay 14.95 pounds for a 3 kg box sent to Germany, as delivery to Europe (including Germany) has a flat rate of 14.95 pounds for parcels up to 5 kg. [shipping-international]",
+        "answer": "To have a 3 kg box sent to Germany, you pay 14.95 pounds. This is the flat rate for deliveries to Europe, including Germany, for parcels up to 5 kg. [shipping-international]",
         "has_key_fact": true,
         "cites_right_page": true
       },
@@ -143,7 +143,7 @@
       {
         "id": 16,
         "question": "Up to what weight does the flat European price apply?",
-        "answer": "The flat price for European Union and Norway delivery applies to parcels up to 5 kg. [shipping-international]",
+        "answer": "The flat price applies to parcels up to 5 kg. [shipping-international]",
         "has_key_fact": true,
         "cites_right_page": true
       },
@@ -199,7 +199,7 @@
       {
         "id": 24,
         "question": "Can a trade customer pay by bank transfer?",
-        "answer": "Yes, a trade customer can pay by bank transfer. This information is provided in the [wholesale] page.",
+        "answer": "Yes, a trade customer can pay by bank transfer. This information is available on the [wholesale] page.",
         "has_key_fact": true,
         "cites_right_page": false
       },
@@ -227,7 +227,7 @@
       {
         "id": 28,
         "question": "A glass jar came broken. Must I post the pieces back?",
-        "answer": "No, you do not need to send the broken pieces back if it is glass. [damaged-or-missing]",
+        "answer": "No, you do not need to send the broken pieces back if it is glass. We will send a replacement or issue a refund, whichever you prefer. [damaged-or-missing]",
         "has_key_fact": true,
         "cites_right_page": true
       },
@@ -241,7 +241,7 @@
       {
         "id": 30,
         "question": "Who pays return postage on something faulty?",
-        "answer": "[returns] The customer pays the return postage unless the item is faulty, in which case we cover the return postage and email a free prepaid return label.",
+        "answer": "[returns] The customer does not pay return postage on a faulty item because we cover the return postage for faulty items. This is stated in the \"Damaged, faulty or missing parcels - Faulty items\" section.",
         "has_key_fact": true,
         "cites_right_page": false
       },
@@ -255,7 +255,7 @@
       {
         "id": 32,
         "question": "I ordered five hours ago and want to stop it. What do I do?",
-        "answer": "[ cancellations] Since your order was placed five hours ago, it is within the 2-hour window for self-cancellation. You can cancel the order free of charge from the order page.",
+        "answer": "[ cancellations] Since your order was placed five hours ago, it is within the 2-hour window for self-cancellation. You can cancel it free of charge from the order page.",
         "has_key_fact": false,
         "cites_right_page": true
       },
@@ -283,7 +283,7 @@
       {
         "id": 36,
         "question": "What should I use to wipe the glass on my lantern?",
-        "answer": "Wipe glass with warm water and a soft cloth. [care-candles-lanterns] Care guide: candle holders and lanterns - Cleaning",
+        "answer": "You should wipe the glass on your lantern with warm water and a soft cloth. [care-candles-lanterns] Care guide: candle holders and lanterns - Cleaning",
         "has_key_fact": true,
         "cites_right_page": true
       },
@@ -311,14 +311,14 @@
       {
         "id": 40,
         "question": "Why might my ceramic bowl crack?",
-        "answer": "Your ceramic bowl might crack if it is moved from a very hot to a very cold environment, as glass and ceramic items can crack due to sudden temperature changes. [care-ceramics-glass]",
+        "answer": "Your ceramic bowl might crack if it is exposed to sudden changes of temperature, such as moving from a hot environment to a cold one. This is especially true for glass and ceramic items, which are prone to cracking when subjected to rapid temperature shifts. [care-ceramics-glass]",
         "has_key_fact": true,
         "cites_right_page": true
       },
       {
         "id": 41,
         "question": "What could happen to a gold trimmed cup in a microwave?",
-        "answer": "A gold-trimmed cup could spark in a microwave because the metal can cause sparks. This is specifically mentioned in the [care-ceramics-glass] page under the section for mugs and cups with gold or metallic trim.",
+        "answer": "A gold-trimmed cup could spark in a microwave because the metal can cause sparks. This is specifically mentioned in the [care-ceramics-glass] page under the care guide for mugs and cups with gold or metallic trim.",
         "has_key_fact": true,
         "cites_right_page": true
       },
@@ -388,7 +388,7 @@
     ]
   },
   "tools": {
-    "accuracy": 0.875,
+    "accuracy": 0.90625,
     "n": 32,
     "median_seconds": 0.6,
     "rows": [
@@ -398,7 +398,7 @@
         "expected": "search_policy",
         "chosen": "search_policy",
         "correct": true,
-        "seconds": 1.0
+        "seconds": 0.7
       },
       {
         "role": "customer",
@@ -420,9 +420,9 @@
         "role": "customer",
         "question": "Will the painted plates survive the dishwasher?",
         "expected": "search_policy",
-        "chosen": null,
-        "correct": false,
-        "seconds": 1.5
+        "chosen": "search_policy",
+        "correct": true,
+        "seconds": 0.9
       },
       {
         "role": "customer",
@@ -430,7 +430,7 @@
         "expected": "search_policy",
         "chosen": null,
         "correct": false,
-        "seconds": 0.5
+        "seconds": 0.4
       },
       {
         "role": "customer",
@@ -526,7 +526,7 @@
         "expected": "web_search",
         "chosen": "web_search",
         "correct": true,
-        "seconds": 0.6
+        "seconds": 0.5
       },
       {
         "role": "customer",
@@ -550,7 +550,7 @@
         "expected": null,
         "chosen": null,
         "correct": true,
-        "seconds": 0.5
+        "seconds": 0.4
       },
       {
         "role": "staff",
@@ -558,7 +558,7 @@
         "expected": "sales_sql",
         "chosen": "sales_sql",
         "correct": true,
-        "seconds": 2.2
+        "seconds": 1.6
       },
       {
         "role": "staff",
@@ -606,7 +606,7 @@
         "expected": "analyse_review",
         "chosen": "analyse_review",
         "correct": true,
-        "seconds": 1.0
+        "seconds": 0.9
       },
       {
         "role": "staff",

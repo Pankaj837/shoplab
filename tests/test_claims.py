@@ -29,6 +29,9 @@ def test_machine_learning_rows():
     churn = report("storebrain", "classification")["churned"]
     assert f"**{churn['test_metrics_winner']['roc_auc']:.3f}** for the train-only" in row("Which customers")
     assert f"{churn['test_auc_of_one_feature_baseline']:.3f} using only" in row("Which customers")
+    fair = report("storebrain", "fair_checks")
+    assert f"{fair['churn']['simple_auc']:.3f} for a simple" in row("Which customers")
+    assert f"**{fair['churn']['deployed_auc']:.3f}** (deployed" in row("Which customers")
     spend = report("storebrain", "clv_probabilistic")["spend"]["test"]
     text = row("What a customer will spend")
     for key in ("average of those two", "rule: next 90 days = last 90 days", "mean of training months"):
@@ -36,6 +39,9 @@ def test_machine_learning_rows():
     hits = report("storebrain", "basket")["recommender_hit_rate_at_10"]
     text = row("Product recommendations")
     assert f"**{hits['item-item cosine']['hit_rate']:.1%}**" in text and f"{hits['most popular items']['hit_rate']:.1%}" in text
+    one = fair["recommend_from_one_product"]
+    assert f"{one['item-item cosine']['hit_rate_top_10']:.1%} from one product" in text
+    assert f"and {one['most popular items']['hit_rate_top_10']:.1%} recommending" in text
 
 
 def test_deep_learning_rows():

@@ -28,6 +28,7 @@ from src.shoppilot.tools import tools_for
 
 MAX_TOOL_ROUNDS = 6
 ONE_REFUND = "I can only ask for one refund at a time. Which order should I start with?"
+WHICH_ORDER = "Which order is this about? Please send me the order number, and I can ask for the refund."
 log = logging.getLogger("shoppilot")
 
 SYSTEM = {
@@ -54,6 +55,13 @@ def look_it_up(question: str) -> AIMessage:
     help pages do have the answer. So for customers a first reply that used no tool is thrown away and the pages are
     searched; the model then answers with them in front of it."""
     return AIMessage("", tool_calls=[{"name": "search_policy", "args": {"question": question}, "id": f"look_{uuid.uuid4().hex[:8]}"}])
+
+
+def named(invoice, messages) -> bool:
+    """Did the customer write this order number in one of their own messages?"""
+    number = str(invoice or "").strip().lower()
+    return bool(number) and any(re.search(rf"(?<!\w){re.escape(number)}(?!\w)", str(m.content).lower())
+                                for m in messages if isinstance(m, HumanMessage))
 
 
 class State(MessagesState):
@@ -111,6 +119,9 @@ def build_agent(llm, role: str = "customer", checkpointer=None, tools=None, judg
         if sum(c["name"] == "request_refund" for c in reply.tool_calls) > 1:
             # each pause for staff must stand for exactly one refund, so two in one reply are refused, not half done
             reply = AIMessage(ONE_REFUND)
+        if role == "customer" and any(c["name"] == "request_refund" and not named(c["args"].get("invoice"), state["messages"])
+                                      for c in reply.tool_calls):
+            reply = AIMessage(WHICH_ORDER)            # the model may not pick the order: the customer has to name it
         return {"messages": [reply]}
 
     def guard_output(state: State):

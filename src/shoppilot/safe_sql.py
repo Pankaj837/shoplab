@@ -6,6 +6,7 @@
 import re
 import sqlite3
 import time
+from functools import partial
 
 from src.common.paths import DB_PATH
 
@@ -13,7 +14,7 @@ ALLOWED_TABLES = {"sales", "returns", "products", "customers", "customer_segment
 MAX_ROWS = 50
 MAX_STEPS = 50_000_000          # SQLite virtual machine steps
 MAX_CELL = 1_000_000            # bytes in one value: zeroblob(1000000000) would otherwise take a gigabyte in a single step
-MAX_SECONDS = 8.0               # steps alone let a sorting join run for half a minute on a laptop
+MAX_SECONDS = 30.0              # steps alone let a sorting join run on; reading all sales takes up to 15 s from a Windows drive in WSL
 _FORBIDDEN = re.compile(r"\b(attach|detach|pragma|insert|update|delete|drop|alter|create|replace|vacuum|reindex|load_extension)\b", re.I)
 
 
@@ -42,13 +43,20 @@ def check_text(sql: str) -> str:
     return text
 
 
-def _authorizer(action, arg1, arg2, db, source):
+def _with_names(sql: str) -> set[str]:
+    """Names the query gives its own WITH parts. SQLite asks permission for them by name when they are only counted."""
+    names = re.findall(r"(?:\bwith(?:\s+recursive)?\b|,)\s*(\w+)\s*(?:\([^()]*\)\s*)?as\s*\(", _strip_strings(sql), re.I)
+    return {n.lower() for n in names if not n.lower().startswith(("sqlite_", "pragma_"))}
+
+
+def _authorizer(action, arg1, arg2, db, source, own=frozenset()):
     if action == sqlite3.SQLITE_SELECT:
         return sqlite3.SQLITE_OK
     if action == sqlite3.SQLITE_FUNCTION:
         return sqlite3.SQLITE_OK
     if action == sqlite3.SQLITE_READ:
-        return sqlite3.SQLITE_OK if arg1 in ALLOWED_TABLES else sqlite3.SQLITE_DENY
+        counted = arg2 == "" and str(arg1).lower() in own           # COUNT(*) over a WITH part: no column is read
+        return sqlite3.SQLITE_OK if arg1 in ALLOWED_TABLES or counted else sqlite3.SQLITE_DENY
     return sqlite3.SQLITE_DENY
 
 
@@ -65,7 +73,8 @@ def run_readonly_sql(sql: str, limit: int = MAX_ROWS, path=DB_PATH) -> dict:
             steps["n"] += 1
             return 1 if steps["n"] > MAX_STEPS // 1000 or time.monotonic() > stop_at else 0
         con.setlimit(sqlite3.SQLITE_LIMIT_LENGTH, MAX_CELL)
-        con.set_authorizer(_authorizer)
+        own, real = _with_names(text), {r[0].lower() for r in con.execute("SELECT name FROM sqlite_master")}
+        con.set_authorizer(partial(_authorizer, own=own - real))
         con.set_progress_handler(budget, 1000)
         cur = con.execute(text)
         rows = cur.fetchmany(limit + 1)
@@ -74,6 +83,9 @@ def run_readonly_sql(sql: str, limit: int = MAX_ROWS, path=DB_PATH) -> dict:
     except sqlite3.DatabaseError as e:
         if "not authorized" in str(e) or "prohibited" in str(e):
             raise UnsafeSQL("That table or action is not allowed.") from e
+        if "interrupted" in str(e):
+            raise sqlite3.OperationalError(f"interrupted: it ran longer than {MAX_SECONDS:.0f} seconds. The query may be correct but "
+                                           "reads too much; ask for less data or fewer joins") from e
         raise
     finally:
         con.close()

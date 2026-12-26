@@ -1,7 +1,8 @@
-# One online shop, four AI projects
+# ShopLab: one online shop, four AI projects
 
 Data science, deep learning, an AI agent and cloud engineering built around one online gift shop,
-running **entirely free on a laptop** (6 GB GPU).
+running **entirely free on a laptop** (6 GB GPU). It answers what a shop owner would ask: who is about to leave, what to
+suggest next, what reviews say, and how to answer customers without inventing things.
 
 ```mermaid
 flowchart LR
@@ -19,15 +20,15 @@ flowchart LR
 
 | Task | Result | 95% range | Compared with |
 |---|---|---|---|
-| Which customers will stop buying (next 90 days) | ROC-AUC **0.768** (deployed model; **0.762** for the train-only ensemble) | 0.749 to 0.784 | 0.658 using only "days since last order" |
+| Which customers will stop buying (next 90 days) | ROC-AUC **0.768** (deployed model; **0.762** for the train-only ensemble) | 0.749 to 0.784 | 0.740 for a simple three-number model, 0.658 using only "days since last order" |
 | What a customer will spend (next 90 days) | average error **£582** (two methods averaged) | £90 better to £8 worse than the simple rule: **may be luck** | £621 "same as last 90 days", £878 "the average" |
-| Product recommendations (hit rate in top 10) | **19.6%** | 18.2% to 21.0% | 2.7% recommending bestsellers |
+| Product recommendations: a hidden product is in the top 10 | **19.6%** knowing the rest of the basket; 8.4% from one product, as on a product page | 18.2% to 21.0% (first number) | 2.7% and 2.3% recommending bestsellers |
 | Review positive or negative | **93.6%** (DistilBERT) | 92.9% to 94.2% | 89.2% TF-IDF, 87.9% best recurrent network |
 | Clothing photos, 10 classes | **93.9%** (ResNet18) | 93.5% to 94.4% | 92.9% own CNN, 83.9% pixels + regression |
 | Finding the right help page (first result), unseen questions | **82%** vector search | 69% to 90% | 66% keyword search |
-| Agent picks the right tool, unseen requests | **88%** of 32 requests | 72% to 95% | 81% with a smaller 3B model |
+| Agent picks the right tool, unseen requests | **91%** of 32 requests | 76% to 97% | 84% with a smaller 3B model |
 | Answer contains the key fact, unseen questions (fixed search-then-answer chain, not the agent) | **92%** of 50 questions | 81% to 97% | 88% with the 3B model |
-| Agent answer contains the key fact, unseen casually worded messages | **70%** of 40 messages | 55% to 82% | 9 of 40 before the fix below |
+| Agent answer contains the key fact, unseen casually worded messages | **68%** of 40 messages | 52% to 80% | 11 of 40 before the fix below |
 
 "Unseen" questions were written after the assistant was final. On the questions used to choose the search method and the
 model the first three ShopPilot rows read 96%, 94% and 94%: scores on your own practice questions flatter you. Writing the new ones also
@@ -94,7 +95,8 @@ Free. Paid services are refused unless switched on by hand: see [COSTS.md](COSTS
 - The shop data is from 2009-2011.
 - The agent tests are small (32 to 50 questions each, 12 + 10 attack messages) and written by the author, so differences of a few points are noise.
 - The number check on model-written notes finds invented numbers, not a real number attached to the wrong name.
-- About 3 in 10 casually worded messages still get a wrong or incomplete answer from the small local model; the failures are listed in the results.
+- About 3 in 10 casually worded messages still get a wrong or incomplete answer from the small local model, and it sometimes invents an answer the
+  help pages do not contain; both are listed in the results.
 - The one-command setup has only been run on the author's own laptop. A rebuild there from a fresh copy gave the same classic
   machine-learning, sentiment and agent scores; the image and headline models, trained on the GPU, moved by under 1 point.
 

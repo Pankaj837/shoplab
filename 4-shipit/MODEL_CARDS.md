@@ -6,8 +6,8 @@ Historical demo data: none of these models should drive real decisions.
 
 - **Use:** rank customers who may not order in the next 90 days
 - **Trained on:** UCI Online Retail II, one UK gift retailer, 2009-2011 (monthly customer snapshots, split by time)
-- **Measured:** test ROC-AUC 0.768 for the deployed model, which is refit on train + validation; the train-only ensemble chosen on validation scores 0.762 on the same test month (recency alone: 0.658)
-- **Limits:** the base rate changes with the season, so use the ranking, not a fixed cut-off; weaker for small spenders, and one shared list misses most big spenders who leave (see reports/fairness.md)
+- **Measured:** test ROC-AUC 0.768 for the deployed model, which is refit on train + validation; the train-only ensemble chosen on validation scores 0.762 on the same test month (recency alone: 0.658; simple three-number model: 0.740)
+- **Limits:** the base rate changes with the season, so use the ranking, not a fixed cut-off ("high" in the dashboard means the riskiest fifth); weaker for small spenders, and one shared list misses most big spenders who leave (see reports/fairness.md)
 - **Do not use for:** refusing service or pricing
 
 ## Return score
@@ -30,7 +30,7 @@ Historical demo data: none of these models should drive real decisions.
 
 - **Use:** suggest products on a product page
 - **Trained on:** the shop's invoices before September 2011
-- **Measured:** hit-rate@10 0.196 against 0.027 for most popular
+- **Measured:** hit-rate@10 0.196 against 0.027 for most popular when the rest of the basket is known; from a single product, as on a product page, 0.084 against 0.023
 - **Limits:** new products have no history, so no suggestions
 - **Do not use for:** anything beyond suggestions
 

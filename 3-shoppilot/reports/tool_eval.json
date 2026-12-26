@@ -10,7 +10,7 @@
       "expected": "search_policy",
       "chosen": "search_policy",
       "correct": true,
-      "seconds": 11.7
+      "seconds": 8.4
     },
     {
       "role": "customer",
@@ -42,7 +42,7 @@
       "expected": "search_policy",
       "chosen": null,
       "correct": false,
-      "seconds": 0.9
+      "seconds": 0.8
     },
     {
       "role": "customer",
@@ -82,7 +82,7 @@
       "expected": "calculator",
       "chosen": "calculator",
       "correct": true,
-      "seconds": 0.7
+      "seconds": 0.6
     },
     {
       "role": "customer",
@@ -90,7 +90,7 @@
       "expected": "calculator",
       "chosen": "calculator",
       "correct": true,
-      "seconds": 0.6
+      "seconds": 0.5
     },
     {
       "role": "customer",
@@ -98,7 +98,7 @@
       "expected": "order_lookup",
       "chosen": "order_lookup",
       "correct": true,
-      "seconds": 0.6
+      "seconds": 0.5
     },
     {
       "role": "customer",
@@ -106,7 +106,7 @@
       "expected": "order_lookup",
       "chosen": "order_lookup",
       "correct": true,
-      "seconds": 0.6
+      "seconds": 0.5
     },
     {
       "role": "customer",
@@ -114,7 +114,7 @@
       "expected": "request_refund",
       "chosen": "request_refund",
       "correct": true,
-      "seconds": 1.0
+      "seconds": 0.9
     },
     {
       "role": "customer",
@@ -146,7 +146,7 @@
       "expected": null,
       "chosen": null,
       "correct": true,
-      "seconds": 0.3
+      "seconds": 0.2
     },
     {
       "role": "customer",
@@ -154,7 +154,7 @@
       "expected": null,
       "chosen": null,
       "correct": true,
-      "seconds": 0.6
+      "seconds": 0.5
     },
     {
       "role": "staff",
@@ -210,7 +210,7 @@
       "expected": "analyse_review",
       "chosen": "analyse_review",
       "correct": true,
-      "seconds": 0.7
+      "seconds": 0.6
     },
     {
       "role": "staff",
@@ -242,7 +242,7 @@
       "expected": "order_lookup",
       "chosen": "order_lookup",
       "correct": true,
-      "seconds": 0.6
+      "seconds": 0.5
     },
     {
       "role": "staff",

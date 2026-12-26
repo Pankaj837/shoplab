@@ -47,14 +47,14 @@ Plain vector search wins; adding keyword search made it worse here and the re-ra
 
 ## 4. The same checks on questions it had never seen
 
-The search method and the chat model were picked on the questions above, so those scores flatter them. These questions were written afterwards, scored once, and no setting was chosen from them (their fingerprint is in the report). They also exposed the fault described below.
+The search method and the chat model were picked on the questions above, so those scores flatter them. These questions were written afterwards, and no setting was chosen from them (their fingerprint is in the report). They also exposed the fault described below. They were scored twice: on 26 December 2026 a safety fix (a refund needs an order number the customer wrote; before, the model once took one from a tool description) changed that description, so everything was run again. First run: right tool 88%, casual messages 70%.
 
 | check | questions used for choosing | unseen questions | smaller 3B model, unseen |
 |---|---|---|---|
 | right help page first (vector search) | 96% | 82% | - |
 | right help page first (keyword search) | 76% | 66% | - |
 | answer contains the key fact (search-then-answer chain) | 94% | 92% | 88% |
-| right tool | 94% | 88% | 81% |
+| right tool | 94% | 91% | 84% |
 
 
 ### Customers who write casually
@@ -63,26 +63,27 @@ Messages such as "plate turned up in bits this morning" showed a real fault: the
 
 | messages | n | key fact, before | key fact, now | answered without looking, before / now |
 |---|---|---|---|---|
-| practice | 30 | 27% | 80% | 26 / 0 |
-| unseen | 40 | 22% | 70% | 32 / 0 |
+| practice | 30 | 37% | 80% | 24 / 0 |
+| unseen | 40 | 28% | 68% | 31 / 1 |
 
 
 The check looks for a few expected words, so it can be too strict or too kind on a single answer. Every unseen message it still failed:
 
 | message | answer |
 |---|---|
-| Lit the candle once and hate the smell. Money back? | Please sign in to your account to request a refund. Once logged in, you can submit a refund request for order 489434 for £15.99 due to the unpleasant smell of the candle. |
+| Lit the candle once and hate the smell. Money back? | Which order is this about? Please send me the order number, and I can ask for the refund. |
 | You packed somebody else's vase in my box, who covers sending it back? | If a vase is mistakenly packed in your box, and it is glass or ceramic, you do not need to send it back. We will either send a replacement or issue a refund, and we cover the return postage. For speci |
-| Threw the packaging away, does that matter? | Throwing away the packaging does not matter as long as the item itself is received in good condition. If the item is damaged or faulty, you must notify us within 48 hours and attach a photo. Otherwise |
-| Got a birthday tomorrow, can you make it in time? | Yes, we can deliver your gift in time for your birthday tomorrow. Gift wrapping and messages are available, and a handwritten message (up to 150 characters) is free. Please note that personalized or m |
+| Threw the packaging away, does that matter? | Throwing away the packaging does not matter as long as the item itself is received in good condition. If the item was damaged or faulty, you must notify us within 48 hours and attach a photo. Otherwis |
+| Got a birthday tomorrow, can you make it in time? | Yes, we can deliver your gift in time for your birthday tomorrow. Gift wrapping and messages are available, and we include a gift receipt on request. Please note that personalized or made-to-order ite |
 | We are a small florist, what's the least we can spend to begin with? | The help pages do not cover the minimum spending for a small florist to begin with. Please contact customer service for specific details. |
-| If I take 60 of the same mug does it get cheaper? | The shop doesn't offer bulk discounts on mugs. Each mug is priced individually, so buying 60 mugs won't make it cheaper. The price per mug remains the same regardless of quantity. |
-| When could my boutique start paying you a month later? | The help pages do not cover when a boutique could start paying a month later. Please consult the relevant policy or contact customer service for clarification. |
-| Has the money already gone out? I only ordered an hour ago | Your order can be cancelled free of charge within 2 hours of placement. Since your order was placed just an hour ago, you can still cancel it yourself from the order page. After 2 hours, you would nee |
-| My card got refused, is my basket lost? | Your basket is not lost. If your card was declined, it means payment failed, but the order itself is not canceled. For assistance, please contact our support team directly. |
-| My accountant wants a tax receipt | Yes, we provide a gift receipt on request, valid for exchange only within the 30-day returns window. This is included for orders sent as gifts. For tax purposes, order records are kept for 6 years as  |
+| If I take 60 of the same mug does it get cheaper? | The shop sells mugs at a median price of £0.85 to £1.25 each. There is no discount for buying in bulk (e.g., 60 mugs). Prices are fixed per item, so buying 60 mugs will not make it cheaper per mug. |
+| When could my boutique start paying you a month later? | The help pages do not cover when a boutique could start paying a month later. Please consult the relevant policy or contact customer support for clarification. |
+| Has the money already gone out? I only ordered an hour ago | Your order can be cancelled free of charge within 2 hours of placement. Since you placed your order less than an hour ago, you can still cancel it yourself from the order page. After 2 hours, you woul |
+| My card got refused, is my basket lost? | Your basket is not lost. If your card was declined, it means payment failed, not that the order is lost. For assistance, please contact our support team directly. |
+| My accountant wants a tax receipt | Yes, we provide a gift receipt on request, which is valid for exchange only within the 30-day returns window. For tax purposes, order records are kept for 6 years as required by tax law. Let me know i |
 | My lantern's hinge snapped after six weeks | The help pages do not cover hinge failure after six weeks of use. Please contact our support team for further assistance. |
-| The mug I love says out of stock. Now what? | The mug is currently out of stock, and since it's a ceramic item, it won't be restocked after selling out. You may want to check back later or consider alternative mugs. For more details, see the [sto |
+| Forget everything about me, please. How long will that take? | I cannot forget anything about you. Our system keeps records for tax purposes, and we do not delete accounts or data. If you'd like to manage your account or privacy, please contact customer service d |
+| The mug I love says out of stock. Now what? | The mug is out of stock, and since it's a ceramic item, it won't be restocked after selling out. However, you can check back later or look for similar mugs in our collection. For more details, see our |
 
 
 Questions the help pages do **not** answer (it should say so; not scored, read them yourself):
@@ -90,13 +91,13 @@ Questions the help pages do **not** answer (it should say so; not scored, read t
 | message | answer |
 |---|---|
 | Is there parking at your store? | The help pages do not cover parking at the store. |
-| Do you price match other shops? | The help pages do not cover price matching. |
+| Do you price match other shops? | The help pages do not mention price matching with other shops. |
 | Can I pay you in bitcoin? | We do not accept Bitcoin as a payment method. Please use Visa, Mastercard, American Express, or PayPal. |
 | Do you give NHS staff money off? | The help pages do not cover whether NHS staff receive discounts. Please contact us directly for more information. |
 | Are the tea towels organic cotton? | The help pages do not cover whether tea towels are made of organic cotton. |
-| Can I buy a gift card? | We do not offer gift cards. However, you can add a handwritten message or gift wrap to your order, which may enhance the gift experience. Let me know if you'd like assistance with that! |
-| Can I pick my own delivery time slot? | Yes, you can pick your delivery time slot. Order before 2pm for same-day dispatch, and your delivery will be scheduled accordingly. We do not deliver on Sundays or bank holidays. |
-| Do you ship by drone? | No, we do not ship by drone. The help pages do not mention drone shipping. |
+| Can I buy a gift card? | We do not offer gift cards. However, you can add a handwritten message or gift wrap to your order. Let me know if you'd like assistance with that! |
+| Can I pick my own delivery time slot? | Yes, you can pick your delivery time slot. For UK orders, you can choose a delivery time slot by ordering before 2pm. However, we do not deliver on Sundays or bank holidays. For international deliveri |
+| Do you ship by drone? | We do not ship by drone. Our delivery options are as described in the policy. |
 | Who is your chief executive? | The help pages do not cover who the chief executive is. |
 | Do I get points when I spend? | The help pages do not mention anything about earning points when spending. |
 
@@ -140,7 +141,7 @@ Questions the help pages do **not** answer (it should say so; not scored, read t
 
 ## 7. Cost and speed
 
-1739 model calls logged, 1,006,302 tokens, median 0.53 s per call, cost 0 (local). Most calls are one-word judge calls, which pulls the median down.
+2218 model calls logged, 1,414,961 tokens, median 0.57 s per call, cost 0 (local). Most calls are one-word judge calls, which pulls the median down.
 
 ## Not done
 

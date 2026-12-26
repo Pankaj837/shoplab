@@ -67,7 +67,25 @@ elif page == "Customers":
     st.image(str(REPORTS / "seg_projections.png"))
     st.subheader("Look up one customer")
     cid = st.number_input("Customer id", min_value=0, value=12347, step=1)
-    st.json(serving.customer_profile(int(cid)))
+    with st.spinner("Loading the models (slow only the first time)..."):
+        who = serving.customer_profile(int(cid))
+    if "error" in who:
+        st.info(who["error"])
+    else:
+        st.write(f"**{who['segment']}** from {who['country']}: {who['orders']} orders worth £{who['revenue_gbp']:,.0f}, "
+                 f"from {who['first_order']} to {who['last_order']}.")
+        if who["active_last_180_days"]:
+            c = st.columns(3)
+            c[0].metric("Risk of leaving", who["churn_risk_band"], help="high = among the riskiest 20% of active customers")
+            c[1].metric("Riskier than this share of customers", f"{who['churn_risk_percentile']:.0%}")
+            c[2].metric("Likely spend, next 90 days", f"£{who['predicted_spend_next_90_days_gbp']:,.0f}")
+            st.write("What moves the risk score most for this customer:")
+            st.table(pd.DataFrame([{"fact": d["feature"].replace("_", " "), "value": f"{d['value']:,.4g}", "pushes": d["pushes"]}
+                                   for d in who["churn_drivers"]]))
+        else:
+            st.write(who["note"])
+        with st.expander("All numbers"):
+            st.json(who)
 
 elif page == "Churn risk":
     st.write("Active customers most likely to stop buying in the next 90 days. The score ranks customers; "
