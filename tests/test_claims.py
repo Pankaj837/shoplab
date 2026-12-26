@@ -55,6 +55,23 @@ def test_the_spend_decision_names_the_models_that_had_a_lower_validation_error()
             assert f"{m['model']} GBP {m['val_mae_gbp']:.0f}" in text, m["model"]
 
 
+def test_the_log_step_note_names_the_models_that_take_the_log_step():
+    for name in ("lightgbm", "xgboost", "catboost", "shap"):
+        pytest.importorskip(name)
+    import numpy as np
+
+    from src.storebrain import classification, regression
+    from src.storebrain.make_results import LOG_STEP_MODELS
+
+    def logs_season(model):
+        first = model.steps[0][1] if hasattr(model, "steps") else None
+        return hasattr(first, "steps") and getattr(first.steps[0][1], "func", None) is np.log1p
+    zoo, _ = regression.model_zoo()
+    models = {**{n: m for n, (m, _) in zoo.items() if not n.startswith("simple linear")},   # that one sees revenue_90 only
+              **{n: m for n, (m, _) in classification.zoo(1.0).items()}}
+    assert {n for n, m in models.items() if logs_season(m)} == LOG_STEP_MODELS
+
+
 def test_deep_learning_rows():
     near(report("reviewlens", "transformer_sentiment")["accuracy"], row("Review positive"), "DistilBERT", 0.5)
     rnn = report("reviewlens", "rnn_models")
