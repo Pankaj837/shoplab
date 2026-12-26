@@ -30,9 +30,11 @@ flowchart LR
 | Answer contains the key fact, unseen questions (fixed search-then-answer chain, not the agent) | **92%** of 50 questions | 81% to 97% | 88% with the 3B model |
 | Agent answer contains the key fact, unseen casually worded messages | **65%** of 40 messages | 50% to 78% | 9 of 40 before the fix below |
 
-"Unseen" questions were written after the assistant was final. On the questions used to choose the search method and the
-model the first three ShopPilot rows read 96%, 94% and 94%: scores on your own practice questions flatter you. Writing the new ones also
-showed that the model often answered casual messages ("plate turned up in bits this morning") without opening the help pages.
+"Unseen" questions were written after the assistant was final; a later safety fix (a refund needs an order number the
+customer wrote) changed it, so they were run again: right tool 88% and casual messages 68% the first time. On the
+questions used to choose the search method and the model the first three ShopPilot rows read 96%, 94% and 94%: scores on
+your own practice questions flatter you. Writing the new ones also showed that the model often answered casual messages
+("plate turned up in bits this morning") without opening the help pages.
 Now code, not the model, makes sure they are searched first ([details](3-shoppilot/RESULTS.md)).
 
 The range is what luck in the choice of test cases alone could give ([details](4-shipit/reports/uncertainty.md)).
