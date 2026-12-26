@@ -49,7 +49,8 @@ elif page == "Models":
     if (REPORTS / "clv_probabilistic.json").exists():
         clv = report("clv_probabilistic")
         st.subheader("A second method: how often does each customer buy, and have they left? (BG/NBD)")
-        st.write("Spend in pounds on the untouched test month. The shop uses the average of gradient boosting and BG/NBD, picked on an earlier month.")
+        st.write("Spend in pounds on the untouched test month. The shop uses the average of gradient boosting and BG/NBD: the lowest of these methods on an earlier month "
+                 "(a few models in the regression table above were lower there, but were not compared with it).")
         st.dataframe(pd.DataFrame(clv["spend"]["test"]).T.round(3), width="stretch")
         st.image(str(REPORTS / "clv_deciles.png"))
     for target in ("churned", "will_return"):

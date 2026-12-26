@@ -44,6 +44,34 @@ def test_machine_learning_rows():
     assert f"and {one['most popular items']['hit_rate_top_10']:.1%} recommending" in text
 
 
+def test_the_spend_decision_names_the_models_that_had_a_lower_validation_error():
+    from src.storebrain.make_results import clv_section
+    clv, reg = report("storebrain", "clv_probabilistic"), report("storebrain", "regression")
+    text = "\n".join(clv_section(clv, reg))
+    assert text in (ROOT / "1-storebrain" / "RESULTS.md").read_text(encoding="utf-8")
+    shipped = clv["spend"]["validation"]["average of those two"]["mae_gbp"]
+    for m in reg["leaderboard_validation"]:
+        if m["val_mae_gbp"] < shipped:                     # "lowest" holds only among the methods compared in section 3b
+            assert f"{m['model']} GBP {m['val_mae_gbp']:.0f}" in text, m["model"]
+
+
+def test_the_log_step_note_names_the_models_that_take_the_log_step():
+    for name in ("lightgbm", "xgboost", "catboost", "shap"):
+        pytest.importorskip(name)
+    import numpy as np
+
+    from src.storebrain import classification, regression
+    from src.storebrain.make_results import LOG_STEP_MODELS
+
+    def logs_season(model):
+        first = model.steps[0][1] if hasattr(model, "steps") else None
+        return hasattr(first, "steps") and getattr(first.steps[0][1], "func", None) is np.log1p
+    zoo, _ = regression.model_zoo()
+    models = {**{n: m for n, (m, _) in zoo.items() if not n.startswith("simple linear")},   # that one sees revenue_90 only
+              **{n: m for n, (m, _) in classification.zoo(1.0).items()}}
+    assert {n for n, m in models.items() if logs_season(m)} == LOG_STEP_MODELS
+
+
 def test_deep_learning_rows():
     near(report("reviewlens", "transformer_sentiment")["accuracy"], row("Review positive"), "DistilBERT", 0.5)
     rnn = report("reviewlens", "rnn_models")
@@ -72,6 +100,30 @@ def test_assistant_rows():
     practised = [report("shoppilot", "rag_eval")["results"]["vector (Chroma)"]["hit@1"], report("shoppilot", "tool_eval")["accuracy"],
                  report("shoppilot", "answer_eval")["key_fact_rate"]]
     assert "read {:.0%}, {:.0%} and {:.0%}".format(*practised) in README
+
+
+def test_a_chat_answer_counts_only_when_it_gives_the_fact():
+    from src.shoppilot.key_facts import has_key_fact
+    tracking = ["tracking number", "emailed on dispatch"]                  # shipping-uk: "Every parcel has a tracking number"
+    assert not has_key_fact("I don't have access to real-time tracking or location data for your orders.", tracking)
+    assert not has_key_fact("The help pages do not cover tracking your box's current location.", tracking)
+    assert has_key_fact("Every parcel has a Tracking Number, emailed on dispatch.", tracking)
+    assert not has_key_fact("We will handle it with care.", ["hand wash", "by hand"])
+    assert not has_key_fact("A refund of £15.99 for order 489434.", ["15 percent", "15%"])
+    assert has_key_fact("The unit price falls by about 15% at 48 units.", ["15 percent", "15%"])
+
+
+def test_the_chat_scores_are_the_stored_answers_scored_with_the_key_phrases():
+    from src.shoppilot.key_facts import has_key_fact, has_phrase
+    for name, rep in (("chat_practice", "chat_practice_eval"), ("chat_unseen", "chat_eval")):
+        questions = json.loads((ROOT / "3-shoppilot" / f"{name}.json").read_text(encoding="utf-8"))["on_the_pages"]
+        for q in questions:                                                     # repeating the question back earns nothing
+            assert not any(has_phrase(q["question"], w) for w in q["any_of"]), q["question"]
+        stored = report("shoppilot", rep)
+        for block in (stored["without the rule"], stored["with the rule"]):
+            scored = [has_key_fact(r["answer"], q["any_of"]) for r, q in zip(block["rows"], questions, strict=True)]
+            assert [r["has_key_fact"] for r in block["rows"]] == scored, name
+            assert block["key_fact_rate"] == sum(scored) / len(scored), name
 
 
 @pytest.mark.parametrize("task,start", [

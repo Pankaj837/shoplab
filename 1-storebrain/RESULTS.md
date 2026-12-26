@@ -51,6 +51,8 @@ Split by time: train on snapshots up to March 2011, choose on June 2011, test on
 
 Honest reading: predicting one customer's spend is hard here. These models beat the average by a wide margin but gradient boosting alone is not clearly better than the simple rule; the test window is the Christmas peak, which the training months do not contain in full. Section 3b adds a second method that does better.
 
+**Known issue.** The log step used before the linear, kernel, distance and neural models (`log_scaled`: log1p, then standardise) is also applied to `season_sin` and `season_cos`, which lie between -1 and 1. log1p keeps their order but stretches values near -1 (the July and October 2010 training months become about -10 and -14), so those two features are distorted for these models: multiple linear, polynomial + ridge and SVR here, and logistic regression, k-nearest neighbours, both SVMs, naive Bayes and the neural network in section 5. Tree models (and their averages), the one-feature linear model, BG/NBD and the deployed LightGBM models do not use that step, so the headline churn ROC-AUC is not affected. The affected scores have not been re-run without the step.
+
 **Polynomial regression: bulk discount.** Unit price relative to the product's usual price, against quantity on the line (250,000 lines, 5-fold CV grouped by product). Best polynomial (degree 5) R2 = 0.143; a depth-2 decision tree R2 = 0.134. The discount is a step, not a smooth curve:
 
 | quantity on the line | median relative price |
@@ -116,7 +118,7 @@ Test:
 | average minus deployed LightGBM | -40.826 | -63 to -23 | yes |
 | average minus rule | -38.661 | -90 to 8 | no |
 
-**Decision.** On the validation month the average of the two methods had the lowest pound error (by a margin within noise over gradient boosting alone), so the API and dashboard show that average (test MAE GBP 582, against GBP 623 for gradient boosting alone once it was refit on validation data, and GBP 621 for the simple rule). On the test month the average is clearly better than gradient boosting alone, and its edge over the simple rule is within noise (range -90 to 8). BG/NBD alone scored GBP 564 on the test month. It was not chosen, because its validation error was higher, and picking a method after seeing the test month would be choosing on the test set.
+**Decision.** Of the methods compared in this section, the average of the two had the lowest pound error on the validation month (by a margin within noise over gradient boosting alone), so the API and dashboard show that average (test MAE GBP 582, against GBP 623 for gradient boosting alone once it was refit on validation data, and GBP 621 for the simple rule). On the test month the average is clearly better than gradient boosting alone, and its edge over the simple rule is within noise (range -90 to 8). BG/NBD alone scored GBP 564 on the test month. It was not chosen, because its validation error was higher, and picking a method after seeing the test month would be choosing on the test set. It is not the lowest validation error overall: some section 3 models were lower there (average of 4 tree ensembles GBP 367, CatBoost GBP 367, LightGBM GBP 369, random forest GBP 379, against GBP 381), but they were not part of this comparison.
 
 On the validation month gradient boosting is fitted on the training months only, because the shipped copy has already seen that month.
 
@@ -193,7 +195,7 @@ Positive rate: train 15%, validation 15%, test 17%.
 | kernel SVM (rbf) | 0.766 | 0.330 | 0.451 | 0.600 |
 | decision tree | 0.765 | 0.406 | 0.458 | 0.100 |
 
-**Winner on validation:** ensemble (rank average of top 3). Untouched test set: ROC-AUC 0.778, PR-AUC 0.471 (base rate 17%), precision 0.39, recall 0.55, F1 0.46. Of the 20% of customers ranked highest, 43% really were positive (2.5x better than chance). One feature alone (return_lines) gets ROC-AUC 0.728. The deployed model is the tuned LightGBM (single model, easier to ship than the ensemble): test ROC-AUC 0.778. Best 5-fold grid search (grouped by customer) AUC 0.789 with {'learning_rate': 0.03, 'min_child_samples': 60, 'n_estimators': 400, 'num_leaves': 7}.
+**Winner on validation:** ensemble (rank average of top 3). Untouched test set: ROC-AUC 0.778, PR-AUC 0.471 (base rate 17%), precision 0.39, recall 0.55, F1 0.46. Of the 20% of customers ranked highest, 43% really were positive (2.5x better than chance). One feature alone (return_lines) gets ROC-AUC 0.728. The deployed model is the tuned LightGBM (single model, easier to ship than the ensemble): test ROC-AUC 0.778. Best 5-fold grid search (grouped by customer) AUC 0.789 with {'learning_rate': 0.03, 'min_child_samples': 60, 'n_estimators': 400, 'num_leaves': 7}. Known issue: neural network (PyTorch) and linear SVM in this ensemble take the log step on the season features (section 3), so its score carries that issue; the deployed model does not.
 
 Top SHAP features: return_lines (0.3965), season_cos (0.2878), season_sin (0.192), revenue_180 (0.1879), recency_days (0.1799), tenure_days (0.1651), revenue_90 (0.1528), return_unit_ratio (0.1503)
 

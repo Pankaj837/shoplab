@@ -10,6 +10,18 @@ from src.common.paths import MODELS, ROOT
 from src.common.report import load_json
 from src.storebrain.data import FEATURES, build_split, load_tables
 
+# Models whose pipeline starts with modeling.log_scaled(), which also takes log1p of season_sin / season_cos (see LOG_STEP_NOTE)
+LOG_STEP_MODELS = {"multiple linear", "polynomial (deg 2) + ridge", "SVR (rbf)", "logistic regression", "k-nearest neighbours",
+                   "linear SVM", "kernel SVM (rbf)", "naive Bayes", "neural network (PyTorch)"}
+LOG_STEP_NOTE = (
+    "**Known issue.** The log step used before the linear, kernel, distance and neural models (`log_scaled`: log1p, then "
+    "standardise) is also applied to `season_sin` and `season_cos`, which lie between -1 and 1. log1p keeps their order but "
+    "stretches values near -1 (the July and October 2010 training months become about -10 and -14), so those two features are "
+    "distorted for these models: multiple linear, polynomial + ridge and SVR here, and logistic regression, k-nearest neighbours, "
+    "both SVMs, naive Bayes and the neural network in section 5. Tree models (and their averages), the one-feature linear model, "
+    "BG/NBD and the deployed LightGBM models do not use that step, so the headline churn ROC-AUC is not affected. The affected "
+    "scores have not been re-run without the step.")
+
 
 def deployed_test_auc() -> dict:
     """Test score of the models that are really served (the leaderboard's test score belongs to the winner)."""
@@ -19,7 +31,7 @@ def deployed_test_auc() -> dict:
             for t in ("churned", "will_return")}
 
 
-def clv_section(clv):
+def clv_section(clv, reg):
     """Section 3b: the BG/NBD + Gamma-Gamma comparison, written from reports/clv_probabilistic.json."""
     def spend_rows(split):
         return [{"method": k, "MAE (GBP)": v["mae_gbp"], "RMSE (GBP)": v["rmse_gbp"],
@@ -35,6 +47,9 @@ def clv_section(clv):
     pop, notes = clv["population"]["test"], clv["notes"]
     r, alpha, a, b = pop["bgnbd_r_alpha_a_b"]
     churn_t = clv["churn"]["test"]
+    shipped_val = clv["spend"]["validation"]["average of those two"]["mae_gbp"]
+    lower = sorted((m for m in reg["leaderboard_validation"] if m["val_mae_gbp"] < shipped_val), key=lambda m: m["val_mae_gbp"])
+    lower_text = ", ".join(f"{m['model']} GBP {m['val_mae_gbp']:.0f}" for m in lower)
     return [
         "## 3b. A second way to value customers: BG/NBD + Gamma-Gamma", "",
         "Retail analysts often use a probabilistic model instead of machine learning for this question. BG/NBD says: a customer "
@@ -46,7 +61,7 @@ def clv_section(clv):
         "**Untouched test month (September 2011):**", "", table(spend_rows("test")),
         "Customers are a noisy sample, so each difference in average error was resampled (2,000 times, customers drawn with replacement):", "",
         "Validation:", "", table(gap_rows("validation")), "Test:", "", table(gap_rows("test")),
-        "**Decision.** On the validation month the average of the two methods had the lowest pound error "
+        "**Decision.** Of the methods compared in this section, the average of the two had the lowest pound error on the validation month "
         f"({'clearly' if clv['mae_difference']['validation']['average minus deployed LightGBM']['clearly_different'] else 'by a margin within noise'} "
         "over gradient boosting alone), so the API and dashboard "
         f"show that average (test MAE GBP {clv['spend']['test']['average of those two']['mae_gbp']:.0f}, "
@@ -59,7 +74,9 @@ def clv_section(clv):
         f"(range {clv['mae_difference']['test']['average minus rule']['low']:.0f} to {clv['mae_difference']['test']['average minus rule']['high']:.0f}). "
         f"BG/NBD alone scored GBP {clv['spend']['test']['BG/NBD + Gamma-Gamma']['mae_gbp']:.0f} on the test month. "
         "It was not chosen, because its validation error was higher, and picking a method after seeing the test month would be "
-        "choosing on the test set.", "",
+        "choosing on the test set."
+        + (f" It is not the lowest validation error overall: some section 3 models were lower there ({lower_text}, against "
+           f"GBP {shipped_val:.0f}), but they were not part of this comparison." if lower else ""), "",
         "On the validation month gradient boosting is fitted on the training months only, because the shipped copy has "
         "already seen that month.", "",
         "What else was learned:",
@@ -134,13 +151,14 @@ def main():
            "Honest reading: predicting one customer's spend is hard here. These models beat the average by a wide margin "
            "but gradient boosting alone is not clearly better than the simple rule; the test window is the Christmas peak, which the "
            "training months do not contain in full. Section 3b adds a second method that does better.", "",
+           LOG_STEP_NOTE, "",
            "**Polynomial regression: bulk discount.** "
            f"Unit price relative to the product's usual price, against quantity on the line ({reg['bulk_discount']['lines_used']:,} lines, 5-fold CV grouped by product). "
            f"Best polynomial (degree {reg['bulk_discount']['best_degree']}) R2 = {reg['bulk_discount']['cv_r2_polynomial_by_degree'][str(reg['bulk_discount']['best_degree'])]:.3f}; "
            f"a depth-2 decision tree R2 = {reg['bulk_discount']['cv_r2_tree_depth2']:.3f}. The discount is a step, not a smooth curve:", "",
            table([{"quantity on the line": k, "median relative price": v} for k, v in reg["bulk_discount"]["median_relative_price_by_quantity"].items()]), ""]
 
-    md += clv_section(L("clv_probabilistic"))
+    md += clv_section(L("clv_probabilistic"), reg)
     md += ["## 4. Time series: next week's revenue", "",
            f"Rolling one-week-ahead forecast for the last {fc['test_weeks']} full weeks ({fc['test_from']} to {fc['test_to']}).", "",
            table(fc["leaderboard"], ["model", "mae_kgbp", "smape"], rename={"mae_kgbp": "MAE (thousand GBP)"}),
@@ -166,7 +184,10 @@ def main():
                f"Of the 20% of customers ranked highest, {tm['precision_top20pct']:.0%} really were positive ({tm['lift_top20pct']:.1f}x better than chance). "
                f"One feature alone ({c['one_feature_baseline']}) gets ROC-AUC {c['test_auc_of_one_feature_baseline']:.3f}. "
                f"The deployed model is the tuned LightGBM (single model, easier to ship than the ensemble): test ROC-AUC {served[target]:.3f}. "
-               f"Best 5-fold grid search (grouped by customer) AUC {c['grid_best_cv_auc']:.3f} with {c['grid_best_params']}.", "",
+               f"Best 5-fold grid search (grouped by customer) AUC {c['grid_best_cv_auc']:.3f} with {c['grid_best_params']}."
+               + (f" Known issue: {' and '.join(hit)} in this ensemble take the log step on the season features (section 3), so "
+                  "its score carries that issue; the deployed model does not."
+                  if (hit := [n for n in c["ensemble_members"] if n in LOG_STEP_MODELS]) and c["winner"].startswith("ensemble") else ""), "",
                "Top SHAP features: " + ", ".join(f"{k} ({v})" for k, v in c["shap_top_features"].items()), "", *extra]
 
     md += ["## 6. Customer groups", "",

@@ -14,9 +14,10 @@
    "doc": "returns",
    "any_of": [
     "opened candles",
-    "cannot",
-    "can't",
-    "unless"
+    "cannot be returned",
+    "can't be returned",
+    "unless they are faulty",
+    "unless it is faulty"
    ]
   },
   {
@@ -32,8 +33,9 @@
    "question": "You packed somebody else's vase in my box, who covers sending it back?",
    "doc": "returns",
    "any_of": [
-    "free",
-    "prepaid"
+    "prepaid",
+    "free return label",
+    "free label"
    ]
   },
   {
@@ -77,7 +79,8 @@
    "question": "How do I see where my box is right now?",
    "doc": "shipping-uk",
    "any_of": [
-    "tracking"
+    "tracking number",
+    "emailed on dispatch"
    ]
   },
   {
@@ -110,8 +113,8 @@
    "doc": "shipping-international",
    "any_of": [
     "true value",
-    "cannot",
-    "can't"
+    "cannot declare",
+    "can't declare"
    ]
   },
   {
@@ -119,7 +122,12 @@
    "question": "If I spend 450 pounds and live in Spain is the post on you?",
    "doc": "shipping-international",
    "any_of": [
-    "free"
+    "ship free",
+    "free to the eu",
+    "free shipping to the eu",
+    "free delivery to the eu",
+    "400 pounds",
+    "£400"
    ]
   },
   {
@@ -135,7 +143,10 @@
    "question": "If I take 60 of the same mug does it get cheaper?",
    "doc": "wholesale",
    "any_of": [
-    "15"
+    "15 percent",
+    "15%",
+    "15 per cent",
+    "48 units"
    ]
   },
   {
@@ -152,7 +163,7 @@
    "doc": "wholesale",
    "any_of": [
     "3 orders",
-    "30 days"
+    "three orders"
    ]
   },
   {
@@ -160,7 +171,11 @@
    "question": "Has the money already gone out? I only ordered an hour ago",
    "doc": "payment",
    "any_of": [
-    "dispatch"
+    "charged when",
+    "charged at dispatch",
+    "charged on dispatch",
+    "not when it is placed",
+    "not when the order is placed"
    ]
   },
   {
@@ -176,9 +191,9 @@
    "question": "My accountant wants a tax receipt",
    "doc": "payment",
    "any_of": [
+    "vat invoice",
     "dispatch email",
-    "every dispatch",
-    "attached"
+    "every dispatch"
    ]
   },
   {
@@ -186,7 +201,9 @@
    "question": "Is the tax already in the price I see? I'm in Manchester",
    "doc": "payment",
    "any_of": [
-    "20"
+    "20 percent",
+    "20%",
+    "20 per cent"
    ]
   },
   {
@@ -212,7 +229,8 @@
    "doc": "damaged-or-missing",
    "any_of": [
     "10 working days",
-    "search"
+    "open a search",
+    "search with the carrier"
    ]
   },
   {
@@ -229,7 +247,8 @@
    "question": "It says dispatched but I don't want it any more",
    "doc": "cancellations",
    "any_of": [
-    "refuse",
+    "refuse the delivery",
+    "refuse delivery",
     "returns policy"
    ]
   },
@@ -246,8 +265,10 @@
    "question": "My little one keeps grabbing the lantern when it's lit",
    "doc": "care-candles-lanterns",
    "any_of": [
-    "reach",
-    "hot"
+    "out of reach",
+    "get hot",
+    "gets hot",
+    "heat-proof"
    ]
   },
   {
@@ -264,7 +285,10 @@
    "question": "Fancy cup with a shiny gold edge, how do I wash it?",
    "doc": "care-ceramics-glass",
    "any_of": [
-    "hand"
+    "hand wash",
+    "hand-wash",
+    "hand washed",
+    "by hand"
    ]
   },
   {
@@ -273,6 +297,8 @@
    "doc": "care-ceramics-glass",
    "any_of": [
     "by hand",
+    "hand wash",
+    "hand washed",
     "not dishwasher"
    ]
   },

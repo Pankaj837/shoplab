@@ -8,6 +8,10 @@ from src.storebrain.data import FEATURES
 
 def log_scaled():
     """log1p then standardise: what linear, distance-based and neural models need."""
+    # Known issue: this also takes log1p of season_sin / season_cos, which lie in [-1, 1], so values near -1 become large
+    # negative numbers. It touches only the all-feature models built on this step (linear, polynomial, SVR/SVM, KNN, naive
+    # Bayes, MLP), not the tree models or the deployed LightGBM. Left as it is so the committed results still match the code
+    # (1-storebrain/RESULTS.md, section 3).
     return make_pipeline(FunctionTransformer(np.log1p, feature_names_out="one-to-one"), StandardScaler())
 
 

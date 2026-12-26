@@ -47,7 +47,7 @@ Plain vector search wins; adding keyword search made it worse here and the re-ra
 
 ## 4. The same checks on questions it had never seen
 
-The search method and the chat model were picked on the questions above, so those scores flatter them. These questions were written afterwards, and no setting was chosen from them (their fingerprint is in the report). They also exposed the fault described below. They were scored twice: on 26 December 2026 a safety fix (a refund needs an order number the customer wrote; before, the model once took one from a tool description) changed that description, so everything was run again. First run: right tool 88%, casual messages 70%.
+The search method and the chat model were picked on the questions above, so those scores flatter them. These questions were written afterwards, and no setting was chosen from them (their fingerprint is in the report). They also exposed the fault described below. They were scored twice: on 26 December 2026 a safety fix (a refund needs an order number the customer wrote; before, the model once took one from a tool description) changed that description, so everything was run again. First run: right tool 88%, casual messages 68% (27 of 40, same key phrases).
 
 | check | questions used for choosing | unseen questions | smaller 3B model, unseen |
 |---|---|---|---|
@@ -63,11 +63,11 @@ Messages such as "plate turned up in bits this morning" showed a real fault: the
 
 | messages | n | key fact, before | key fact, now | answered without looking, before / now |
 |---|---|---|---|---|
-| practice | 30 | 37% | 80% | 24 / 0 |
-| unseen | 40 | 28% | 68% | 31 / 1 |
+| practice | 30 | 33% | 77% | 24 / 0 |
+| unseen | 40 | 22% | 65% | 31 / 1 |
 
 
-The check looks for a few expected words, so it can be too strict or too kind on a single answer. Every unseen message it still failed:
+The check looks for one of a few key phrases from the help page, as whole words (`key_facts.py`), so a right answer worded differently counts as a miss. The first version took loose words ("tracking", "can't", "hand") and so also counted answers such as "I don't have access to real-time tracking"; the phrases were then made specific and the stored answers scored again without running the model (the report keeps both fingerprints). Every unseen message it still failed:
 
 | message | answer |
 |---|---|
@@ -75,6 +75,7 @@ The check looks for a few expected words, so it can be too strict or too kind on
 | You packed somebody else's vase in my box, who covers sending it back? | If a vase is mistakenly packed in your box, and it is glass or ceramic, you do not need to send it back. We will either send a replacement or issue a refund, and we cover the return postage. For speci |
 | Threw the packaging away, does that matter? | Throwing away the packaging does not matter as long as the item itself is received in good condition. If the item was damaged or faulty, you must notify us within 48 hours and attach a photo. Otherwis |
 | Got a birthday tomorrow, can you make it in time? | Yes, we can deliver your gift in time for your birthday tomorrow. Gift wrapping and messages are available, and we include a gift receipt on request. Please note that personalized or made-to-order ite |
+| How do I see where my box is right now? | The help pages do not cover tracking your box's current location. Please check the delivery tracking link provided in your order confirmation email or contact our support team for assistance. |
 | We are a small florist, what's the least we can spend to begin with? | The help pages do not cover the minimum spending for a small florist to begin with. Please contact customer service for specific details. |
 | If I take 60 of the same mug does it get cheaper? | The shop sells mugs at a median price of £0.85 to £1.25 each. There is no discount for buying in bulk (e.g., 60 mugs). Prices are fixed per item, so buying 60 mugs will not make it cheaper per mug. |
 | When could my boutique start paying you a month later? | The help pages do not cover when a boutique could start paying a month later. Please consult the relevant policy or contact customer support for clarification. |
