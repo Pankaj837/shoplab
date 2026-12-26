@@ -10,9 +10,9 @@ import pandas as pd
 import shap
 
 from src.common.paths import MODELS
+from src.storebrain import lookup
 from src.storebrain.clv_probabilistic import predict_table, purchase_days
 from src.storebrain.data import FEATURES, connect, latest_features, load_tables
-from src.storebrain.words import word_forms
 
 HIGH_RISK_TOP = 0.20           # "high" = the riskiest 20% of active customers. The score is for ranking, not a probability.
 
@@ -90,24 +90,12 @@ def customer_profile(customer_id: int) -> dict:
 
 def recommend(stock_code: str, n: int = 5) -> list:
     """Products customers also bought together with this one."""
-    rec = _state()["rec"]
-    code = str(stock_code).strip().upper()
-    if code not in rec["neighbours"]:
-        return []
-    return [{"stock_code": c, "description": rec["names"].get(c, "?"), "similarity": round(s, 3)}
-            for c, s in rec["neighbours"][code][:n]]
+    return lookup.together(_state()["rec"], stock_code, n)
 
 
 def find_product(text: str, n: int = 5) -> list:
-    """Look a product up by words in its description; "teacups" also finds "teacup", "boxes" also "box"."""
-    products = _state()["products"]
-    words = text.upper().split()
-    mask = np.ones(len(products), dtype=bool)
-    for w in words:
-        mask &= np.any([products["description"].str.contains(f, regex=False).values for f in word_forms(w)], axis=0)
-    hits = products[mask].sort_values("units_sold", ascending=False).head(n)
-    return [{"stock_code": r.stock_code, "description": r.description, "median_price_gbp": round(r.median_price, 2)}
-            for r in hits.itertuples()]
+    """Look a product up by words in its description."""
+    return lookup.search(_state()["products"], text, n)
 
 
 def top_churn_risk(n: int = 20) -> pd.DataFrame:

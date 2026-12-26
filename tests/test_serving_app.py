@@ -39,10 +39,10 @@ def test_every_dashboard_page_renders():
     from streamlit.testing.v1 import AppTest
     at = AppTest.from_file(str(ROOT / "src" / "storebrain" / "app.py"), default_timeout=180).run()
     assert not at.exception, at.exception
-    pages = at.sidebar.radio[0].options
+    pages = at.radio[0].options
     assert len(pages) >= 5
     for page in pages:
-        at.sidebar.radio[0].set_value(page).run()
+        at.radio[0].set_value(page).run()
         assert not at.exception, f"{page}: {at.exception}"
 
 
@@ -75,7 +75,7 @@ def test_chat_app_only_staff_can_approve_a_refund(tmp_path, monkeypatch):
     assert not [b for b in at.button if b.label in ("Approve", "Refuse")]          # the customer cannot decide
     assert orders.refunded_so_far("489434", tmp_path / "refunds.db") == 0
 
-    at.sidebar.radio[0].set_value("staff").run()
+    at.radio[0].set_value("staff").run()
     approve = next(b for b in at.button if b.label == "Approve")
     assert approve.disabled                                                        # a name is required
     at.sidebar.text_input[0].set_value("Asha").run()

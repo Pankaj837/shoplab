@@ -83,6 +83,7 @@ Needs Ubuntu (WSL2 works) with Python 3.12, about 20 GB of disk and, for the tra
 
 ```bash
 setup/py.sh -m streamlit run src/storebrain/app.py      # sales dashboard
+streamlit run demo/streamlit_app.py --server.address 127.0.0.1   # small version: no data download or training (pip install -r demo/requirements.txt)
 setup/py.sh -m streamlit run src/reviewlens/app.py      # review models
 setup/start-ollama.sh && setup/py.sh -m streamlit run src/shoppilot/app.py   # AI help desk
 ```

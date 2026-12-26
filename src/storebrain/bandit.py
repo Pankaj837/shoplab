@@ -5,10 +5,9 @@ rates, so the algorithm must explore a little and exploit what it learns.
 The clicks are SIMULATED (we have no real click data). Say so everywhere this is shown.
 Run:  setup/py.sh -m src.storebrain.bandit
 """
-import matplotlib.pyplot as plt
 import numpy as np
 
-from src.common.report import save_fig, save_json
+from src.common.report import plt, save_fig, save_json
 
 OFFERS = ["free postage", "10% off", "bundle of 3", "new arrivals", "gift wrap", "flash sale"]
 TRUE_RATES = np.array([0.040, 0.050, 0.070, 0.045, 0.030, 0.055])   # hidden from the algorithms

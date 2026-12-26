@@ -1,0 +1,4 @@
+# Python 3.12: the small online demo of StoreBrain
+numpy==2.5.4
+pandas==3.1.2
+streamlit==1.68.0
