@@ -25,7 +25,7 @@ flowchart LR
 | Which customers will stop buying (next 90 days) | ROC-AUC **0.768** (deployed model; **0.762** for the train-only ensemble) | 0.749 to 0.784 | 0.740 for a simple three-number model, 0.658 using only "days since last order" |
 | What a customer will spend (next 90 days) | average error **£582** (two methods averaged) | £90 better to £8 worse than the simple rule: **may be luck** | £621 "same as last 90 days", £878 "the average" |
 | Product recommendations: a hidden product is in the top 10 | **19.6%** knowing the rest of the basket; 8.4% from one product, as on a product page | 18.2% to 21.0% (first number) | 2.7% and 2.3% recommending bestsellers |
-| Review positive or negative | **93.6%** (DistilBERT) | 92.9% to 94.2% | 89.2% TF-IDF, 87.9% best recurrent network |
+| Review positive or negative | **93.6%** (DistilBERT) | 92.9% to 94.2% | 89.2% TF-IDF, 87.9% best recurrent network on validation (GRU) |
 | Clothing photos, 10 classes | **93.9%** (ResNet18) | 93.5% to 94.4% | 92.9% own CNN, 83.9% pixels + regression |
 | Finding the right help page (first result), unseen questions | **82%** vector search | 69% to 90% | 66% keyword search |
 | Agent picks the right tool, unseen requests | **91%** of 32 requests | 76% to 97% | 84% with a smaller 3B model |
@@ -94,7 +94,7 @@ setup/start-ollama.sh && setup/py.sh -m streamlit run src/shoppilot/app.py   # A
 Free. Paid services are refused unless switched on by hand: see [COSTS.md](COSTS.md).
 
 ## Limitations
-- The AWS parts and the container are **written and checked on a laptop, never deployed**.
+- The AWS parts were checked on a laptop, and GitHub builds and starts the container; **neither was ever deployed**.
 - Offer clicks and the A/B test are **simulated**. Help pages, test questions and support tickets are **invented**.
 - Reviews and clothing photos are public datasets that do not come from this shop.
 - The shop data is from 2009-2011.

@@ -29,7 +29,7 @@ Historical demo data: none of these models should drive real decisions.
 ## Bought-together recommender
 
 - **Use:** suggest products on a product page
-- **Trained on:** the shop's invoices before September 2011
+- **Trained on:** all of the shop's invoices; the scores below come from a copy trained only on invoices before September 2011
 - **Measured:** hit-rate@10 0.196 against 0.027 for most popular when the rest of the basket is known; from a single product, as on a product page, 0.084 against 0.023
 - **Limits:** new products have no history, so no suggestions
 - **Do not use for:** anything beyond suggestions
