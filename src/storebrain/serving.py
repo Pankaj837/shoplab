@@ -12,6 +12,7 @@ import shap
 from src.common.paths import MODELS
 from src.storebrain.clv_probabilistic import predict_table, purchase_days
 from src.storebrain.data import FEATURES, connect, latest_features, load_tables
+from src.storebrain.words import word_forms
 
 HIGH_RISK_TOP = 0.20           # "high" = the riskiest 20% of active customers. The score is for ranking, not a probability.
 
@@ -103,8 +104,7 @@ def find_product(text: str, n: int = 5) -> list:
     words = text.upper().split()
     mask = np.ones(len(products), dtype=bool)
     for w in words:
-        forms = {w} | {w[:-len(end)] for end in ("S", "ES") if w.endswith(end) and not w.endswith("SS") and len(w) - len(end) >= 3}
-        mask &= np.any([products["description"].str.contains(f, regex=False).values for f in forms], axis=0)
+        mask &= np.any([products["description"].str.contains(f, regex=False).values for f in word_forms(w)], axis=0)
     hits = products[mask].sort_values("units_sold", ascending=False).head(n)
     return [{"stock_code": r.stock_code, "description": r.description, "median_price_gbp": round(r.median_price, 2)}
             for r in hits.itertuples()]
