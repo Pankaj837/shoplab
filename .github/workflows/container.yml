@@ -12,30 +12,52 @@ permissions:
   contents: read
 
 jobs:
+  # public.ecr.aws sometimes refuses base-image pulls with 429 for a runner's address, and retrying on the same runner
+  # does not help. A failed build therefore hands over to a second job on a fresh runner; a failure of the
+  # checks themselves fails this job straight away. If the build also fails on the fresh runner, the run fails.
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 40
+    outputs:
+      ok: ${{ steps.done.outputs.ok }}
     steps:
       - uses: actions/checkout@v7
       - name: Stand-ins for the trained files
-        run: |
+        run: &standins |
           mkdir -p models/distilbert_sentiment data/processed
           touch models/placeholder.joblib models/autocomplete.pt models/distilbert_sentiment/placeholder data/processed/store.db
       - name: Build
-        # The public base-image registry sometimes refuses pulls with 429 (rate limit); try up to three times.
-        run: |
-          for i in 1 2 3; do
-            docker build -t great-project-api . && exit 0
-            sleep 60
-          done
-          exit 1
+        id: build
+        continue-on-error: true
+        run: docker build -t great-project-api .
       - name: Start and check
-        run: |
+        if: steps.build.outcome == 'success'
+        run: &check |
           docker run -d --name api -p 8000:8000 -e SHIPIT_API_KEY=ci-only-not-a-secret great-project-api
           for i in $(seq 1 30); do curl -sf http://127.0.0.1:8000/health && break; sleep 2; done
           test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8000/metrics)" = 401
           curl -sf -H "X-API-Key: ci-only-not-a-secret" http://127.0.0.1:8000/metrics
           test "$(docker exec api id -u)" != 0
+      - id: done
+        if: steps.build.outcome == 'success'
+        run: echo "ok=true" >> "$GITHUB_OUTPUT"
+      - name: Logs
+        if: always() && steps.build.outcome == 'success'
+        run: docker logs api || echo "no container (the start step failed)"
+
+  build-again:
+    needs: build
+    if: needs.build.outputs.ok != 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v7
+      - name: Stand-ins for the trained files
+        run: *standins
+      - name: Build
+        run: docker build -t great-project-api .
+      - name: Start and check
+        run: *check
       - name: Logs
         if: always()
         run: docker logs api || echo "no container (the build or start step failed)"
