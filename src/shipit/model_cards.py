@@ -50,7 +50,8 @@ def main():
                  "It is the average of a gradient-boosting model and a BG/NBD + Gamma-Gamma model",
                  "very large buyers are badly estimated; the test month is the Christmas peak and the total is under-predicted",
                  "budgets or credit limits")
-    text += card("Bought-together recommender", "suggest products on a product page", "the shop's invoices before September 2011",
+    text += card("Bought-together recommender", "suggest products on a product page",
+                 "all of the shop's invoices; the scores below come from a copy trained only on invoices before September 2011",
                  f"hit-rate@10 {basket['recommender_hit_rate_at_10']['item-item cosine']['hit_rate']:.3f} against "
                  f"{basket['recommender_hit_rate_at_10']['most popular items']['hit_rate']:.3f} for most popular when the rest of the basket is known; from a single product, "
                  f"as on a product page, {one['item-item cosine']['hit_rate_top_10']:.3f} against {one['most popular items']['hit_rate_top_10']:.3f}",
