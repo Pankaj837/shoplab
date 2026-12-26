@@ -74,8 +74,8 @@
     },
     {
       "task": "unseen casual messages: agent answer holds the key fact",
-      "measured": "67.5%",
-      "95% range": "52.0% to 79.9%",
+      "measured": "65.0%",
+      "95% range": "49.5% to 77.9%",
       "test cases": 40
     },
     {

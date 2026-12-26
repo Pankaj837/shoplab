@@ -5,8 +5,7 @@
    "question": "Could you put a note inside for my sister?",
    "doc": "gift-wrap-and-messages",
    "any_of": [
-    "150",
-    "free"
+    "150"
    ]
   },
   {
@@ -22,7 +21,9 @@
    "question": "I forgot to add wrapping paper, is it too late?",
    "doc": "gift-wrap-and-messages",
    "any_of": [
-    "dispatched"
+    "before the order is dispatched",
+    "after the order is dispatched",
+    "basket page"
    ]
   },
   {
@@ -63,8 +64,9 @@
    "question": "Can the gold cup go in the microwave for a few seconds?",
    "doc": "care-ceramics-glass",
    "any_of": [
-    "never",
-    "spark"
+    "spark",
+    "never put",
+    "not be put in the microwave"
    ]
   },
   {
@@ -98,7 +100,12 @@
    "question": "Are you passing my details to advertisers?",
    "doc": "privacy-and-accounts",
    "any_of": [
-    "never"
+    "never sell",
+    "do not sell",
+    "don't sell",
+    "never share",
+    "do not share",
+    "don't share"
    ]
   },
   {
@@ -116,7 +123,8 @@
    "question": "How often do you get new mugs in?",
    "doc": "stock-and-lead-times",
    "any_of": [
-    "month"
+    "every month",
+    "monthly"
    ]
   },
   {
@@ -132,7 +140,7 @@
    "question": "Is anybody there on a Saturday?",
    "doc": "contact-hours",
    "any_of": [
-    "monday"
+    "monday to friday"
    ]
   },
   {
@@ -165,7 +173,8 @@
    "doc": "cancellations",
    "any_of": [
     "24 hours",
-    "production"
+    "production has started",
+    "production starts"
    ]
   },
   {
@@ -173,8 +182,10 @@
    "question": "Do you take Amex?",
    "doc": "payment",
    "any_of": [
-    "american express",
-    "amex"
+    "we accept",
+    "we do accept",
+    "we take",
+    "we do take"
    ]
   },
   {
@@ -182,7 +193,11 @@
    "question": "Why has no money left my bank yet?",
    "doc": "payment",
    "any_of": [
-    "dispatch"
+    "charged when",
+    "charged at dispatch",
+    "charged on dispatch",
+    "not when it is placed",
+    "not when the order is placed"
    ]
   },
   {
@@ -198,8 +213,9 @@
    "question": "It has been three weeks and still no box, what now?",
    "doc": "damaged-or-missing",
    "any_of": [
-    "carrier",
-    "search"
+    "10 working days",
+    "open a search",
+    "search with the carrier"
    ]
   },
   {
@@ -216,7 +232,10 @@
    "question": "I spent 80 pounds, do I still pay for the post?",
    "doc": "shipping-uk",
    "any_of": [
-    "free"
+    "delivery is free",
+    "free delivery",
+    "75 pounds",
+    "£75"
    ]
   },
   {
@@ -224,8 +243,10 @@
    "question": "Will I be hit with extra taxes in Brazil?",
    "doc": "shipping-international",
    "any_of": [
-    "customer",
-    "you"
+    "paid by the customer",
+    "paid by you",
+    "you pay",
+    "customer pays"
    ]
   },
   {
@@ -241,8 +262,9 @@
    "question": "My name is printed on the bag, can I swap it?",
    "doc": "returns",
    "any_of": [
-    "personalised",
-    "cannot"
+    "personalised items",
+    "cannot be returned",
+    "can't be returned"
    ]
   },
   {
@@ -251,7 +273,7 @@
    "doc": "wholesale",
    "any_of": [
     "250",
-    "48"
+    "48 units"
    ]
   }
  ],

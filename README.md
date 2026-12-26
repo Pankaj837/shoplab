@@ -28,7 +28,7 @@ flowchart LR
 | Finding the right help page (first result), unseen questions | **82%** vector search | 69% to 90% | 66% keyword search |
 | Agent picks the right tool, unseen requests | **91%** of 32 requests | 76% to 97% | 84% with a smaller 3B model |
 | Answer contains the key fact, unseen questions (fixed search-then-answer chain, not the agent) | **92%** of 50 questions | 81% to 97% | 88% with the 3B model |
-| Agent answer contains the key fact, unseen casually worded messages | **68%** of 40 messages | 52% to 80% | 11 of 40 before the fix below |
+| Agent answer contains the key fact, unseen casually worded messages | **65%** of 40 messages | 50% to 78% | 9 of 40 before the fix below |
 
 "Unseen" questions were written after the assistant was final. On the questions used to choose the search method and the
 model the first three ShopPilot rows read 96%, 94% and 94%: scores on your own practice questions flatter you. Writing the new ones also
@@ -95,7 +95,7 @@ Free. Paid services are refused unless switched on by hand: see [COSTS.md](COSTS
 - The shop data is from 2009-2011.
 - The agent tests are small (32 to 50 questions each, 12 + 10 attack messages) and written by the author, so differences of a few points are noise.
 - The number check on model-written notes finds invented numbers, not a real number attached to the wrong name.
-- About 3 in 10 casually worded messages still get a wrong or incomplete answer from the small local model, and it sometimes invents an answer the
+- About 1 in 3 casually worded messages still get a wrong or incomplete answer from the small local model, and it sometimes invents an answer the
   help pages do not contain; both are listed in the results.
 - The one-command setup has only been run on the author's own laptop. A rebuild there from a fresh copy gave the same classic
   machine-learning, sentiment and agent scores; the image and headline models, trained on the GPU, moved by under 1 point.

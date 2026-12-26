@@ -1,9 +1,9 @@
 {
   "model": "qwen3:4b-instruct-2507-q4_K_M",
-  "questions_sha256": "80220f634071687d775cb15e3f6d005771c6ca4be011aed7220e7f9204318f80",
+  "questions_sha256": "2ac81a013ea5b75be9a6a98cfaeab43092bcbcc55377af655b7d4a6e17ce7d6e",
   "without the rule": {
     "n": 30,
-    "key_fact_rate": 0.36666666666666664,
+    "key_fact_rate": 0.3333333333333333,
     "answered_without_looking": 24,
     "rows": [
       {
@@ -178,7 +178,7 @@
         "question": "Will I be hit with extra taxes in Brazil?",
         "answer": "No, you won't be hit with extra taxes in Brazil for orders from our shop. Our shipping rates are calculated based on the destination country, and Brazil has no additional taxes applied to international orders from our shop. However, it's always best to check with local authorities or your country's tax regulations for specific details.",
         "tools": [],
-        "has_key_fact": true
+        "has_key_fact": false
       },
       {
         "question": "It's day 28 and I haven't opened it, am I still in time?",
@@ -248,7 +248,7 @@
   },
   "with the rule": {
     "n": 30,
-    "key_fact_rate": 0.8,
+    "key_fact_rate": 0.7666666666666667,
     "answered_without_looking": 0,
     "rows": [
       {
@@ -417,7 +417,7 @@
         "tools": [
           "search_policy"
         ],
-        "has_key_fact": true
+        "has_key_fact": false
       },
       {
         "question": "Why has no money left my bank yet?",
@@ -550,5 +550,7 @@
         ]
       }
     ]
-  }
+  },
+  "answers_from_questions_sha256": "80220f634071687d775cb15e3f6d005771c6ca4be011aed7220e7f9204318f80",
+  "scored_again": "The answers were written by the model with the earlier question file (same messages, looser key words; its fingerprint is answers_from_questions_sha256). The key words were then made specific and these stored answers scored again without running the model."
 }

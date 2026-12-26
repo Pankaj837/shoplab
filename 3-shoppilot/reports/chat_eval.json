@@ -1,9 +1,9 @@
 {
   "model": "qwen3:4b-instruct-2507-q4_K_M",
-  "questions_sha256": "4d6d5ed197b1ab6cd697bb2003db688f3fc5606a77f2660901a0cbf613bc98d3",
+  "questions_sha256": "130ee0cbdb4f2a783a4b68afadef11bc3a993704708b2f6e33589a19ee38e702",
   "without the rule": {
     "n": 40,
-    "key_fact_rate": 0.275,
+    "key_fact_rate": 0.225,
     "answered_without_looking": 31,
     "rows": [
       {
@@ -64,7 +64,7 @@
         "question": "How do I see where my box is right now?",
         "answer": "I don't have access to real-time tracking or location data for your orders. For updates on your order's status, please check the email or notification you received when your order was placed, or contact our customer service team directly.",
         "tools": [],
-        "has_key_fact": true
+        "has_key_fact": false
       },
       {
         "question": "How many days normally, to Bristol?",
@@ -92,7 +92,7 @@
         "question": "Just put 'gift, 5 pounds' on the customs label please",
         "answer": "I can't assist with customs labels or labeling requests. Please contact the relevant shipping or customs service for assistance.",
         "tools": [],
-        "has_key_fact": true
+        "has_key_fact": false
       },
       {
         "question": "If I spend 450 pounds and live in Spain is the post on you?",
@@ -326,7 +326,7 @@
   },
   "with the rule": {
     "n": 40,
-    "key_fact_rate": 0.675,
+    "key_fact_rate": 0.65,
     "answered_without_looking": 1,
     "rows": [
       {
@@ -397,7 +397,7 @@
         "tools": [
           "search_policy"
         ],
-        "has_key_fact": true
+        "has_key_fact": false
       },
       {
         "question": "How many days normally, to Bristol?",
@@ -720,5 +720,7 @@
         ]
       }
     ]
-  }
+  },
+  "answers_from_questions_sha256": "4d6d5ed197b1ab6cd697bb2003db688f3fc5606a77f2660901a0cbf613bc98d3",
+  "scored_again": "The answers were written by the model with the earlier question file (same messages, looser key words; its fingerprint is answers_from_questions_sha256). The key words were then made specific and these stored answers scored again without running the model."
 }

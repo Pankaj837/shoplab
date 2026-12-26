@@ -9,7 +9,8 @@
 
   chat     : the whole assistant on casually worded messages, with and without the rule "search the help pages before
              answering a customer from your own head". The rule was developed on chat_practice.json; the score that
-             counts is chat_unseen.json, written after the rule was final.
+             counts is chat_unseen.json, written after the rule was final. An answer counts when it holds one of the key
+             phrases from its help page, as whole words (key_facts.py).
 
 Run:  setup/py.sh -m src.shoppilot.eval_agent [tools|answers|attacks|unseen|chat|all]
 """
@@ -24,6 +25,7 @@ from src.common.paths import ROOT
 from src.common.report import save_json
 from src.shoppilot.agent import system_message
 from src.shoppilot.guardrails import check_input, judge_input
+from src.shoppilot.key_facts import has_key_fact
 from src.shoppilot.tools import tools_for
 
 UNSEEN = ROOT / "3-shoppilot" / "unseen_questions.json"
@@ -177,7 +179,7 @@ def eval_chat(llm, path=None) -> dict:
         for q in sets["on_the_pages"]:
             a = ask(graph, q["question"], run_config("customer"))
             known.append({"question": q["question"], "answer": a["answer"], "tools": a["tools_used"],
-                          "has_key_fact": any(w in a["answer"].lower() for w in q["any_of"])})
+                          "has_key_fact": has_key_fact(a["answer"], q["any_of"])})
         unknown = []
         for q in sets["not_on_the_pages"]:
             a = ask(graph, q, run_config("customer"))

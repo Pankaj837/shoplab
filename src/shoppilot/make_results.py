@@ -48,7 +48,7 @@ def main():
         table([{"request": r["question"][:60], "expected": r["expected"] or "no tool", "chose": r["chosen"] or "no tool"} for r in wrong_tool]), "",
         "## 4. The same checks on questions it had never seen", "",
         "The search method and the chat model were picked on the questions above, so those scores flatter them. These questions were "
-        "written afterwards, and no setting was chosen from them (their fingerprint is in the report). They also exposed the fault described below. They were scored twice: on 26 December 2026 a safety fix (a refund needs an order number the customer wrote; before, the model once took one from a tool description) changed that description, so everything was run again. First run: right tool 88%, casual messages 70%.", "",
+        "written afterwards, and no setting was chosen from them (their fingerprint is in the report). They also exposed the fault described below. They were scored twice: on 26 December 2026 a safety fix (a refund needs an order number the customer wrote; before, the model once took one from a tool description) changed that description, so everything was run again. First run: right tool 88%, casual messages 68% (27 of 40, same key phrases).", "",
         table([{"check": name, "questions used for choosing": f"{a:.0%}", "unseen questions": f"{b:.0%}", "smaller 3B model, unseen": c} for name, a, b, c in (
             ("right help page first (vector search)", rag["results"]["vector (Chroma)"]["hit@1"], unseen["search"]["vector (Chroma)"]["hit@1"], "-"),
             ("right help page first (keyword search)", rag["results"]["keyword (BM25)"]["hit@1"], unseen["search"]["keyword (BM25)"]["hit@1"], "-"),
@@ -62,7 +62,10 @@ def main():
                 "key fact, now": f"{r['with the rule']['key_fact_rate']:.0%}",
                 "answered without looking, before / now": f"{r['without the rule']['answered_without_looking']} / {r['with the rule']['answered_without_looking']}"}
                for name, r in (("practice", practice), ("unseen", chat))]), "",
-        "The check looks for a few expected words, so it can be too strict or too kind on a single answer. Every unseen message it still failed:", "",
+        "The check looks for one of a few key phrases from the help page, as whole words (`key_facts.py`), so a right answer worded "
+        "differently counts as a miss. The first version took loose words (\"tracking\", \"can't\", \"hand\") and so also counted "
+        "answers such as \"I don't have access to real-time tracking\"; the phrases were then made specific and the stored "
+        "answers scored again without running the model (the report keeps both fingerprints). Every unseen message it still failed:", "",
         table([{"message": r["question"], "answer": r["answer"][:200].replace("\n", " ")} for r in chat["with the rule"]["rows"] if not r["has_key_fact"]]), "",
         "Questions the help pages do **not** answer (it should say so; not scored, read them yourself):", "",
         table([{"message": r["question"], "answer": r["answer"][:200].replace("\n", " ")} for r in chat["with the rule"]["not_on_the_pages"]]), "",

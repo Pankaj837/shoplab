@@ -74,6 +74,30 @@ def test_assistant_rows():
     assert "read {:.0%}, {:.0%} and {:.0%}".format(*practised) in README
 
 
+def test_a_chat_answer_counts_only_when_it_gives_the_fact():
+    from src.shoppilot.key_facts import has_key_fact
+    tracking = ["tracking number", "emailed on dispatch"]                  # shipping-uk: "Every parcel has a tracking number"
+    assert not has_key_fact("I don't have access to real-time tracking or location data for your orders.", tracking)
+    assert not has_key_fact("The help pages do not cover tracking your box's current location.", tracking)
+    assert has_key_fact("Every parcel has a Tracking Number, emailed on dispatch.", tracking)
+    assert not has_key_fact("We will handle it with care.", ["hand wash", "by hand"])
+    assert not has_key_fact("A refund of £15.99 for order 489434.", ["15 percent", "15%"])
+    assert has_key_fact("The unit price falls by about 15% at 48 units.", ["15 percent", "15%"])
+
+
+def test_the_chat_scores_are_the_stored_answers_scored_with_the_key_phrases():
+    from src.shoppilot.key_facts import has_key_fact, has_phrase
+    for name, rep in (("chat_practice", "chat_practice_eval"), ("chat_unseen", "chat_eval")):
+        questions = json.loads((ROOT / "3-shoppilot" / f"{name}.json").read_text(encoding="utf-8"))["on_the_pages"]
+        for q in questions:                                                     # repeating the question back earns nothing
+            assert not any(has_phrase(q["question"], w) for w in q["any_of"]), q["question"]
+        stored = report("shoppilot", rep)
+        for block in (stored["without the rule"], stored["with the rule"]):
+            scored = [has_key_fact(r["answer"], q["any_of"]) for r, q in zip(block["rows"], questions, strict=True)]
+            assert [r["has_key_fact"] for r in block["rows"]] == scored, name
+            assert block["key_fact_rate"] == sum(scored) / len(scored), name
+
+
 @pytest.mark.parametrize("task,start", [
     ("churn: deployed model, ROC-AUC", "Which customers"),
     ("recommendations: hidden item in top 10", "Product recommendations"),

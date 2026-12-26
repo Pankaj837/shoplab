@@ -249,8 +249,11 @@ def test_searching_the_same_pages_twice_gives_no_duplicates():
 
 
 def test_the_unseen_questions_are_the_ones_that_were_scored_and_can_be_answered():
-    """The reports carry a fingerprint of the question file, so questions cannot be edited after the score is known."""
+    """The reports carry a fingerprint of the question file, so questions cannot be edited after the score is known. (The chat
+    key phrases were made specific later and the stored answers scored again: those reports keep the earlier fingerprint too.)"""
     import hashlib
+
+    from src.shoppilot.key_facts import has_phrase
     folder = ROOT / "3-shoppilot"
     pages = {p.stem: " ".join(p.read_text(encoding="utf-8").lower().split()) for p in (folder / "knowledge").glob("*.md")}
     scored = {}
@@ -262,4 +265,4 @@ def test_the_unseen_questions_are_the_ones_that_were_scored_and_can_be_answered(
         assert all(w in pages[q["doc"]] for w in q["must_contain"]), q["question"]
     for name in ("chat_practice", "chat_unseen"):
         for q in scored[name]["on_the_pages"]:
-            assert any(w in pages[q["doc"]] for w in q["any_of"]), q["question"]
+            assert any(has_phrase(pages[q["doc"]], w) for w in q["any_of"]), q["question"]
