@@ -117,7 +117,7 @@ def main():
     ax.plot(xs, [b["accuracy"] for b in cal["bins"]], "o-", label=f"served (divided by {t:.2f})")
     ax.set_xlabel("how sure the model said it was")
     ax.set_ylabel("how often it was right")
-    ax.set_title("Is the confidence honest? (6,000 held-out reviews)")
+    ax.set_title("Is the confidence calibrated? (6,000 held-out reviews)")
     ax.legend()
     save_fig("reviewlens", "sentiment_calibration", fig)
 

@@ -50,7 +50,7 @@ Names are split by product, but many names are variants of each other (colours, 
 
 Scored on 2000 test reviews. LoRA trained 8,798,208 of 502,830,976 parameters on 5,000 reviews.
 
-Honest reading:
+What this means:
 - The two encoder-decoders written from scratch lose to simply copying the first five words. They show how attention works (see `reports/attention_map.png`), not a usable product.
 - LoRA against the untrained model: ROUGE-1 +0.022 (95% range +0.014 to +0.032), ROUGE-2 +0.011 (+0.005 to +0.018), from resampling the reviews. It mostly learned the short style of real titles.
 - ROUGE only counts shared words, so a good headline in other words scores low.
@@ -93,7 +93,7 @@ Most confused: Shirt -> T-shirt/top (81), T-shirt/top -> Shirt (72), Shirt -> Co
 
 If the explanation is faithful, deleting its strongest evidence should hurt much more than deleting random words, and deleting evidence against the answer should not hurt at all.
 
-**Is its confidence honest?** Expected calibration error 0.016 on 6,000 reviews (0 = when it says 90% it is right 90% of the time). The raw score was over-confident (0.033), so it is divided by 1.45, one number fitted on the validation reviews. No answer changes, only how sure the model says it is. See `reports/sentiment_calibration.png`.
+**Is its confidence calibrated?** Expected calibration error 0.016 on 6,000 reviews (0 = when it says 90% it is right 90% of the time). The raw score was over-confident (0.033), so it is divided by 1.45, one number fitted on the validation reviews. No answer changes, only how sure the model says it is. See `reports/sentiment_calibration.png`.
 
 | confidence_from | reviews | mean_confidence | accuracy |
 |---|---|---|---|

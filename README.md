@@ -93,7 +93,7 @@ setup/start-ollama.sh && setup/py.sh -m streamlit run src/shoppilot/app.py   # A
 ## Cost
 Free. Paid services are refused unless switched on by hand: see [COSTS.md](COSTS.md).
 
-## Honest limits
+## Limitations
 - The AWS parts and the container are **written and checked on a laptop, never deployed**.
 - Offer clicks and the A/B test are **simulated**. Help pages, test questions and support tickets are **invented**.
 - Reviews and clothing photos are public datasets that do not come from this shop.
