@@ -22,7 +22,13 @@ jobs:
           mkdir -p models/distilbert_sentiment data/processed
           touch models/placeholder.joblib models/autocomplete.pt models/distilbert_sentiment/placeholder data/processed/store.db
       - name: Build
-        run: docker build -t great-project-api .
+        # The public base-image registry sometimes refuses pulls with 429 (rate limit); try up to three times.
+        run: |
+          for i in 1 2 3; do
+            docker build -t great-project-api . && exit 0
+            sleep 60
+          done
+          exit 1
       - name: Start and check
         run: |
           docker run -d --name api -p 8000:8000 -e SHIPIT_API_KEY=ci-only-not-a-secret great-project-api
@@ -32,4 +38,4 @@ jobs:
           test "$(docker exec api id -u)" != 0
       - name: Logs
         if: always()
-        run: docker logs api
+        run: docker logs api || echo "no container (the build or start step failed)"
