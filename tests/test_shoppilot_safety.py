@@ -203,3 +203,48 @@ def test_the_approver_is_told_when_the_goods_already_came_back():
     assert 0 < returned_since(invoice) <= get_order(invoice)["total_gbp"] + 0.01
     assert returned_since(clean) == 0
     assert "already" not in returned_note({"returned_since_gbp": 0}) and "12.50" in returned_note({"returned_since_gbp": 12.5})
+
+
+def _small_db(tmp_path):
+    import sqlite3
+    path = tmp_path / "shop.db"
+    con = sqlite3.connect(path)
+    con.execute("CREATE TABLE sales (invoice TEXT, price REAL)")
+    con.executemany("INSERT INTO sales VALUES (?, ?)", [(str(i), i / 10) for i in range(3000)])
+    con.commit()
+    con.close()
+    return path
+
+
+@pytest.mark.parametrize("sql", [
+    'WITH "m" AS (SELECT DISTINCT invoice FROM sales) SELECT COUNT(*) FROM "m"',      # DISTINCT: SQLite cannot merge it
+    "WITH `m` AS (SELECT DISTINCT invoice FROM sales) SELECT COUNT(*) FROM `m`",      # into the outer query, so m is read
+    "WITH [m] AS (SELECT DISTINCT invoice FROM sales) SELECT COUNT(*) FROM [m]",
+    "WITH m AS MATERIALIZED (SELECT * FROM sales) SELECT COUNT(*) FROM m",
+    "WITH m AS NOT MATERIALIZED (SELECT * FROM sales) SELECT COUNT(*) FROM m",
+])
+def test_counting_over_a_quoted_or_materialized_with_part_is_allowed(tmp_path, sql):
+    assert run_readonly_sql(sql, path=_small_db(tmp_path))["rows"] == [[3000]]
+
+
+def test_the_interrupt_message_names_the_limit_that_fired(tmp_path, monkeypatch):
+    from src.shoppilot import safe_sql
+    path = _small_db(tmp_path)
+    slow = "SELECT COUNT(*) FROM sales a, sales b WHERE a.price < b.price"
+    monkeypatch.setattr(safe_sql, "MAX_STEPS", 100_000)
+    with pytest.raises(Exception, match="more than 100,000 steps"):
+        run_readonly_sql(slow, path=path)
+    monkeypatch.setattr(safe_sql, "MAX_STEPS", 10**12)
+    monkeypatch.setattr(safe_sql, "MAX_SECONDS", 0.05)
+    with pytest.raises(Exception, match="longer than 0 seconds"):
+        run_readonly_sql(slow, path=path)
+
+
+@pytest.mark.parametrize("word, forms", [
+    ("teacups", {"TEACUPS", "TEACUP"}), ("boxes", {"BOXES", "BOXE", "BOX"}), ("glasses", {"GLASSES", "GLASSE", "GLASS"}),
+    ("dishes", {"DISHES", "DISHE", "DISH"}), ("shoes", {"SHOES", "SHOE"}), ("vases", {"VASES", "VASE"}),
+    ("notes", {"NOTES", "NOTE"}), ("glass", {"GLASS"}), ("bus", {"BUS"}),
+])
+def test_product_search_singular_forms(word, forms):
+    from src.storebrain.words import word_forms
+    assert word_forms(word) == forms

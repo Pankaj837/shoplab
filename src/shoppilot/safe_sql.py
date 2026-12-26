@@ -45,7 +45,9 @@ def check_text(sql: str) -> str:
 
 def _with_names(sql: str) -> set[str]:
     """Names the query gives its own WITH parts. SQLite asks permission for them by name when they are only counted."""
-    names = re.findall(r"(?:\bwith(?:\s+recursive)?\b|,)\s*(\w+)\s*(?:\([^()]*\)\s*)?as\s*\(", _strip_strings(sql), re.I)
+    found = re.findall(r"(?:\bwith(?:\s+recursive)?\b|,)\s*(?:\"(\w+)\"|`(\w+)`|\[(\w+)\]|(\w+))\s*(?:\([^()]*\)\s*)?"
+                       r"as\s*(?:not\s+)?(?:materialized\s*)?\(", _strip_strings(sql), re.I)
+    names = ["".join(parts) for parts in found]                  # one of the four groups holds the name
     return {n.lower() for n in names if not n.lower().startswith(("sqlite_", "pragma_"))}
 
 
@@ -65,13 +67,17 @@ def run_readonly_sql(sql: str, limit: int = MAX_ROWS, path=DB_PATH) -> dict:
     text = check_text(sql)
     con = sqlite3.connect(f"file:{path.as_posix()}?mode=ro", uri=True)
     try:
-        steps = {"n": 0}
+        steps = {"n": 0, "why": ""}
 
         stop_at = time.monotonic() + MAX_SECONDS
 
         def budget():
             steps["n"] += 1
-            return 1 if steps["n"] > MAX_STEPS // 1000 or time.monotonic() > stop_at else 0
+            if steps["n"] > MAX_STEPS // 1000:
+                steps["why"] = f"it needed more than {MAX_STEPS:,} steps"
+            elif time.monotonic() > stop_at:
+                steps["why"] = f"it ran longer than {MAX_SECONDS:.0f} seconds"
+            return 1 if steps["why"] else 0
         con.setlimit(sqlite3.SQLITE_LIMIT_LENGTH, MAX_CELL)
         own, real = _with_names(text), {r[0].lower() for r in con.execute("SELECT name FROM sqlite_master")}
         con.set_authorizer(partial(_authorizer, own=own - real))
@@ -84,7 +90,7 @@ def run_readonly_sql(sql: str, limit: int = MAX_ROWS, path=DB_PATH) -> dict:
         if "not authorized" in str(e) or "prohibited" in str(e):
             raise UnsafeSQL("That table or action is not allowed.") from e
         if "interrupted" in str(e):
-            raise sqlite3.OperationalError(f"interrupted: it ran longer than {MAX_SECONDS:.0f} seconds. The query may be correct but "
+            raise sqlite3.OperationalError(f"interrupted: {steps['why'] or 'it was stopped'}. The query may be correct but "
                                            "reads too much; ask for less data or fewer joins") from e
         raise
     finally:
