@@ -84,7 +84,9 @@ def page(source, small=False):
             st.info(who["error"])
         else:
             st.write(f"**{who['segment']}** from {who['country']}: {who['orders']} orders worth £{who['revenue_gbp']:,.0f}, "
-                     f"from {who['first_order']} to {who['last_order']}. The group looks at the whole purchase history, not at recent activity.")
+                     f"from {who['first_order']} to {who['last_order']}. "
+                     "The group comes from clustering eight facts about the whole history (how recent the last order is, "
+                     "is one of them), so a customer can sit in a group whose name does not fit them.")
             if who["active_last_180_days"]:
                 c = st.columns(3)
                 c[0].metric("Risk of leaving", who["churn_risk_band"], help="high = among the riskiest 20% of active customers")

@@ -113,4 +113,5 @@ Models (downloaded by the setup, not stored here): Qwen3-4B, Qwen2.5-0.5B, Disti
 (all Apache-2.0), and ResNet18 with ImageNet weights from torchvision.
 
 ## Licence
-MIT: see [LICENSE](LICENSE).
+Code: MIT, see [LICENSE](LICENSE).
+Data derived from UCI Online Retail II (`demo/bundle/` and the StoreBrain reports in `1-storebrain/reports/`) stays under CC BY 4.0.
