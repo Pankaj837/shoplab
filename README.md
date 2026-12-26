@@ -4,6 +4,8 @@ Data science, deep learning, an AI agent and cloud engineering built around one 
 running **entirely free on a laptop** (6 GB GPU). It answers what a shop owner would ask: who is about to leave, what to
 suggest next, what reviews say, and how to answer customers without inventing things.
 
+### [Try the live demo](https://shoplab-demo.streamlit.app/) (StoreBrain, the shop predictions; nothing to install, it may need a minute to wake up)
+
 ```mermaid
 flowchart LR
   D[(Shop database)] --> P1[StoreBrain<br>predictions and segments]
