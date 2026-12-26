@@ -32,6 +32,8 @@ def test_every_page_of_the_demo_renders():
         if name == "Recommendations":
             at.text_input[0].set_value("no such thing").run()
             assert not at.exception and "No product" in at.info[0].value
+            at.text_input[0].set_value("beware of the cat doormat").run()        # bought too rarely to have neighbours
+            assert not at.exception and "too rarely" in at.info[0].value
 
 
 def test_hosted_demo_accepts_visitors():
