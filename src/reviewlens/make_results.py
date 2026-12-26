@@ -20,7 +20,7 @@ def first_words_baseline(n, words=5) -> dict:
 
 
 def inside_section(ex):
-    """Section 5: explanations, honesty of the confidence, mistakes. All numbers from reports/explain.json."""
+    """Section 5: explanations, calibration of the confidence, mistakes. All numbers from reports/explain.json."""
     cal, raw, err, dele = ex["calibration"], ex["calibration_raw"], ex["errors"], ex["deletion_test"]
     arms = [{"method": m, "words deleted": k, "confidence lost": v["mean_confidence_lost"], "answer flipped": v["answer_flipped_share"]}
             for m, res in dele["methods"].items() for k, v in res.items()]
@@ -32,7 +32,7 @@ def inside_section(ex):
         f"3 words were deleted from each of {dele['reviews']} held-out reviews of 8-60 words:", "", table(arms),
         "If the explanation is faithful, deleting its strongest evidence should hurt much more than deleting random words, "
         "and deleting evidence against the answer should not hurt at all.", "",
-        f"**Is its confidence honest?** Expected calibration error {cal['ece']:.3f} on {ex['reviews_scored']:,} reviews "
+        f"**Is its confidence calibrated?** Expected calibration error {cal['ece']:.3f} on {ex['reviews_scored']:,} reviews "
         f"(0 = when it says 90% it is right 90% of the time). The raw score was over-confident ({raw['ece']:.3f}), so it is divided by "
         f"{ex['temperature']:.2f}, one number fitted on the validation reviews. No answer changes, only how sure the model says it is. "
         "See `reports/sentiment_calibration.png`.", "",
@@ -78,7 +78,7 @@ def main():
         "## 3. Write a headline for a review", "", table(heads), "",
         f"Scored on {lora['test_reviews']} test reviews. LoRA trained {lora['trainable_parameters']:,} of "
         f"{lora['total_parameters']:,} parameters on {lora['train_reviews']:,} reviews.", "",
-        "Honest reading:",
+        "What this means:",
         "- The two encoder-decoders written from scratch lose to simply copying the first five words. They show how "
         "attention works (see `reports/attention_map.png`), not a usable product.",
         f"- LoRA against the untrained model: ROUGE-1 {gain['rouge1']['mean']:+.3f} (95% range {gain['rouge1']['low']:+.3f} to "

@@ -148,7 +148,7 @@ def main():
            f"Tweedie on test: MAE GBP {reg['test_metrics_tweedie']['mae_gbp']:.0f}, RMSE GBP {reg['test_metrics_tweedie']['rmse_gbp']:.0f}. "
            f"Gradient boosting trained on the training months only: test MAE GBP {reg['test_metrics_tuned_lightgbm' if 'tuned' in reg['deployed_model'] else 'test_metrics_tweedie']['mae_gbp']:.0f} "
            "(the shipped copy is refit on training + validation months and is measured in section 3b).", "",
-           "Honest reading: predicting one customer's spend is hard here. These models beat the average by a wide margin "
+           "What this means: predicting one customer's spend is hard here. These models beat the average by a wide margin "
            "but gradient boosting alone is not clearly better than the simple rule; the test window is the Christmas peak, which the "
            "training months do not contain in full. Section 3b adds a second method that does better.", "",
            LOG_STEP_NOTE, "",

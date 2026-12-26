@@ -1,7 +1,7 @@
 """Reading the store database and building customer snapshots.
 
 A snapshot is one customer on one cutoff date: features use ONLY rows before the cutoff,
-labels use ONLY the 90 days after it. This is what keeps the models honest (no leakage).
+labels use ONLY the 90 days after it. This is what prevents leakage.
 """
 import sqlite3
 from functools import lru_cache
