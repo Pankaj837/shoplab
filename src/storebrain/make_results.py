@@ -19,7 +19,7 @@ def deployed_test_auc() -> dict:
             for t in ("churned", "will_return")}
 
 
-def clv_section(clv):
+def clv_section(clv, reg):
     """Section 3b: the BG/NBD + Gamma-Gamma comparison, written from reports/clv_probabilistic.json."""
     def spend_rows(split):
         return [{"method": k, "MAE (GBP)": v["mae_gbp"], "RMSE (GBP)": v["rmse_gbp"],
@@ -35,6 +35,9 @@ def clv_section(clv):
     pop, notes = clv["population"]["test"], clv["notes"]
     r, alpha, a, b = pop["bgnbd_r_alpha_a_b"]
     churn_t = clv["churn"]["test"]
+    shipped_val = clv["spend"]["validation"]["average of those two"]["mae_gbp"]
+    lower = sorted((m for m in reg["leaderboard_validation"] if m["val_mae_gbp"] < shipped_val), key=lambda m: m["val_mae_gbp"])
+    lower_text = ", ".join(f"{m['model']} GBP {m['val_mae_gbp']:.0f}" for m in lower)
     return [
         "## 3b. A second way to value customers: BG/NBD + Gamma-Gamma", "",
         "Retail analysts often use a probabilistic model instead of machine learning for this question. BG/NBD says: a customer "
@@ -46,7 +49,7 @@ def clv_section(clv):
         "**Untouched test month (September 2011):**", "", table(spend_rows("test")),
         "Customers are a noisy sample, so each difference in average error was resampled (2,000 times, customers drawn with replacement):", "",
         "Validation:", "", table(gap_rows("validation")), "Test:", "", table(gap_rows("test")),
-        "**Decision.** On the validation month the average of the two methods had the lowest pound error "
+        "**Decision.** Of the methods compared in this section, the average of the two had the lowest pound error on the validation month "
         f"({'clearly' if clv['mae_difference']['validation']['average minus deployed LightGBM']['clearly_different'] else 'by a margin within noise'} "
         "over gradient boosting alone), so the API and dashboard "
         f"show that average (test MAE GBP {clv['spend']['test']['average of those two']['mae_gbp']:.0f}, "
@@ -59,7 +62,9 @@ def clv_section(clv):
         f"(range {clv['mae_difference']['test']['average minus rule']['low']:.0f} to {clv['mae_difference']['test']['average minus rule']['high']:.0f}). "
         f"BG/NBD alone scored GBP {clv['spend']['test']['BG/NBD + Gamma-Gamma']['mae_gbp']:.0f} on the test month. "
         "It was not chosen, because its validation error was higher, and picking a method after seeing the test month would be "
-        "choosing on the test set.", "",
+        "choosing on the test set."
+        + (f" It is not the lowest validation error overall: some section 3 models were lower there ({lower_text}, against "
+           f"GBP {shipped_val:.0f}), but they were not part of this comparison." if lower else ""), "",
         "On the validation month gradient boosting is fitted on the training months only, because the shipped copy has "
         "already seen that month.", "",
         "What else was learned:",
@@ -140,7 +145,7 @@ def main():
            f"a depth-2 decision tree R2 = {reg['bulk_discount']['cv_r2_tree_depth2']:.3f}. The discount is a step, not a smooth curve:", "",
            table([{"quantity on the line": k, "median relative price": v} for k, v in reg["bulk_discount"]["median_relative_price_by_quantity"].items()]), ""]
 
-    md += clv_section(L("clv_probabilistic"))
+    md += clv_section(L("clv_probabilistic"), reg)
     md += ["## 4. Time series: next week's revenue", "",
            f"Rolling one-week-ahead forecast for the last {fc['test_weeks']} full weeks ({fc['test_from']} to {fc['test_to']}).", "",
            table(fc["leaderboard"], ["model", "mae_kgbp", "smape"], rename={"mae_kgbp": "MAE (thousand GBP)"}),

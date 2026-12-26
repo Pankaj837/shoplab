@@ -44,6 +44,17 @@ def test_machine_learning_rows():
     assert f"and {one['most popular items']['hit_rate_top_10']:.1%} recommending" in text
 
 
+def test_the_spend_decision_names_the_models_that_had_a_lower_validation_error():
+    from src.storebrain.make_results import clv_section
+    clv, reg = report("storebrain", "clv_probabilistic"), report("storebrain", "regression")
+    text = "\n".join(clv_section(clv, reg))
+    assert text in (ROOT / "1-storebrain" / "RESULTS.md").read_text(encoding="utf-8")
+    shipped = clv["spend"]["validation"]["average of those two"]["mae_gbp"]
+    for m in reg["leaderboard_validation"]:
+        if m["val_mae_gbp"] < shipped:                     # "lowest" holds only among the methods compared in section 3b
+            assert f"{m['model']} GBP {m['val_mae_gbp']:.0f}" in text, m["model"]
+
+
 def test_deep_learning_rows():
     near(report("reviewlens", "transformer_sentiment")["accuracy"], row("Review positive"), "DistilBERT", 0.5)
     rnn = report("reviewlens", "rnn_models")

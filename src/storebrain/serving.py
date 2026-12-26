@@ -63,8 +63,9 @@ def customer_profile(customer_id: int) -> dict:
         boosted = max(0.0, raw if st["spend"]["scale"] == "gbp" else float(np.expm1(raw)))
         bg = st["bg"]
         if bg is not None and cid in bg.index:
-            # chosen on the validation month (lowest pound error there, by a small margin). On the test month it beats
-            # gradient boosting alone, though BG/NBD alone was lower still (1-storebrain/RESULTS.md, section 3b)
+            # chosen on the validation month: the lowest pound error of the methods compared in section 3b, by a small margin
+            # (some section 3 models were lower there but were not compared). On the test month it beats gradient boosting
+            # alone, though BG/NBD alone was lower still (1-storebrain/RESULTS.md, section 3b)
             stat = float(bg.loc[cid, "bg_expected_spend"])
             out["predicted_spend_next_90_days_gbp"] = round((boosted + stat) / 2, 2)
             out["spend_parts_gbp"] = {"gradient boosting": round(boosted, 2), "BG/NBD + Gamma-Gamma": round(stat, 2)}
