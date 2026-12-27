@@ -7,7 +7,7 @@ Reviews: Amazon Review Polarity sample (48,000 train / 6,000 validation / 6,000 
 
 | model | accuracy | f1 | roc_auc | train_seconds |
 |---|---|---|---|---|
-| DistilBERT fine-tuned | 0.936 | 0.935 | 0.980 | 4,173 |
+| DistilBERT fine-tuned | 0.936 | 0.935 | 0.980 | 481.200 |
 | TF-IDF (1-2 words) + linear SVM | 0.892 | 0.891 | 0.960 | 0.600 |
 | TF-IDF (1-2 words) + logistic regression | 0.892 | 0.891 | 0.960 | 14.100 |
 | bidirectional LSTM | 0.882 | 0.881 | 0.948 | 54.500 |
@@ -23,8 +23,8 @@ Reviews: Amazon Review Polarity sample (48,000 train / 6,000 validation / 6,000 
 
 - Best: DistilBERT fine-tuned (93.6%). Cheap TF-IDF reaches 89.2% in seconds, so the transformer buys 4.3 points.
 - The recurrent networks do not beat TF-IDF on this task; a plain RNN is clearly worse than LSTM/GRU (it forgets).
-- DistilBERT answers one review in 5.5 ms on the laptop GPU.
-- Its recorded training time (4,173 s) is inflated: the laptop was busy or asleep during that run. An earlier run on 20,000 reviews for one pass took 140 s, so expect roughly 10 minutes for the 48,000 reviews x 2 passes.
+- DistilBERT answers one review in 4.3 ms on the laptop GPU.
+- Fine-tuning it took 8 minutes on that GPU (48,000 reviews x 2 passes).
 
 ## 2. Search box: next word of a product name
 
@@ -52,7 +52,7 @@ Scored on 2000 test reviews. LoRA trained 8,798,208 of 502,830,976 parameters on
 
 What this means:
 - The two encoder-decoders written from scratch lose to simply copying the first five words. They show how attention works (see `reports/attention_map.png`), not a usable product.
-- LoRA against the untrained model: ROUGE-1 +0.022 (95% range +0.014 to +0.032), ROUGE-2 +0.011 (+0.005 to +0.018), from resampling the reviews. It mostly learned the short style of real titles.
+- LoRA against the untrained model: ROUGE-1 +0.022 (95% range +0.013 to +0.031), ROUGE-2 +0.011 (+0.005 to +0.018), from resampling the reviews. It mostly learned the short style of real titles.
 - ROUGE only counts shared words, so a good headline in other words scores low.
 
 Examples:
@@ -63,7 +63,7 @@ Examples:
 | Be careful of the fine print | "Error Message Confirms Device Not Supported  | Not supported by EIDOS |
 | Good phones, I'm spoiled by our shrinkin | Sony Headphones: Not Just Sound Quality, But  | Not great for music lovers |
 | Transformers DVD | "Product Delays and Skips: A Mother's Nightma | Very Disappointing |
-| The Kingmaker | "Brian Haig's 'The Kingmaker' Delivers an Unf | Great read |
+| The Kingmaker | "Brian Haig's 'The Kingmaker' Delivers an Unf | A great read |
 | this game is the worst game that I have  | "Game of Thrones: The Ultimate Review - Hated | Don't Rent It |
 
 
