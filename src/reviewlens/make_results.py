@@ -71,8 +71,7 @@ def main():
         f"{100 * (best['accuracy'] - tfidf):.1f} points.",
         "- The recurrent networks do not beat TF-IDF on this task; a plain RNN is clearly worse than LSTM/GRU (it forgets).",
         f"- DistilBERT answers one review in {bert['latency_ms_one_review_gpu']} ms on the laptop GPU.",
-        f"- Its recorded training time ({bert['train_seconds']:,.0f} s) is inflated: the laptop was busy or asleep during that run. "
-        "An earlier run on 20,000 reviews for one pass took 140 s, so expect roughly 10 minutes for the 48,000 reviews x 2 passes.", "",
+        f"- Fine-tuning it took {bert['train_seconds'] / 60:.0f} minutes on that GPU (48,000 reviews x 2 passes).", "",
         "## 2. Search box: next word of a product name", "", table(pick(auto["results"], ("model", "top1", "top3", "train_seconds"))), "",
         f"{auto['note']} Vocabulary: {auto['vocab']:,} words; a next word outside it always counts as a miss.", "",
         "## 3. Write a headline for a review", "", table(heads), "",

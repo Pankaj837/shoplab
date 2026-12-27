@@ -98,6 +98,14 @@ def generate(model, tok, reviews, batch=16, max_new_tokens=16):
     return outs
 
 
+def headline_loss(model, ids, att, lab):
+    """The usual next-word loss, but word scores are computed only at the headline positions. Scoring the whole prompt
+    (151,936 scores per word) needs over 1 GB more per batch, which overflows a 6 GB graphics card."""
+    keep = (lab[:, 1:] != -100).any(dim=0).nonzero().squeeze(1)          # positions whose next word is part of a headline
+    logits = model(input_ids=ids, attention_mask=att, logits_to_keep=keep).logits
+    return torch.nn.functional.cross_entropy(logits.float().flatten(0, 1), lab[:, keep + 1].flatten(), ignore_index=-100)
+
+
 def lora_headlines(n_train=5000, batch=8, accum=2, lr=2e-4, max_prompt_words=120):
     from peft import LoraConfig, get_peft_model
     torch.manual_seed(SEED)
@@ -129,7 +137,7 @@ def lora_headlines(n_train=5000, batch=8, accum=2, lr=2e-4, max_prompt_words=120
         ids = torch.tensor([x + [tok.pad_token_id] * (n - len(x)) for x, _ in pairs], device=DEV)
         lab = torch.tensor([y + [-100] * (n - len(y)) for _, y in pairs], device=DEV)
         att = torch.tensor([[1] * len(x) + [0] * (n - len(x)) for x, _ in pairs], device=DEV)
-        loss = model(input_ids=ids, attention_mask=att, labels=lab).loss
+        loss = headline_loss(model, ids, att, lab)
         (loss / accum).backward()
         losses.append(loss.item())
         if (b + 1) % accum == 0:
