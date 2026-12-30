@@ -28,6 +28,20 @@ def test_guessing_unknown_words_earns_nothing_in_the_search_box():
     assert topk_accuracy(AlwaysUnknownThenFive(), [[4], [4]], torch.tensor([UNK, 5]).numpy(), k=(1,)) == {"top1": 0.5}
 
 
+def test_the_end_of_a_name_is_not_scored_in_the_search_box():
+    import torch
+
+    from src.reviewlens.autocomplete import DEV, EOS, topk_accuracy
+
+    class AlwaysEndThenFive(torch.nn.Module):
+        def forward(self, x, lengths):
+            out = torch.zeros(len(x), 8, device=DEV)
+            out[:, EOS], out[:, 5] = 9.0, 1.0
+            return out
+    targets = torch.tensor([EOS, 5, 6]).numpy()                  # the first prefix has no next word, so two are scored
+    assert topk_accuracy(AlwaysEndThenFive(), [[4], [4], [4]], targets, k=(1,)) == {"top1": 0.5}
+
+
 def test_temperature_undoes_overconfidence():
     import numpy as np
 

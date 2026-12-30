@@ -149,8 +149,8 @@ def main():
            f"Gradient boosting trained on the training months only: test MAE GBP {reg['test_metrics_tuned_lightgbm' if 'tuned' in reg['deployed_model'] else 'test_metrics_tweedie']['mae_gbp']:.0f} "
            "(the shipped copy is refit on training + validation months and is measured in section 3b).", "",
            "What this means: predicting one customer's spend is hard here. These models beat the average by a wide margin "
-           "but gradient boosting alone is not clearly better than the simple rule; the test window is the Christmas peak, which the "
-           "training months do not contain in full. Section 3b adds a second method that does better.", "",
+           "but gradient boosting alone is not clearly better than the simple rule; the test window (September to November) "
+           "is the run-up to Christmas, a season that training holds only once. Section 3b adds a second method that does better.", "",
            LOG_STEP_NOTE, "",
            "**Polynomial regression: bulk discount.** "
            f"Unit price relative to the product's usual price, against quantity on the line ({reg['bulk_discount']['lines_used']:,} lines, 5-fold CV grouped by product). "

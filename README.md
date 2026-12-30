@@ -37,7 +37,7 @@ customer wrote) changed it, so they were run again: right tool 88% and casual me
 questions used to choose the search method and the model the first three ShopPilot rows read 96%, 94% and 94%: scores on
 your own practice questions flatter you. Writing the new ones also showed that the model often answered casual messages
 ("plate turned up in bits this morning") without opening the help pages.
-Now code, not the model, makes sure they are searched first ([details](3-shoppilot/RESULTS.md)).
+Now code searches them whenever the model answers without looking anything up ([details](3-shoppilot/RESULTS.md)).
 
 The range is what luck in the choice of test cases alone could give ([details](4-shipit/reports/uncertainty.md)).
 Not every result is good, and the weak ones are reported too: spend prediction barely beats the simple rule,

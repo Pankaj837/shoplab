@@ -69,11 +69,13 @@ def main():
         "## 1. Is a review positive or negative?", "", table(sentiment), "",
         f"- Best: {best['model']} ({best['accuracy']:.1%}). Cheap TF-IDF reaches {tfidf:.1%} in seconds, so the transformer buys "
         f"{100 * (best['accuracy'] - tfidf):.1f} points.",
-        "- The recurrent networks do not beat TF-IDF on this task; a plain RNN is clearly worse than LSTM/GRU (it forgets).",
+        "- The recurrent networks do not beat TF-IDF on this task; a plain RNN is clearly worse than LSTM/GRU (a likely reason is that it keeps less of a long review; not tested).",
         f"- DistilBERT answers one review in {bert['latency_ms_one_review_gpu']} ms on the laptop GPU.",
         f"- Fine-tuning it took {bert['train_seconds'] / 60:.0f} minutes on that GPU (48,000 reviews x 2 passes).", "",
         "## 2. Search box: next word of a product name", "", table(pick(auto["results"], ("model", "top1", "top3", "train_seconds"))), "",
-        f"{auto['note']} Vocabulary: {auto['vocab']:,} words; a next word outside it always counts as a miss.", "",
+        f"{auto['note']} Vocabulary: {auto['vocab']:,} words; a next word outside it always counts as a miss. "
+        f"Scored on the {auto['test_prefixes']:,} test prefixes that are followed by another word, with the suggestions the search box can show. "
+        "(Corrected 30 December 2026: the earlier 54.4% also counted guessing where a name ends, which shoppers never see.)", "",
         "## 3. Write a headline for a review", "", table(heads), "",
         f"Scored on {lora['test_reviews']} test reviews. LoRA trained {lora['trainable_parameters']:,} of "
         f"{lora['total_parameters']:,} parameters on {lora['train_reviews']:,} reviews.", "",
@@ -82,7 +84,7 @@ def main():
         "attention works (see `reports/attention_map.png`), not a usable product.",
         f"- LoRA against the untrained model: ROUGE-1 {gain['rouge1']['mean']:+.3f} (95% range {gain['rouge1']['low']:+.3f} to "
         f"{gain['rouge1']['high']:+.3f}), ROUGE-2 {gain['rouge2']['mean']:+.3f} ({gain['rouge2']['low']:+.3f} to {gain['rouge2']['high']:+.3f}), "
-        "from resampling the reviews. It mostly learned the short style of real titles.",
+        "from resampling the reviews. The titles it writes are short like real ones; how much of the gain comes from that was not tested.",
         "- ROUGE only counts shared words, so a good headline in other words scores low.", "",
         "Examples:", "", table([{"true title": e["true_title"][:40], "untrained": e["base"][:45], "LoRA": e["lora"][:40]} for e in lora["examples"][:6]]), "",
         "## 4. Clothing photos (10 classes)", "", table(pick(vision["results"], ("model", "test_accuracy", "parameters", "train_seconds"))), "",

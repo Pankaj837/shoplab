@@ -17,7 +17,7 @@ from src.reviewlens.data import Vocab
 from src.storebrain.data import connect
 
 SEED = 0
-PAD, UNK, BOS = 0, 1, 2                                   # vocabulary slots that are not words (see data.Vocab)
+PAD, UNK, BOS, EOS = 0, 1, 2, 3                             # vocabulary slots that are not words (see data.Vocab)
 DEV = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
 
@@ -61,16 +61,23 @@ def tensorise(prefixes, pad):
     return torch.tensor(x, device=DEV), torch.tensor(lengths, device=DEV)
 
 
+def with_next_word(prefixes, targets):
+    """Only the prefixes that are followed by another word."""
+    keep = np.flatnonzero(targets != EOS)
+    return [prefixes[i] for i in keep], targets[keep]
+
+
 @torch.no_grad()
 def topk_accuracy(model, prefixes, targets, k=(1, 3)):
-    """Share of prefixes whose real next word (or "the name ends here") is in the top k. A next word outside the vocabulary
-    can only be a miss: the search box cannot show "<unk>", so guessing it earns nothing."""
+    """Share of prefixes whose real next word is in the top k, for prefixes that have one. The search box shows words only,
+    so "the name ends here" is neither suggested nor scored, and a next word outside the vocabulary is always a miss."""
     model.eval()
+    prefixes, targets = with_next_word(prefixes, targets)
     hits = {i: 0 for i in k}
     for s in range(0, len(prefixes), 1024):
         x, l = tensorise(prefixes[s:s + 1024], 0)
         logits = model(x, l)
-        logits[:, [PAD, UNK, BOS]] = -float("inf")
+        logits[:, [PAD, UNK, BOS, EOS]] = -float("inf")
         top = logits.topk(max(k), dim=1).indices.cpu().numpy()
         tgt = targets[s:s + 1024]
         for i in k:
@@ -105,8 +112,8 @@ def complete(model, vocab, text, k=3):
     x, l = tensorise([ids], 0)
     model.eval()
     probs = model(x, l).softmax(dim=-1)[0]
-    probs[[vocab.pad, vocab.unk, vocab.bos]] = 0
-    return ["<end>" if i == vocab.eos else vocab.itos[i] for i in probs.topk(k).indices.tolist()]
+    probs[[vocab.pad, vocab.unk, vocab.bos, vocab.eos]] = 0
+    return [vocab.itos[i] for i in probs.topk(k).indices.tolist()]
 
 
 def main():
@@ -125,12 +132,13 @@ def main():
     nxt = defaultdict(Counter)
     for p, t in zip(*tr):
         nxt[p[-1]][t] += 1
-    overall = Counter(tr[1]).most_common(4)
+    overall = Counter(tr[1]).most_common(5)
 
     def base_topk(prefixes, targets, k):
         hits = 0
+        prefixes, targets = with_next_word(prefixes, targets)
         for p, t in zip(prefixes, targets):
-            top = [w for w, _ in (nxt[p[-1]].most_common() if p[-1] in nxt else overall) if w != UNK][:k]
+            top = [w for w, _ in (nxt[p[-1]].most_common() if p[-1] in nxt else overall) if w not in (UNK, EOS)][:k]
             hits += t in top
         return hits / len(prefixes)
     rows = [{"model": "bigram counts (last word only)", "top1": base_topk(*te, 1), "top3": base_topk(*te, 3), "train_seconds": 0}]
@@ -148,7 +156,7 @@ def main():
     torch.save({"state": models[best].state_dict(), "kind": best, "vocab": vocab.itos}, MODELS / "autocomplete.pt")
     save_json("reviewlens", "autocomplete", {"results": rows, "best": best, "examples": demo,
                                              "n_names": len(names), "vocab": len(vocab),
-                                             "test_prefixes": len(te[0]), "chosen_on": "validation names",
+                                             "test_prefixes": len(with_next_word(*te)[0]), "chosen_on": "validation names",
                                              "note": "Names are split by product, but many names are variants of each other (colours, sizes), which makes the task easier."})
 
 

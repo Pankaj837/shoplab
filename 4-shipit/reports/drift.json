@@ -136,20 +136,20 @@
       "expected": ""
     },
     {
+      "column": "is_uk",
+      "psi": 0.004,
+      "ks": 0.018,
+      "reference_mean": 0.92,
+      "current_mean": 0.9,
+      "status": "stable",
+      "expected": ""
+    },
+    {
       "column": "orders_180",
       "psi": 0.003,
       "ks": 0.023,
       "reference_mean": 2.9,
       "current_mean": 3.02,
-      "status": "stable",
-      "expected": ""
-    },
-    {
-      "column": "is_uk",
-      "psi": 0.0,
-      "ks": 0.018,
-      "reference_mean": 0.92,
-      "current_mean": 0.9,
       "status": "stable",
       "expected": ""
     }

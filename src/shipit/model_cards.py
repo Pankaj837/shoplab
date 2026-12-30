@@ -60,7 +60,7 @@ def main():
                  f"accuracy {bert['accuracy']:.1%} on 6,000 held-out reviews", "no neutral class; sarcasm and other languages are weak",
                  "judging a person; moderation without a human")
     text += card("Search autocomplete", "next word in the search box", "the shop's own product names",
-                 f"top-3 accuracy {best_auto['top3']:.1%}", "only knows words from past product names", "free text writing")
+                 f"the real next word is in the top 3 suggestions {best_auto['top3']:.1%} of the time", "only knows words from past product names", "free text writing")
     (ROOT / "4-shipit" / "MODEL_CARDS.md").write_text("\n".join(text), encoding="utf-8")
     print("wrote 4-shipit/MODEL_CARDS.md")
 
