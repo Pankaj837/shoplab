@@ -76,9 +76,10 @@ The budget in the template emails you at half of 5 dollars. A budget alerts; it 
 - The first request after a pause is slow (the models load).
 - `/ask` needs a hosted model key; `/health`, scores, recommendations and sentiment do not.
 - The API key is one shared secret. Real users would need proper sign-in.
-- Libraries with published security advisories and no fixed version (checked 12 December 2026 against osv.dev): ChromaDB 1.5.9
-  (the advisories are about running it as a network server; this project only uses it inside the program and never starts
-  one) and orjson 3.13.0. Check again before any real deployment.
+- Libraries with published security advisories and no fixed version (checked 31 December 2026 against GitHub's alerts): ChromaDB 1.5.9
+  (all about running it as a network server; this project only uses it inside the program and never starts one), LightGBM 4.7.0
+  (crafted model files; this project loads only the models it trained itself), and orjson 3.13.0, Pillow 13.0.0 and bleach 6.4.0.
+  Check again before any real deployment.
 
 ## 5. Data pipeline: S3 and Glue (`infra/data.yaml`)
 ```bash
