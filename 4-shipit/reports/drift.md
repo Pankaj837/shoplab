@@ -21,8 +21,8 @@ Churn score: PSI 0.028 (stable), mean 0.509 -> 0.538.
 | return_unit_ratio | 0.016 | 0.092 | 0.030 | 0.010 | stable |  |
 | avg_order_value | 0.014 | 0.038 | 383.720 | 384.080 | stable |  |
 | revenue_180 | 0.005 | 0.028 | 1,308 | 1,443 | stable |  |
+| is_uk | 0.004 | 0.018 | 0.920 | 0.900 | stable |  |
 | orders_180 | 0.003 | 0.023 | 2.900 | 3.020 | stable |  |
-| is_uk | 0.000 | 0.018 | 0.920 | 0.900 | stable |  |
 
 
 **Action:** Plan a retrain: overdue_ratio moved a lot (the churn scores themselves are stable). At that retrain, test replacing lifetime totals with per-month rates, which would not drift with age.

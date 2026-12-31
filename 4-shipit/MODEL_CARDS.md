@@ -46,6 +46,6 @@ Historical demo data: none of these models should drive real decisions.
 
 - **Use:** next word in the search box
 - **Trained on:** the shop's own product names
-- **Measured:** top-3 accuracy 54.4%
+- **Measured:** the real next word is in the top 3 suggestions 42.9% of the time
 - **Limits:** only knows words from past product names
 - **Do not use for:** free text writing

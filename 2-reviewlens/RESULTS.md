@@ -22,7 +22,7 @@ Reviews: Amazon Review Polarity sample (48,000 train / 6,000 validation / 6,000 
 
 
 - Best: DistilBERT fine-tuned (93.6%). Cheap TF-IDF reaches 89.2% in seconds, so the transformer buys 4.3 points.
-- The recurrent networks do not beat TF-IDF on this task; a plain RNN is clearly worse than LSTM/GRU (it forgets).
+- The recurrent networks do not beat TF-IDF on this task; a plain RNN is clearly worse than LSTM/GRU (a likely reason is that it keeps less of a long review; not tested).
 - DistilBERT answers one review in 4.3 ms on the laptop GPU.
 - Fine-tuning it took 8 minutes on that GPU (48,000 reviews x 2 passes).
 
@@ -30,12 +30,12 @@ Reviews: Amazon Review Polarity sample (48,000 train / 6,000 validation / 6,000 
 
 | model | top1 | top3 | train_seconds |
 |---|---|---|---|
-| bigram counts (last word only) | 0.336 | 0.468 | 0 |
-| LSTM (reads the whole prefix) | 0.440 | 0.541 | 29.500 |
-| GRU (reads the whole prefix) | 0.443 | 0.544 | 25.100 |
+| bigram counts (last word only) | 0.221 | 0.341 | 0 |
+| LSTM (reads the whole prefix) | 0.313 | 0.421 | 16.900 |
+| GRU (reads the whole prefix) | 0.319 | 0.429 | 13.100 |
 
 
-Names are split by product, but many names are variants of each other (colours, sizes), which makes the task easier. Vocabulary: 1,307 words; a next word outside it always counts as a miss.
+Names are split by product, but many names are variants of each other (colours, sizes), which makes the task easier. Vocabulary: 1,307 words; a next word outside it always counts as a miss. Scored on the 1,597 test prefixes that are followed by another word, with the suggestions the search box can show. (Corrected 30 December 2026: the earlier 54.4% also counted guessing where a name ends, which shoppers never see.)
 
 ## 3. Write a headline for a review
 
@@ -52,7 +52,7 @@ Scored on 2000 test reviews. LoRA trained 8,798,208 of 502,830,976 parameters on
 
 What this means:
 - The two encoder-decoders written from scratch lose to simply copying the first five words. They show how attention works (see `reports/attention_map.png`), not a usable product.
-- LoRA against the untrained model: ROUGE-1 +0.022 (95% range +0.013 to +0.031), ROUGE-2 +0.011 (+0.005 to +0.018), from resampling the reviews. It mostly learned the short style of real titles.
+- LoRA against the untrained model: ROUGE-1 +0.022 (95% range +0.013 to +0.031), ROUGE-2 +0.011 (+0.005 to +0.018), from resampling the reviews. The titles it writes are short like real ones; how much of the gain comes from that was not tested.
 - ROUGE only counts shared words, so a good headline in other words scores low.
 
 Examples:

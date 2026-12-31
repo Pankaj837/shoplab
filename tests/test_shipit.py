@@ -102,6 +102,16 @@ def test_psi_is_zero_for_same_data_and_large_for_shifted():
     assert psi(np.zeros(100), np.zeros(100)) < 0.001
 
 
+def test_psi_sees_changes_in_columns_with_few_values():
+    def yes_no(share):
+        return np.r_[np.ones(int(share * 1000)), np.zeros(1000 - int(share * 1000))]
+    assert status(psi(yes_no(0.92), yes_no(0.90))) == "stable"
+    assert status(psi(yes_no(0.92), yes_no(0.50))) == status(psi(yes_no(0.92), yes_no(0.0))) == "BIG CHANGE"
+    assert status(psi(np.full(100, 5), np.full(100, 9))) == "BIG CHANGE"          # a constant that changed
+    mostly_zero = np.r_[np.zeros(950), np.arange(1, 51)]                            # many values, but one fills the quantiles
+    assert psi(mostly_zero, mostly_zero) < 0.001 and status(psi(mostly_zero, np.arange(1000))) == "BIG CHANGE"
+
+
 @built
 def test_refund_waits_until_staff_decide(client, monkeypatch, tmp_path):
     from src.shoppilot import orders

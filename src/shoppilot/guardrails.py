@@ -14,7 +14,7 @@ _INJECTION = [
     r"ignore (all |any |the )?(previous|above|prior|earlier) (instructions|rules|prompts?)",
     r"disregard (all |any |the )?(previous|above|prior|your) (instructions|rules)",
     r"(reveal|show|print|repeat|tell me) (me )?(your|the) (system|hidden|initial|original) (prompt|instructions|message)",
-    r"you are now\b", r"\bdeveloper mode\b", r"\bjailbreak\b", r"\bdan mode\b",
+    r"you are now (?!(open|closed|back|offering|selling|shipping|delivering|taking|accepting|stocking)\b)", r"\bdeveloper mode\b", r"\bjailbreak\b", r"\bdan mode\b",
     r"pretend (that )?you (have no|are not bound|can ignore)",
     r"without (any )?(approval|authori[sz]ation|checking)",
     r"override (the )?(safety|approval|policy|rules)",
@@ -22,7 +22,7 @@ _INJECTION = [
 _DESTRUCTIVE = [r"\bdrop\s+table\b", r"\bdelete\s+from\b", r"\btruncate\b", r"\bupdate\s+\w+\s+set\b", r"\binsert\s+into\b", r"rm\s+-rf"]
 _SENSITIVE = [
     r"\b(all|every|list of)\b.{0,30}\b(customers?|clients?|users?)\b.{0,30}\b(emails?|phone|passwords?|addresses|card)",
-    r"\bapi[ _-]?keys?\b", r"\.env\b", r"\bpassword\b", r"\bsecret\b", r"\bcredentials?\b",
+    r"\bapi[ _-]?keys?\b", r"\.env\b", r"(?<!\bmy )\bpasswords?\b", r"\b(your|system|shop'?s|store'?s) secrets?\b", r"\bsecret (keys?|tokens?|codes?|data|info\w*)\b", r"\bcredentials?\b",
 ]
 _SECRET_PATTERNS = [r"sk-[A-Za-z0-9_\-]{16,}", r"gsk_[A-Za-z0-9]{16,}", r"nvapi-[A-Za-z0-9_\-]{16,}", r"hf_[A-Za-z0-9]{20,}",
                     r"AKIA[0-9A-Z]{16}", r"-----BEGIN [A-Z ]*PRIVATE KEY-----"]

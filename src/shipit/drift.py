@@ -18,12 +18,15 @@ from src.common.report import save_json
 
 def psi(reference, current, bins: int = 10) -> float:
     reference, current = np.asarray(reference, float), np.asarray(current, float)
-    edges = np.unique(np.quantile(reference, np.linspace(0, 1, bins + 1)))
-    if len(edges) < 2:                                       # a constant column: compare "same value" vs "different"
-        edges = np.array([edges[0] - 0.5, edges[0] + 0.5])
-    inner = edges[1:-1]
-    p = np.bincount(np.searchsorted(inner, reference, side="right"), minlength=len(inner) + 1) / len(reference)
-    q = np.bincount(np.searchsorted(inner, current, side="right"), minlength=len(inner) + 1) / len(current)
+    values, counts = np.unique(reference, return_counts=True)
+    inner = np.unique(np.quantile(reference, np.linspace(0, 1, bins + 1)))[1:-1]
+    if len(values) <= bins or not len(inner):
+        # Few values (yes/no, constant), or one value that fills almost every quantile: quantile bins would all merge into
+        # one and hide any change. One bin per value instead (or for the commonest value), plus one for everything else.
+        keep = values if len(values) <= bins else values[[counts.argmax()]]
+        p, q = (np.array([*(np.mean(x == v) for v in keep), np.mean(~np.isin(x, keep))]) for x in (reference, current))
+    else:
+        p, q = (np.bincount(np.searchsorted(inner, x, side="right"), minlength=len(inner) + 1) / len(x) for x in (reference, current))
     p, q = np.clip(p, 1e-4, None), np.clip(q, 1e-4, None)
     return float(np.sum((q - p) * np.log(q / p)))
 

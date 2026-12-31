@@ -2,23 +2,23 @@
   "results": [
     {
       "model": "bigram counts (last word only)",
-      "top1": 0.3355899419729207,
-      "top3": 0.46760154738878146,
+      "top1": 0.22103944896681277,
+      "top3": 0.3406386975579211,
       "train_seconds": 0
     },
     {
       "model": "LSTM (reads the whole prefix)",
-      "top1": 0.4400386847195358,
-      "top3": 0.5411025145067698,
-      "val_top3": 0.5396593673965937,
-      "train_seconds": 29.5
+      "top1": 0.31308703819661865,
+      "top3": 0.42141515341264874,
+      "val_top3": 0.4154040404040404,
+      "train_seconds": 16.9
     },
     {
       "model": "GRU (reads the whole prefix)",
-      "top1": 0.44294003868471954,
-      "top3": 0.5440038684719536,
-      "val_top3": 0.5425790754257908,
-      "train_seconds": 25.1
+      "top1": 0.3187226048841578,
+      "top3": 0.4289292423293676,
+      "val_top3": 0.42045454545454547,
+      "train_seconds": 13.1
     }
   ],
   "best": "gru",
@@ -56,7 +56,7 @@
   },
   "n_names": 4701,
   "vocab": 1307,
-  "test_prefixes": 2068,
+  "test_prefixes": 1597,
   "chosen_on": "validation names",
   "note": "Names are split by product, but many names are variants of each other (colours, sizes), which makes the task easier."
 }
